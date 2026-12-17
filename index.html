@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Geetu BEL Mock Test</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#123a6d;--navy2:#0b2a52;--blue:#1763c6;--green:#1d9e57;--red:#d64545;--purple:#7c3aed;--amber:#e8930c;--bg:#eef2f8;--card:#fff;--ink:#17233b;--mut:#5b6b85;--line:#d7e0ee}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;font-weight:600}
+button:active{transform:scale(.98)}
+.btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn-ghost{background:transparent}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.topbar{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:22px 16px 18px}
+.topbar .wrap{padding:0}
+.topbar h1{margin:0 0 6px;font-size:clamp(24px,5vw,36px);line-height:1.15}
+.topbar p{margin:0;opacity:.92;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 2px 10px rgba(18,58,109,.06)}
+.card h2{margin:0 0 10px;font-size:20px}
+.card h3{margin:14px 0 8px}
+.mut{color:var(--mut);line-height:1.55}
+.grid{display:grid;gap:12px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.stat{background:#f4f8ff;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--navy)}
+.stat span{font-size:13px;color:var(--mut)}
+.day{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fbfdff}
+.day .dnum{flex:0 0 52px;height:52px;border-radius:12px;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1.05}
+.day .dnum small{font-weight:600;font-size:11px;opacity:.85}
+.day.locked{opacity:.62}.day.locked .dnum{background:#8aa0bd}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;vertical-align:middle}
+.tag-weak{background:#fde8e8;color:#a42323}.tag-strong{background:#e2f6ea;color:#116b3a}.tag-mid{background:#fff1d6;color:#8a5a00}.tag-blue{background:#e3edfd;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{background:#f4f8ff}
+.bar{height:9px;background:#e6edf7;border-radius:99px;overflow:hidden;min-width:70px}
+.bar i{display:block;height:100%;background:var(--blue)}
+.hidden{display:none!important}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+@media(max-width:560px){.row>*{flex:1 1 100%}}
+textarea,input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;min-height:44px}
+a.yt{display:inline-flex;align-items:center;min-height:44px;padding:9px 14px;border-radius:10px;background:#c81e1e;color:#fff;text-decoration:none;font-weight:700}
+ul.tight{line-height:1.65;padding-left:20px}
+/* CBT */
+#cbt{position:fixed;inset:0;background:#fff;z-index:50;display:flex;flex-direction:column}
+#cbt.hidden{display:none!important}
+.cbt-head{background:var(--navy2);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cbt-head b{font-size:15px}
+#timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;background:#fff;color:var(--navy2);padding:4px 14px;border-radius:9px}
+#timer.low{color:var(--red)}
+#warn{background:#fff1d6;color:#7a4d00;padding:10px 14px;font-weight:700;display:none}
+.cbt-body{flex:1;display:grid;grid-template-columns:1fr 290px;min-height:0}
+@media(max-width:760px){.cbt-body{grid-template-columns:1fr;grid-template-rows:1fr auto}}
+.qarea{padding:18px;overflow:auto;position:relative;-webkit-user-select:none;user-select:none}
+.qmeta{color:var(--mut);font-size:13px;font-weight:700;margin-bottom:8px}
+.qtext{font-size:19px;line-height:1.55;font-weight:600;margin-bottom:16px;white-space:pre-wrap}
+.opt{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:14px;margin:9px 0;border:2px solid var(--line);border-radius:12px;background:#fff;font-weight:500;line-height:1.45}
+.opt .letter{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800}
+.opt.sel{border-color:var(--green);background:#eafaf1}
+.opt.sel .letter{background:var(--green);border-color:var(--green);color:#fff}
+.palette{border-left:1px solid var(--line);background:#f7faff;padding:14px;overflow:auto}
+@media(max-width:760px){.palette{border-left:0;border-top:1px solid var(--line);max-height:23vh;padding:10px}
+.qarea{padding:14px}.qtext{font-size:17px;margin-bottom:10px}.opt{padding:11px;margin:7px 0}
+.palette .row{flex-wrap:nowrap}.palette .row>*{flex:1}
+.cbt-foot button{min-width:30%;padding:8px 6px;font-size:14px}}
+.pal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:7px;margin-top:10px}
+.pal{height:44px;min-height:44px;padding:0;border-radius:9px;font-weight:800;background:#fff;border:2px solid #b9c7dd;color:var(--navy)}
+.pal.answered{background:var(--green);border-color:var(--green);color:#fff}
+.pal.marked{background:var(--purple);border-color:var(--purple);color:#fff}
+.pal.ansmarked{background:linear-gradient(135deg,var(--green) 55%,var(--purple) 55%);border-color:var(--purple);color:#fff}
+.pal.current{outline:3px solid var(--amber);outline-offset:1px}
+.legend{font-size:12.5px;line-height:2;color:var(--mut)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.cbt-foot{border-top:1px solid var(--line);padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;gap:8px;flex-wrap:wrap;background:#fff}
+.cbt-foot button{flex:1;min-width:104px}
+#wm{position:absolute;pointer-events:none;color:rgba(18,58,109,.13);font-weight:800;font-size:20px;transform:rotate(-18deg);white-space:nowrap;z-index:2;transition:top 3s linear,left 3s linear}
+.modal{position:fixed;inset:0;background:rgba(8,20,40,.62);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:16px;padding:22px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+.review{border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;background:#fff}
+.review .wrong{color:#a42323;font-weight:700}.review .right{color:#116b3a;font-weight:700}
+.lesson{background:#f4f8ff;border-radius:10px;padding:12px 14px;line-height:1.6;margin-top:10px}
+.scorebig{font-size:52px;font-weight:900;color:var(--navy);line-height:1}
+.small{font-size:13px}
+.bigcode{display:block;text-align:center;background:#0b2a52;color:#fff;padding:20px 10px;border-radius:14px;font-size:56px;font-weight:900;letter-spacing:16px;text-indent:16px;line-height:1.1;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bigcode{font-size:44px;letter-spacing:12px;text-indent:12px}}
+#chatFab{position:fixed;right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;background:var(--navy);color:#fff;border-color:var(--navy);border-radius:999px;padding:13px 18px;box-shadow:0 6px 20px rgba(11,42,82,.35);font-weight:800}
+#chatPanel{position:fixed;inset:auto 0 0 0;z-index:70;background:#fff;border-top:3px solid var(--navy);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(11,42,82,.25);max-height:88vh;display:flex;flex-direction:column}
+@media(min-width:760px){#chatPanel{left:auto;right:16px;bottom:16px;width:460px;border:1px solid var(--line);border-radius:20px}}
+.chat-head{background:var(--navy2);color:#fff;padding:14px 16px;border-radius:17px 17px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chat-head b{font-size:17px}.chat-head small{display:block;opacity:.85;font-weight:400}
+#chatMsgs{overflow:auto;padding:14px;background:#f4f8ff;flex:1;min-height:220px}
+.msg{max-width:92%;padding:12px 14px;border-radius:14px;margin:8px 0;line-height:1.6;font-size:15px}
+.msg.me{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.jarvis{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg h4{margin:0 0 6px;color:var(--navy)}
+.msg .f{background:#eef4ff;border-radius:8px;padding:8px 10px;font-weight:700;margin:8px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#fff}
+.chip{min-height:40px;padding:8px 13px;border-radius:999px;background:#e3edfd;border-color:#bcd2f5;color:var(--navy);font-size:13.5px}
+.chat-input{display:flex;gap:8px;padding:10px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#fff;border-top:1px solid var(--line)}
+.chat-input input{flex:1}
+.resumeCard{border:2px solid var(--amber);background:#fff8ec}
+.demoCard{border:2px dashed var(--purple);background:#f7f2ff}
+.nologin{display:inline-block;background:var(--green);color:#fff;font-weight:800;border-radius:999px;padding:4px 14px;font-size:14px}
+.pastItem{display:flex;gap:12px;align-items:flex-start;padding:13px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fbfdff;text-align:left;width:100%}
+.pastItem .score{flex:0 0 74px;text-align:center;background:#f4f8ff;border:1px solid var(--line);border-radius:12px;padding:9px 4px}
+.pastItem .score b{display:block;font-size:21px;color:var(--navy)}
+.pastItem .score span{font-size:11.5px;color:var(--mut)}
+.codepill{display:inline-block;background:var(--navy2);color:#fff;font-weight:800;letter-spacing:2px;border-radius:999px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.syncok{color:#116b3a;font-weight:700}.syncwarn{color:#8a5a00;font-weight:700}
+@media(max-width:560px){.pastItem{flex-direction:column}.pastItem .score{flex:none;width:100%}}
+.revealAns{display:none;background:#e2f6ea;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <div class="topbar"><div class="wrap">
+    <h1>Welcome, Geetu — BEL Mock Test 👋</h1>
+    <p><span class="nologin">✅ No login needed</span> <span style="opacity:.92">Just open the link and start — no account, no password.</span></p>
+    <p style="margin-top:8px">This is your real-exam practice hall. Take one full mock every day, then see exactly where you went wrong and which topics are weak — every mistake is explained in easy Hinglish. Your paper is on <b>22 December 2026</b>, and by 21 December we will complete your preparation. Just take each test honestly; the plan is handled here.</p>
+  </div></div>
+  <div class="wrap">
+    <div class="grid grid3">
+      <div class="stat"><b id="countdown">–</b><span>days left for the paper (22 Dec)</span></div>
+      <div class="stat"><b>125</b><span>questions · 120 minutes · +1 / −0.25</span></div>
+      <div class="stat"><b id="bankCount">–</b><span>questions in the question bank</span></div>
+    </div>
+
+    <div id="resumeSlot"></div>
+    <div id="demoSlot"></div>
+
+    <div class="card">
+      <h2>🧭 How to use this site, Geetu</h2>
+      <ul class="tight">
+        <li><b>Step 1 — Open today's mock</b> from the 5-day plan below and read the instructions.</li>
+        <li><b>Step 2 — Take the test honestly</b> in fullscreen. Do not switch tabs or apps; 3 violations will auto-submit the test.</li>
+        <li><b>Step 3 — Read your result.</b> Every wrong or skipped question is explained in easy Hinglish, with your weak topics, a YouTube video link, and a 10-question mini-retest.</li>
+        <li><b>Step 4 — Ask Jarvis</b> whenever a concept is not clear. You can write your doubt in Hinglish or English.</li>
+        <li><b>Step 5 — Send your 4-digit result code to Arya.</b> After every test you get a big <b>4-digit code</b> on the result screen. Just send that code to Arya on WhatsApp — he enters it on this same website and sees your full performance and all your past results.</li>
+        <li><b>No login, ever.</b> If the page closes or the phone locks mid-test, do not worry — your answers auto-save on this device. Reopen the same link and tap <b>Resume</b> on the home screen to continue exactly where you left off, with the same questions and remaining time.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>📅 Geetu's 5-day plan (17–21 Dec)</h2>
+      <p class="mut">Each day's mock unlocks that morning (IST). After taking it once, you can practise or retake it anytime. Tomorrow's mock will carry more questions from your weak topics — so take today's test carefully.</p>
+      <div id="dayList"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn-primary" id="todayBtn">▶ Start today's mock</button>
+        <button id="practiceBtn">Practice mock (anytime)</button>
+      </div>
+      <p class="mut small">The practice mock is also a full 125 questions / 120 minutes. After the result, you also get a 10-question mini-retest on your weak topics.</p>
+    </div>
+
+    <div class="card" style="border:2px solid var(--blue)">
+      <h2>📊 My Past Results</h2>
+      <p class="mut">Geetu, all your past results stay here — day, date, score, accuracy, weak topics and your 4-digit code for every test. Tap any result to see its full detail.</p>
+      <div id="pastPerf"><p class="mut">No test taken yet, Geetu. Take the first diagnostic mock — it will show where you need to focus. Do not worry; the first score is only a starting point.</p></div>
+      <div id="pastDetail"></div>
+      <p class="mut small" id="syncStatus"></p>
+      <button id="refreshPastBtn" style="width:100%">↻ Refresh past results</button>
+    </div>
+
+    <div class="card">
+      <h2>💬 Ask Jarvis your doubts</h2>
+      <p class="mut">Geetu, if any concept is not clear, ask here — Hinglish works too, for example <i>“thevenin samajh nahi aaya”</i> or <i>“AM FM difference”</i>. You will instantly get an easy explanation, formula, solved example, practice question and video link. This is a built-in instant doubt solver; any doubt it cannot solve is saved and reaches Arya/Jarvis with your result code.</p>
+      <div class="chips" id="homeChips" style="padding:0 0 10px"></div>
+      <button class="btn-primary" id="homeChatBtn" style="width:100%">💬 Ask Jarvis your doubts</button>
+      <div id="myDoubtsHome"></div>
+    </div>
+
+    <div class="card">
+      <h2>👀 Arya Performance View</h2>
+      <p class="mut"><b>How Arya tracks Geetu's performance:</b></p>
+      <ul class="tight">
+        <li><b>1.</b> After Geetu submits a test, her result is saved online and her screen shows a big <b>4-digit result code</b>.</li>
+        <li><b>2.</b> Geetu sends just that 4-digit code to Arya on WhatsApp.</li>
+        <li><b>3.</b> Arya opens this same website, taps <b>Open Arya Performance View</b> below, and enters the <b>4-digit code</b> — her full performance opens: score, correct/wrong, accuracy, topic-wise weak &amp; strong areas, saved doubts, and the trend of all her past results.</li>
+      </ul>
+      <p class="mut small">No login anywhere. Each test gets its own unique 4-digit code, and one code opens her full performance together with her past-results trend, so a single code is enough to track her progress.</p>
+      <button id="aryaOpenBtn" style="width:100%">Open Arya Performance View</button>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Most important areas for the exam</h2>
+      <p class="mut">These mocks follow the pattern of previous BEL papers: <b>100 Technical + 25 Aptitude</b>. The highest weightage areas are — Network Theorems (Thevenin, Norton, Superposition), Analog (BJT, FET, amplifiers, oscillators), Digital (flip-flops, counters, gates, adders), 8085 (interrupts, registers), Communication (AM, FM, modulation), Radar &amp; Microwave, Measurements (CRO, LCR, bridges), Control + Embedded.</p>
+    </div>
+  </div>
+</div>
+
+<div id="instructions" class="hidden">
+  <div class="topbar"><div class="wrap"><h1 id="insTitle">Mock Test — Instructions</h1>
+  <p>Geetu, read this for 1 minute before you start. It works exactly like the real CBT.</p></div></div>
+  <div class="wrap"><div class="card">
+    <p class="mut" id="insNote"></p>
+    <ul class="tight">
+      <li><b id="insPattern">125 questions, 120 minutes.</b> Correct answer <b>+1</b>, wrong <b>−0.25</b>, skipped <b>0</b>. Guess only when you can eliminate 2 options.</li>
+      <li>Palette colours on the right: <span class="dot" style="background:var(--green)"></span>answered, <span class="dot" style="background:#fff;border:2px solid #b9c7dd"></span>not answered, <span class="dot" style="background:var(--purple)"></span>marked for review.</li>
+      <li><b>Save &amp; Next</b>, <b>Mark for Review</b> and <b>Clear Response</b> buttons are at the bottom. Tap any number in the palette to jump to that question.</li>
+      <li>When time runs out, the test will <b>auto-submit</b>.</li>
+      <li><b>Anti-cheating:</b> the test runs in fullscreen. Switching tabs/apps or leaving the window counts as a violation each time; <b>at 3 violations the test auto-submits</b>. Copy-paste, right-click and text selection stay disabled, and your name with a live clock keeps moving on screen as a watermark. Taking screenshots also counts as cheating — take the test honestly for your own preparation, Geetu. (Screenshots cannot be blocked 100% on the web, so this system trusts your honesty.)</li>
+      <li>Answers and explanations appear only after you submit. Every wrong question is explained in the result.</li>
+    </ul>
+    <div class="row">
+      <button class="btn-green" id="startBtn">✅ I understand, start the test</button>
+      <button id="insBackBtn">Go back</button>
+    </div>
+  </div></div>
+</div>
+
+<div id="cbt" class="hidden">
+  <div class="cbt-head">
+    <b id="cbtTitle">BEL Mock</b>
+    <span class="small" id="cbtProg"></span>
+    <span id="timer">120:00</span>
+  </div>
+  <div id="warn"></div>
+  <div class="cbt-body">
+    <div class="qarea" id="qarea">
+      <div id="wm">Geetu</div>
+      <div class="qmeta" id="qmeta"></div>
+      <div class="qtext" id="qtext"></div>
+      <div id="opts"></div>
+    </div>
+    <div class="palette">
+      <div class="row">
+        <button id="jumpTech">Technical</button>
+        <button id="jumpApt">Aptitude</button>
+      </div>
+      <div class="legend">
+        <span class="dot" style="background:var(--green)"></span>Answered
+        <span class="dot" style="background:#fff;border:2px solid #b9c7dd"></span>Not answered
+        <span class="dot" style="background:var(--purple)"></span>Marked for review
+      </div>
+      <div class="pal-grid" id="palGrid"></div>
+    </div>
+  </div>
+  <div class="cbt-foot">
+    <button id="prevBtn">← Previous</button>
+    <button id="clearBtn">Clear Response</button>
+    <button id="markBtn" style="background:var(--purple);color:#fff;border-color:var(--purple)">Mark for Review</button>
+    <button class="btn-primary" id="nextBtn">Save &amp; Next →</button>
+    <button class="btn-danger" id="submitBtn">Submit Test</button>
+  </div>
+</div>
+
+<div id="result" class="hidden"><div class="wrap" id="resultWrap"></div></div>
+
+<div id="arya" class="hidden">
+  <div class="topbar"><div class="wrap"><h1>Arya Performance View</h1>
+  <p>Enter Geetu's 4-digit result code to see her full performance and all her past results.</p></div></div>
+  <div class="wrap">
+    <div class="card">
+      <h2>Enter the 4-digit code</h2>
+      <textarea id="aryaCode" rows="4" inputmode="numeric" placeholder="Type the 4-digit code Geetu sent you (for example 4821)…"></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="btn-primary" id="aryaShowBtn">Show performance</button>
+        <button id="aryaBackBtn">Back (Home)</button>
+      </div>
+      <p class="mut small" id="aryaMsg"></p>
+    </div>
+    <div id="aryaDash"></div>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden"><div class="box" id="modalBox"></div></div>
+
+<button id="chatFab">💬 Ask Jarvis</button>
+<div id="chatPanel" class="hidden">
+  <div class="chat-head">
+    <div><b>Jarvis — Doubt Solver</b><small>Geetu, write your doubt in Hinglish or English. Instant answers.</small></div>
+    <button id="chatClose" aria-label="Close chat" style="min-width:44px">✕</button>
+  </div>
+  <div id="chatMsgs"></div>
+  <div class="chips" id="chatChips"></div>
+  <div class="chat-input">
+    <input type="text" id="chatText" placeholder="Write your doubt… e.g. what is flip-flop race around" autocomplete="off">
+    <button class="btn-primary" id="chatSend">Send</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============ Concepts (Hinglish lessons per topic) ============ */
+var CONCEPTS={
+"Networks":"Geetu, ye concept aise samjho: network theorems circuit ko chhota karne ke shortcut hain. Thevenin = poora circuit ek voltage source Vth + series Rth ban jata hai. Norton = current source In + parallel Rn (Rn = Rth). Superposition = ek-ek source on karke response jodo (sirf linear circuit mein). Yaad rakho: dependent source ho to Rth ke liye test-source method lagta hai, sirf resistance parallel-series nahi chalega.",
+"Analog":"Geetu, ye concept aise samjho: amplifier ka kaam chhote signal ko bada karna hai. BJT mein Ic = β·Ib, gm = Ic/VT (VT≈26mV). CE amplifier gain ≈ −gm·Rc (minus = 180° phase shift). FET mein drain current gate voltage se control hota hai, input impedance bahut high. Oscillator = amplifier + positive feedback, Barkhausen: loop gain = 1 aur phase 0°/360°. Op-amp ke do golden rules: V+ = V− (virtual short) aur input current = 0.",
+"Devices":"Geetu, ye concept aise samjho: semiconductor devices current ko control karte hain. Diode ek direction mein chalata hai (Si ≈ 0.7V). Zener reverse breakdown mein voltage fix rakhta hai — regulator ke liye best. MOSFET voltage-controlled hai, BJT current-controlled. SCR ek baar trigger ho to gate se band nahi hota. LED forward bias mein light deta hai, photodiode reverse bias mein light sense karta hai.",
+"Digital":"Geetu, ye concept aise samjho: digital matlab sirf 0 aur 1. Flip-flop 1 bit yaad rakhta hai; JK mein J=K=1 par output toggle hota hai, D flip-flop data ko clock par copy karta hai. n flip-flops = 2ⁿ states wala counter (mod-2ⁿ). Half adder: Sum = A⊕B, Carry = A·B. Full adder mein carry-in bhi judta hai. MUX data select karta hai — 2ⁿ inputs ke liye n select lines.",
+"Control":"Geetu, ye concept aise samjho: control system output ko desired value par rakhta hai. Transfer function = output/input (Laplace mein). Poles left-half plane mein hon to system stable. Damping ratio ζ: ζ<1 underdamped (overshoot), ζ=1 critically damped, ζ>1 overdamped. Type = open-loop mein integrators (1/s) ki sankhya — type jitna zyada, steady-state error utna kam. PID: P speed, I error khatm, D overshoot kam.",
+"Communications":"Geetu, ye concept aise samjho: modulation matlab message ko carrier par bithana taaki door tak jaye. AM mein amplitude badalti hai, bandwidth = 2·fm, modulation index m≤1 warna distortion. FM mein frequency badalti hai, bandwidth Carson rule: 2(Δf+fm), noise se zyada immune. Nyquist: sampling rate ≥ 2× max frequency, warna aliasing. PCM steps: sampling → quantization → encoding.",
+"EM/Antennas":"Geetu, ye concept aise samjho: EM wave mein E aur H field ek dusre ke perpendicular hote hain, speed c = 3×10⁸ m/s, λ = c/f. Transmission line mein mismatch ho to reflection hota hai — VSWR = (1+|Γ|)/(1−|Γ|), perfect match par VSWR = 1. Antenna ki basic length λ/2 (dipole) ya λ/4 (monopole). Gain zyada matlab energy ek direction mein focused.",
+"Radar/Microwave":"Geetu, ye concept aise samjho: radar pulse bhejkar echo ka time napta hai — range R = c·t/2 (aadha isliye kyunki pulse jaata bhi hai, aata bhi hai). PRF zyada = unambiguous range kam. Microwave mein waveguide use hota hai; cutoff frequency se neeche wave propagate nahi karti. Magnetron microwave power banata hai, klystron/TWT amplify karte hain. Doppler effect se target ki speed pata chalti hai.",
+"Signals/DSP":"Geetu, ye concept aise samjho: signal matlab time ke saath badalti quantity. Sampling theorem: fs ≥ 2·fmax. Convolution time domain mein = multiplication frequency domain mein. Laplace s-domain, Z-transform discrete signals ke liye (z = e^(sT)). DFT N points ko frequency mein badalta hai; FFT usi ka fast version hai — N-point FFT mein (N/2)·log₂N butterflies hote hain. LTI system stable jab impulse response absolutely summable ho.",
+"Microprocessors":"Geetu, ye concept aise samjho: 8085 ek 8-bit microprocessor hai — accumulator A sabse main register hai. 16-bit address bus = 64KB memory. Interrupts priority order: TRAP sabse upar, phir RST 7.5, 6.5, 5.5, INTR sabse neeche. Flags: Sign, Zero, Auxiliary Carry, Parity, Carry. ALE signal address aur data ko demultiplex karta hai. Embedded system = ek fixed kaam ke liye bana computer (microcontroller = CPU + memory + I/O ek chip par).",
+"Measurements":"Geetu, ye concept aise samjho: CRO screen par waveform dikhata hai — time base se period, vertical scale se amplitude napte hain; Lissajous pattern se frequency/phase compare hota hai. Bridges (Wheatstone, Maxwell, Schering, Wien) unknown R, L, C napte hain balance condition par. LCR meter inductance/capacitance/resistance napta hai. Accuracy = sach ke kitna paas, precision = readings kitni repeatable.",
+"Aptitude":"Geetu, ye concept aise samjho: aptitude mein speed + shortcut dono chahiye. Percentage ka base hamesha dhyaan se dekho. Ratio mein total parts nikalo. Speed = distance/time; km/h ko m/s karne ke liye ×5/18. Average = total/count. Kaam wale sawal mein ek din ka kaam = 1/total din. Series mein difference ya ratio ka pattern pehle check karo. English mein subject-verb agreement aur tense par dhyaan do."
+};
+var YT_QUERY={
+"Networks":"Network theorems Thevenin Norton superposition",
+"Analog":"BJT FET amplifier oscillator analog electronics",
+"Devices":"semiconductor devices diode MOSFET SCR",
+"Digital":"flip flop counter logic gates digital electronics",
+"Control":"control systems transfer function stability damping",
+"Communications":"AM FM modulation demodulation communication system",
+"EM/Antennas":"transmission line VSWR antenna basics",
+"Radar/Microwave":"radar microwave engineering basics",
+"Signals/DSP":"signals and systems sampling theorem DSP",
+"Microprocessors":"8085 microprocessor interrupts registers",
+"Measurements":"CRO bridges measurements instrumentation",
+"Aptitude":"aptitude reasoning shortcuts for competitive exams"
+};
+function ytLink(topic){
+  var q=encodeURIComponent((YT_QUERY[topic]||topic)+" BEL GATE lecture Hindi");
+  return "https://www.youtube.com/results?search_query="+q;
+}
+/* ============ Question bank ============ */
+/* format: [topic, question, [4 options], correctIndex, explanation] */
+var BANK=[];
+function Q(t,q,o,a,e){BANK.push({topic:t,q:q,opts:o,ans:a,exp:e,concept:CONCEPTS[t]||"",id:BANK.length});}
+/* ---- Networks ---- */
+Q("Networks","Thevenin equivalent circuit consists of:",["Current source in parallel with Rth","Voltage source Vth in series with Rth","Voltage source in parallel with Rth","Current source in series with Rth"],1,"Thevenin: Vth series mein Rth ke saath. Norton uska ulta (parallel) hota hai.");
+Q("Networks","Superposition theorem is applicable to:",["Linear circuits only","Non-linear circuits only","Both linear and non-linear","Circuits with dependent sources only"],0,"Superposition sirf linear circuits par lagta hai.");
+Q("Networks","In Norton theorem, Rn is equal to:",["Short-circuit resistance","Rth (Thevenin resistance)","Load resistance","Infinite resistance"],1,"Rn = Rth hamesha. In = short-circuit current.");
+Q("Networks","Maximum power transfer occurs when load resistance RL equals:",["Zero","Infinite","Rth","2 × Rth"],2,"RL = Rth par maximum power milti hai (efficiency tab 50% hoti hai).");
+Q("Networks","KCL is based on conservation of:",["Energy","Charge","Momentum","Voltage"],1,"KCL = charge conservation; KVL = energy conservation.");
+Q("Networks","A 10 V source in series with 2 Ω and 3 Ω resistors: current is:",["5 A","2 A","3.33 A","1 A"],1,"Total R = 5 Ω, I = 10/5 = 2 A.");
+Q("Networks","Resistors 6 Ω and 3 Ω in parallel give equivalent:",["9 Ω","4.5 Ω","2 Ω","18 Ω"],2,"(6×3)/(6+3) = 2 Ω.");
+Q("Networks","In a series RLC circuit at resonance, impedance is:",["Maximum","Minimum and purely resistive","Purely inductive","Zero"],1,"Series resonance par XL = XC cancel, Z = R (minimum), current maximum.");
+Q("Networks","The time constant of an RC circuit is:",["R/C","RC","C/R","1/RC"],1,"τ = RC seconds. 5τ mein capacitor lagbhag full charge.");
+Q("Networks","An ideal voltage source has internal resistance:",["Infinite","Zero","1 Ω","Equal to load"],1,"Ideal voltage source: internal R = 0. Ideal current source: infinite.");
+Q("Networks","While finding Rth with dependent sources, we use:",["Short all sources","Open all sources","Test source method","Superposition"],2,"Dependent source ho to test voltage lagakar current napo, Rth = Vtest/Itest.");
+Q("Networks","Quality factor Q of a series RLC circuit is:",["R/(ωL)","ωL/R","ωRC","R/ωC"],1,"Q = ω0L/R = 1/(ω0CR). Q zyada = sharp resonance.");
+Q("Networks","A capacitor acts as ___ for DC steady state:",["Short circuit","Open circuit","Resistor","Inductor"],1,"DC steady state mein capacitor open, inductor short hota hai.");
+Q("Networks","Tellegen's theorem is based on:",["Conservation of energy","KCL only","KVL only","Superposition"],0,"Tellegen: total power absorbed = total power delivered.");
+/* ---- Analog ---- */
+Q("Analog","In a BJT, the relation between Ic and Ib is:",["Ic = Ib/β","Ic = β·Ib","Ic = β/Ib","Ic = Ib + β"],1,"Ic = β·Ib, aur Ie = Ic + Ib.");
+Q("Analog","Common-emitter amplifier phase shift between input and output is:",["0°","90°","180°","270°"],2,"CE amplifier output ulta (180°) hota hai — gain negative isiliye.");
+Q("Analog","Which configuration has highest input impedance?",["CE","CB","CC (emitter follower)","Cascode"],2,"CC/emitter follower: high input Z, low output Z, gain ≈ 1 — buffer ke liye best.");
+Q("Analog","For an op-amp inverting amplifier, gain =",["1 + Rf/R1","−Rf/R1","Rf/R1","−R1/Rf"],1,"Inverting gain = −Rf/R1. Non-inverting = 1 + Rf/R1.");
+Q("Analog","Barkhausen criterion for oscillation requires loop gain:",["Zero","Equal to 1 with 0°/360° phase","Less than 1","Infinite"],1,"|Aβ| = 1 aur total phase 0° ya 360°.");
+Q("Analog","Wien bridge oscillator is used for:",["RF generation","Audio frequency generation","Microwave generation","Pulse generation"],1,"Wien bridge audio range ke liye; LC oscillators RF ke liye.");
+Q("Analog","The transconductance gm of a BJT is:",["Ic/VT","VT/Ic","β/Ic","Ic·VT"],0,"gm = Ic/VT, VT ≈ 26 mV room temperature par.");
+Q("Analog","FET is a ___ controlled device:",["Current","Voltage","Power","Temperature"],1,"FET/MOSFET voltage-controlled, BJT current-controlled.");
+Q("Analog","Negative feedback in an amplifier:",["Increases gain and distortion","Decreases gain, improves stability and bandwidth","Increases distortion","Has no effect"],1,"Negative feedback: gain kam, lekin stability, bandwidth behtar, distortion kam.");
+Q("Analog","CMRR of an ideal op-amp is:",["Zero","Unity","Infinite","40 dB"],2,"Ideal op-amp: infinite gain, infinite CMRR, zero offset.");
+Q("Analog","A differential amplifier amplifies:",["Common-mode signal","Difference of two inputs","Sum of inputs","Only DC"],1,"Diff amp dono inputs ke difference ko amplify karta hai, common noise reject.");
+Q("Analog","Class B amplifier maximum efficiency is:",["25%","50%","78.5%","100%"],2,"Class A 25% (transformer ke saath 50%), Class B 78.5%, Class C ~100% ke paas.");
+Q("Analog","In a Hartley oscillator, feedback is taken from:",["Capacitive divider","Tapped inductor","Resistive divider","Crystal"],1,"Hartley = tapped inductor; Colpitts = capacitive divider. Yaad rakho ulta mat karna.");
+Q("Analog","Slew rate of op-amp is measured in:",["V/s","A/s","Hz","dB"],0,"Slew rate = output voltage change ki max rate, V/µs mein aam taur par.");
+Q("Analog","Emitter resistor with bypass capacitor in CE amplifier:",["Reduces AC gain","Increases AC gain","Stops amplification","Increases distortion only"],1,"Bypass capacitor AC ke liye Re ko short karta hai, gain badhta hai.");
+Q("Analog","Pinch-off voltage in JFET is the Vgs at which:",["Drain current is maximum","Drain current becomes nearly zero","Gate current flows","Breakdown occurs"],1,"Vgs = Vp par channel pinch ho jata hai, Id ≈ 0.");
+/* ---- Devices ---- */
+Q("Devices","Forward voltage drop of a silicon diode is approximately:",["0.3 V","0.7 V","1.5 V","0 V"],1,"Si ≈ 0.7 V, Ge ≈ 0.3 V. Exam favourite.");
+Q("Devices","Zener diode is mainly used as:",["Rectifier","Voltage regulator","Amplifier","Oscillator"],1,"Zener reverse breakdown region mein voltage constant rakhta hai.");
+Q("Devices","SCR can be turned OFF by:",["Removing gate signal","Reducing anode current below holding current","Increasing gate current","Applying positive gate pulse"],1,"SCR gate se on hota hai, off sirf anode current holding se neeche jaane par.");
+Q("Devices","LED emits light when it is:",["Reverse biased","Forward biased","Unbiased","In breakdown"],1,"LED forward bias mein light deta hai; photodiode reverse mein sense karta hai.");
+Q("Devices","In an n-type semiconductor, majority carriers are:",["Holes","Electrons","Protons","Ions"],1,"n-type: electrons majority; p-type: holes majority.");
+Q("Devices","MOSFET gate terminal draws ___ DC current:",["Large","Almost zero","Equal to drain current","β times"],1,"Gate oxide insulated hai, isliye DC gate current ≈ 0, input impedance bahut high.");
+Q("Devices","Tunnel diode works on the principle of:",["Avalanche breakdown","Quantum tunnelling","Thermal emission","Photoelectric effect"],1,"Tunnel diode heavily doped, negative resistance region deta hai.");
+Q("Devices","The depletion region width increases with:",["Forward bias","Reverse bias","Temperature only","Light"],1,"Reverse bias depletion width badhata hai — varactor diode isi par kaam karta hai.");
+Q("Devices","Which device has negative resistance characteristic?",["Zener diode","Tunnel diode","LED","Photodiode"],1,"Tunnel diode (aur UJT) negative resistance dikhata hai.");
+Q("Devices","Intrinsic semiconductor at absolute zero (0 K) acts as:",["Conductor","Insulator","Superconductor","Semiconductor"],1,"0 K par koi free carrier nahi, insulator jaisa vyavhaar.");
+Q("Devices","DIAC is a ___ device:",["Unidirectional","Bidirectional trigger","Amplifier","Rectifier only"],1,"DIAC dono direction mein trigger hota hai, TRIAC ko trigger karne mein use hota hai.");
+Q("Devices","Hall effect is used to measure:",["Temperature","Magnetic field","Pressure","Humidity"],1,"Hall sensor magnetic field napta hai, carrier type bhi batata hai.");
+Q("Devices","Fermi level in n-type semiconductor lies:",["Near valence band","Near conduction band","Exactly at valence band","Below valence band"],1,"n-type mein Fermi level conduction band ke paas; p-type mein valence ke paas.");
+Q("Devices","A varactor diode is used as a voltage-variable:",["Resistor","Capacitor","Inductor","Current source"],1,"Reverse bias badlo, junction capacitance badalti hai — tuning circuits mein use.");
+/* ---- Digital ---- */
+Q("Digital","A JK flip-flop with J = K = 1 will:",["Set","Reset","Toggle","Hold"],2,"J=K=1 toggle — JK ki sabse khaas baat, SR mein ye invalid hota hai.");
+Q("Digital","Number of flip-flops needed for a mod-16 counter:",["2","3","4","16"],2,"2⁴ = 16 states, isliye 4 flip-flops.");
+Q("Digital","Half adder outputs are:",["Sum = A·B, Carry = A⊕B","Sum = A⊕B, Carry = A·B","Sum = A+B, Carry = A·B","Sum = A⊕B, Carry = A+B"],1,"Sum = XOR, Carry = AND. Rat lo, har paper mein aata hai.");
+Q("Digital","A 16:1 multiplexer needs ___ select lines:",["2","3","4","16"],2,"2⁴ = 16, isliye 4 select lines.");
+Q("Digital","De Morgan's theorem: NOT(A·B) equals:",["NOT A · NOT B","NOT A + NOT B","A + B","A·B"],1,"NAND = bubbled OR. NOT(A+B) = NOT A · NOT B.");
+Q("Digital","Gray code is used because:",["It is faster","Only one bit changes at a time","It uses fewer bits","It is error correcting"],1,"Ek baar mein ek bit change — rotary encoders, K-map mein useful.");
+Q("Digital","A D flip-flop output Q(next) equals:",["Q","NOT Q","D","Clock"],2,"D flip-flop data ko clock edge par copy karta hai — delay element.");
+Q("Digital","NAND gate is called universal gate because:",["It is cheapest","Any logic function can be built from NAND alone","It is fastest","It uses least power"],1,"NAND aur NOR dono universal gates hain.");
+Q("Digital","In a ring counter with 5 flip-flops, number of states is:",["32","10","5","25"],2,"Ring counter states = flip-flops ki sankhya (n), Johnson counter = 2n.");
+Q("Digital","2's complement of 0101 (4-bit) is:",["1010","1011","1101","0101"],1,"Pehle 1's complement 1010, phir +1 = 1011.");
+Q("Digital","Setup time of a flip-flop is:",["Time after clock edge data must stay","Time before clock edge data must be stable","Clock period","Propagation delay"],1,"Setup = clock se pehle, hold = clock ke baad data stable rehna chahiye.");
+Q("Digital","Which is a sequential circuit?",["Multiplexer","Adder","Counter","Decoder"],2,"Counter/flip-flop sequential (memory hai); MUX/adder combinational.");
+Q("Digital","Boolean expression A + A·B simplifies to:",["B","A","A·B","1"],1,"Absorption law: A + AB = A(1+B) = A.");
+Q("Digital","A full adder has ___ inputs and ___ outputs:",["2 inputs, 2 outputs","3 inputs, 2 outputs","3 inputs, 3 outputs","2 inputs, 1 output"],1,"Inputs A, B, Cin; outputs Sum, Cout.");
+Q("Digital","Race-around condition occurs in:",["D flip-flop","JK flip-flop when J=K=1 and clock pulse is long","SR latch","T flip-flop only"],1,"Master-slave JK is race-around ko khatm karta hai.");
+/* ---- Control ---- */
+Q("Control","A system is stable if all poles lie in:",["Right-half plane","Left-half plane","On imaginary axis only","At origin"],1,"Poles LHP mein = stable. RHP pole = unstable.");
+Q("Control","Damping ratio ζ = 1 means system is:",["Underdamped","Critically damped","Overdamped","Undamped"],1,"ζ<1 under (overshoot), ζ=1 critical, ζ>1 over, ζ=0 undamped.");
+Q("Control","Type of a system is determined by number of:",["Poles at origin in open loop","Zeros","Finite poles","Feedback paths"],0,"Type = open-loop integrators (1/s) ki sankhya.");
+Q("Control","Steady-state error for a type-1 system with step input is:",["Infinite","Finite","Zero","Equal to gain"],2,"Type-1 step error zero, ramp error finite (1/Kv).");
+Q("Control","Gain margin is measured at frequency where phase is:",["0°","−90°","−180°","−270°"],2,"Phase crossover (−180°) par gain margin; gain crossover par phase margin.");
+Q("Control","PID controller: integral action mainly:",["Increases overshoot","Eliminates steady-state error","Reduces noise","Adds phase lag only"],1,"I action steady-state error khatm karta hai; D overshoot kam karta hai.");
+Q("Control","Transfer function is defined under ___ initial conditions:",["Maximum","Zero","Steady","Any"],1,"Transfer function zero initial conditions par define hota hai.");
+Q("Control","Routh-Hurwitz criterion checks:",["Time response","Stability without finding roots","Frequency response","Steady-state error"],1,"Routh array ke first column mein sign change = RHP poles ki sankhya.");
+Q("Control","Peak overshoot depends mainly on:",["Natural frequency","Damping ratio","Steady-state gain","Type"],1,"Overshoot sirf ζ par nirbhar; settling time ζ aur ωn dono par.");
+Q("Control","In a feedback system, sensitivity to parameter variation:",["Increases","Decreases","Remains same","Becomes infinite"],1,"Negative feedback sensitivity kam karta hai — yahi feedback ka bada fayda hai.");
+Q("Control","Root locus starts at ___ and ends at ___:",["Zeros, poles","Poles, zeros (or infinity)","Origin, infinity","Infinity, origin"],1,"K=0 par poles se shuru, K→∞ par zeros/infinity par khatm.");
+Q("Control","A lead compensator adds:",["Phase lag","Phase lead, improves transient response","Steady-state error","Noise only"],1,"Lead = transient behtar; lag = steady-state behtar.");
+Q("Control","Bode plot magnitude is plotted in:",["Volts","Decibels (dB)","Radians","Percent"],1,"Magnitude dB mein, frequency log scale par.");
+Q("Control","Embedded system is best described as:",["A general-purpose PC","A dedicated system for a specific task","Only software","A network server"],1,"Embedded = ek fixed kaam ke liye hardware+software, jaise washing machine controller.");
+/* ---- Communications ---- */
+Q("Communications","Bandwidth of AM signal with message bandwidth fm is:",["fm","2fm","fm/2","4fm"],1,"AM bandwidth = 2fm (upper + lower sideband).");
+Q("Communications","If modulation index m > 1 in AM, result is:",["Better quality","Overmodulation and distortion","No carrier","FM conversion"],1,"m>1 overmodulation — envelope distort, isliye m ≤ 1 rakho.");
+Q("Communications","Carson's rule for FM bandwidth is:",["2fm","2(Δf + fm)","Δf + fm","2Δf"],1,"BW ≈ 2(Δf + fm). FM ki pehchan wala formula.");
+Q("Communications","FM is more immune to noise than AM because:",["Carrier power is less","Information is in frequency, amplitude noise can be limited","Bandwidth is less","It uses no carrier"],1,"Limiter amplitude noise hata deta hai, frequency mein information safe rehti hai.");
+Q("Communications","Nyquist sampling rate for a signal with fmax = 4 kHz is at least:",["4 kHz","8 kHz","2 kHz","16 kHz"],1,"fs ≥ 2×fmax = 8 kHz. Voice channel isiliye 8 kHz sampling.");
+Q("Communications","In PCM, the correct order is:",["Encoding → sampling → quantization","Sampling → quantization → encoding","Quantization → sampling → encoding","Sampling → encoding → quantization"],1,"Pehle sample, phir quantize (level fix), phir binary code.");
+Q("Communications","Superheterodyne receiver converts incoming signal to:",["Audio directly","Fixed intermediate frequency (IF)","Baseband only","Microwave"],1,"IF fixed (AM mein 455 kHz) — selectivity aur gain aasan ho jata hai.");
+Q("Communications","Image frequency rejection is improved by:",["Better IF amplifier","RF preselector / high IF","Louder speaker","More modulation"],1,"RF stage image ko pehle hi rokta hai; high IF bhi madad karta hai.");
+Q("Communications","In FM, modulation index β equals:",["Δf/fm","fm/Δf","Δf·fm","Δf + fm"],0,"β = Δf/fm. β>1 wideband FM, β<1 narrowband.");
+Q("Communications","Which modulation is most bandwidth efficient?",["AM","FM","SSB","DSB-SC"],2,"SSB sirf ek sideband bhejta hai, bandwidth = fm, power bhi bachta hai.");
+Q("Communications","Quantization error in PCM decreases when:",["Sampling rate decreases","Number of bits increases","Carrier frequency increases","Bandwidth decreases"],1,"Zyada bits = zyada levels = chhota step = kam quantization noise. Har bit ≈ 6 dB SNR sudhaar.");
+Q("Communications","A PLL (phase-locked loop) is used for:",["Power amplification","FM demodulation and frequency synthesis","Rectification","Filtering only"],1,"PLL phase lock karke FM demodulate karta hai, frequency synthesizer mein bhi.");
+Q("Communications","Pre-emphasis in FM is done to:",["Reduce bandwidth","Boost high frequencies before transmission to improve SNR","Remove carrier","Increase power"],1,"High frequencies ko pehle boost, receiver par de-emphasis — hiss kam hota hai.");
+Q("Communications","Shannon channel capacity depends on:",["Bandwidth and SNR","Only power","Only modulation","Antenna size"],0,"C = B·log2(1+SNR). Bandwidth ya SNR badhao, capacity badhegi.");
+Q("Communications","TDM stands for and is based on:",["Frequency division","Time division multiplexing — signals share time slots","Code division","Wavelength division"],1,"TDM mein har signal ko time slot; FDM mein frequency band milta hai.");
+Q("Communications","In digital communication, BER stands for:",["Bit error rate","Bandwidth efficiency ratio","Binary encoding rate","Baseband error range"],0,"BER = galat bits / total bits. Kam BER = behtar link.");
+/* ---- EM / Antennas ---- */
+Q("EM/Antennas","Wavelength of a 300 MHz signal in free space is:",["0.1 m","1 m","10 m","3 m"],1,"λ = c/f = 3×10⁸/3×10⁸ = 1 m.");
+Q("EM/Antennas","VSWR for a perfectly matched load is:",["0","1","Infinity","2"],1,"Perfect match Γ=0, VSWR=1. Mismatch badhe to VSWR badhta hai.");
+Q("EM/Antennas","A half-wave dipole has radiation resistance approximately:",["50 Ω","73 Ω","300 Ω","377 Ω"],1,"Dipole ≈ 73 Ω; folded dipole ≈ 300 Ω; free space impedance 377 Ω.");
+Q("EM/Antennas","In EM wave, E and H fields are:",["Parallel","Perpendicular to each other and to propagation","Opposite","In same plane as propagation"],1,"E ⊥ H ⊥ direction of propagation — transverse wave.");
+Q("EM/Antennas","Skin depth decreases when frequency:",["Decreases","Increases","Stays same","Becomes zero"],1,"Frequency zyada = current surface par simat jata hai, skin depth kam.");
+Q("EM/Antennas","Antenna gain is expressed in:",["Watts","dBi","Ohms","Hertz"],1,"Gain dBi (isotropic ke respect mein) ya dBd.");
+Q("EM/Antennas","Characteristic impedance of a lossless transmission line is:",["√(L/C)","√(C/L)","L/C","R + jωL"],0,"Z0 = √(L/C) lossless line ke liye.");
+Q("EM/Antennas","Poynting vector represents:",["Charge density","Power flow per unit area","Magnetic flux","Electric potential"],1,"S = E × H, W/m² mein power density.");
+Q("EM/Antennas","A Yagi-Uda antenna is mainly used for:",["Omnidirectional coverage","Directional reception (TV)","Underwater","Only satellite"],1,"Yagi directional hai — purane TV antenna wahi the.");
+Q("EM/Antennas","Reflection coefficient magnitude |Γ| = 1 means:",["Perfect match","Total reflection (open/short)","No power","Half power"],1,"Open ya short circuit par poori wave reflect hoti hai.");
+/* ---- Radar / Microwave ---- */
+Q("Radar/Microwave","Radar range is calculated by R =",["c·t","c·t/2","2c·t","c/t"],1,"Pulse jaata aur aata hai, isliye aadha: R = ct/2.");
+Q("Radar/Microwave","Doppler effect in radar is used to measure:",["Range","Target velocity","Target size","Altitude only"],1,"Frequency shift se radial velocity pata chalti hai.");
+Q("Radar/Microwave","Which device generates microwave power in radar transmitters?",["Klystron amplifier only","Magnetron","LED","Zener diode"],1,"Magnetron oscillator microwave power banata hai; klystron/TWT amplify karte hain.");
+Q("Radar/Microwave","Waveguide cannot propagate waves below its:",["Resonant frequency","Cutoff frequency","Carrier frequency","Modulation frequency"],1,"Cutoff se neeche wave evanescent ho jati hai, aage nahi badhti.");
+Q("Radar/Microwave","PRF (pulse repetition frequency) increased means unambiguous range:",["Increases","Decreases","Unchanged","Doubles"],1,"Zyada PRF = pulse jaldi-jaldi, door ka echo agle pulse se confuse — range kam.");
+Q("Radar/Microwave","A duplexer in radar:",["Doubles power","Lets one antenna transmit and receive","Doubles frequency","Stores echoes"],1,"Duplexer TX/RX ko ek hi antenna se jodta hai, receiver ko bachata hai.");
+Q("Radar/Microwave","Microwave frequencies are roughly in range:",["3 kHz – 300 kHz","300 MHz – 300 GHz","3 Hz – 300 Hz","Above 300 THz"],1,"Microwave ≈ 300 MHz se 300 GHz tak.");
+Q("Radar/Microwave","TWT (travelling wave tube) is used as:",["Oscillator only","Wideband microwave amplifier","Rectifier","Detector"],1,"TWT wide bandwidth par microwave amplify karta hai.");
+/* ---- Signals / DSP ---- */
+Q("Signals/DSP","Aliasing occurs when sampling rate is:",["More than Nyquist","Less than Nyquist rate","Exactly Nyquist","Infinite"],1,"fs < 2fmax ho to high frequency low jaisi dikhne lagti hai — aliasing.");
+Q("Signals/DSP","Convolution in time domain equals ___ in frequency domain:",["Addition","Multiplication","Division","Differentiation"],1,"Time convolution = frequency multiplication. Ulta bhi sach hai.");
+Q("Signals/DSP","Z-transform is used for:",["Continuous signals","Discrete-time signals","Only DC","Optical signals"],1,"Discrete ke liye Z, continuous ke liye Laplace/Fourier.");
+Q("Signals/DSP","An LTI system is stable if impulse response is:",["Absolutely summable/integrable (BIBO)","Increasing","Sinusoidal","Zero"],0,"BIBO stability: Σ|h[n]| < ∞.");
+Q("Signals/DSP","FFT is:",["A different transform from DFT","Fast algorithm to compute DFT","Analog filter","Sampling method"],1,"FFT DFT ko hi tez calculate karta hai, result wahi.");
+Q("Signals/DSP","Unit step function u(t) value for t < 0 is:",["1","0","0.5","Infinite"],1,"u(t)=0 (t<0), 1 (t>0). Impulse δ(t) iska derivative hai.");
+Q("Signals/DSP","FIR filter is always:",["Unstable","Stable and can have linear phase","IIR type","Analog"],1,"FIR hamesha stable, linear phase possible — DSP ki khaas baat.");
+Q("Signals/DSP","Laplace transform of unit step u(t) is:",["1","1/s","s","1/s²"],1,"u(t) ↔ 1/s; ramp t·u(t) ↔ 1/s²; δ(t) ↔ 1.");
+Q("Signals/DSP","Energy of a signal x(t) is:",["∫|x(t)|dt","∫|x(t)|²dt","x(0)","Maximum value"],1,"Energy = ∫|x|²dt. Power signal ke liye average |x|².");
+Q("Signals/DSP","Causal system output depends on:",["Future inputs","Present and past inputs only","Only future","No input"],1,"Causal = bhavishya nahi dekh sakta, real-time system causal hota hai.");
+/* ---- Microprocessors ---- */
+Q("Microprocessors","8085 is a ___ bit microprocessor:",["4","8","16","32"],1,"8085 8-bit hai, address bus 16-bit = 64KB memory.");
+Q("Microprocessors","Highest priority interrupt in 8085 is:",["INTR","RST 5.5","TRAP","RST 7.5"],2,"Priority: TRAP > RST 7.5 > 6.5 > 5.5 > INTR.");
+Q("Microprocessors","Accumulator in 8085 is register:",["B","A","H","SP"],1,"A accumulator hai, arithmetic ka centre.");
+Q("Microprocessors","Program counter (PC) in 8085 holds:",["Data","Address of next instruction","Stack top","Flags"],1,"PC agle instruction ka address rakhta hai; SP stack ka top.");
+Q("Microprocessors","ALE signal in 8085 is used for:",["Reset","Demultiplexing address/data bus","Interrupt","Clock"],1,"AD0–AD7 par address aur data alag karne ke liye ALE.");
+Q("Microprocessors","Which flag is set when result is zero?",["Sign","Zero","Carry","Parity"],1,"Zero flag result zero hone par set hota hai.");
+Q("Microprocessors","8085 address bus is ___ bits, memory capacity ___:",["8 bits, 256 B","16 bits, 64 KB","20 bits, 1 MB","12 bits, 4 KB"],1,"2¹⁶ = 65536 = 64KB.");
+Q("Microprocessors","Microcontroller differs from microprocessor because it has:",["Only CPU","CPU + memory + I/O on one chip","No CPU","Only memory"],1,"Microcontroller ek chip par poora system — embedded ke liye.");
+Q("Microprocessors","RST 7.5 interrupt is:",["Level triggered","Edge triggered","Software only","Non-maskable"],1,"7.5 edge, 6.5/5.5 level triggered. TRAP non-maskable hai.");
+Q("Microprocessors","Instruction MOV A,B in 8085:",["Adds B to A","Copies B into A","Moves A to memory","Compares A and B"],1,"MOV destination, source — B ki copy A mein.");
+/* ---- Measurements ---- */
+Q("Measurements","CRO is used to measure:",["Only resistance","Waveform voltage and time period","Weight","Temperature"],1,"CRO waveform dikhata hai — amplitude aur period dono nap sakte ho.");
+Q("Measurements","Wheatstone bridge measures:",["Capacitance","Unknown resistance","Inductance","Frequency"],1,"Wheatstone = resistance; Maxwell = inductance; Schering = capacitance.");
+Q("Measurements","Schering bridge is used for measuring:",["Resistance","Capacitance and dielectric loss","Inductance","Current"],1,"Schering capacitance ke liye, Wien bridge frequency ke liye.");
+Q("Measurements","Lissajous pattern on CRO is used to compare:",["Resistance","Frequency and phase","Power","Temperature"],1,"Do signals ka frequency ratio aur phase difference Lissajous se milta hai.");
+Q("Measurements","Accuracy means:",["Repeatability of readings","Closeness to true value","Speed of measurement","Resolution"],1,"Accuracy = sach ke paas; precision = readings ka aapas mein paas hona.");
+Q("Measurements","A moving coil (PMMC) meter measures:",["AC only","DC only","Both AC and DC equally","Frequency"],1,"PMMC sirf DC; AC ke liye rectifier lagana padta hai.");
+Q("Measurements","Q-meter measures:",["Quality factor of coil","Charge","Quantity","Quantum"],0,"Q-meter coil ka Q aur inductance napta hai, resonance par kaam karta hai.");
+Q("Measurements","Digital multimeter display 3½ digit means maximum reading:",["999","1999","3999","9999"],1,"3½ digit = 1999 tak (half digit sirf 0/1).");
+/* ---- Aptitude conceptual ---- */
+Q("Aptitude","Choose correct sentence:",["She go to school daily.","She goes to school daily.","She going school daily.","She gone to school daily."],1,"He/She/It ke saath verb mein 's/es' lagta hai — goes.");
+Q("Aptitude","Synonym of 'rapid' is:",["Slow","Fast","Weak","Late"],1,"Rapid = fast/tezz. Antonym slow hoga.");
+Q("Aptitude","If A is taller than B and B is taller than C, then:",["C is tallest","A is tallest","B is tallest","Cannot say"],1,"A > B > C, isliye A sabse lamba.");
+Q("Aptitude","Odd one out: 2, 3, 5, 7, 9, 11",["2","9","11","3"],1,"9 prime nahi hai, baaki sab prime hain.");
+Q("Aptitude","In a mirror image, left and right are interchanged. What happens to top and bottom?",["They also interchange","They remain the same","They turn upside down","They disappear"],1,"Mirror mein sirf left-right ulta hota hai.");
+Q("Aptitude","Antonym of 'ancient' is:",["Old","Modern","Antique","Past"],1,"Ancient ka ulta modern/new.");
+Q("Aptitude","Fill blank: He has been working here ___ 2020.",["from","since","for","at"],1,"Point of time ke saath 'since', duration ke saath 'for'.");
+Q("Aptitude","If today is Wednesday, day after 10 days will be:",["Friday","Saturday","Sunday","Monday"],1,"10 mod 7 = 3 din aage: Wed + 3 = Saturday.");
+Q("Aptitude","Blood relation: Mother's brother is your:",["Maternal uncle","Cousin","Nephew","Grandfather"],0,"Maa ke bhai = mama (maternal uncle).");
+Q("Aptitude","Series: 1, 4, 9, 16, 25, ?",["30","36","49","32"],1,"Squares hain: 1²,2²,3²,4²,5²,6²=36.");
+/* ---- Generated numericals (answers computed, verified by formula) ---- */
+function fmt(n){var r=Math.round(n*100)/100;return (r%1===0)?String(r):String(r);}
+function NQ(t,q,correct,distractors,unit,exp){
+  var vals=[correct],seen={};seen[fmt(correct)]=1;
+  distractors.forEach(function(v){
+    var x=v,guard=0;
+    while(seen[fmt(x)]&&guard<20){x=(x===0?1:x*1.5+1);guard++;}
+    seen[fmt(x)]=1;vals.push(x);
+  });
+  var opts=vals.map(function(v){return fmt(v)+(unit?" "+unit:"");});
+  Q(t,q,opts,0,exp);
+}
+(function(){
+var i,a,b,c;
+var par=[[4,4],[6,6],[10,10],[12,4],[20,5],[8,8],[15,10],[9,18]];
+for(i=0;i<par.length;i++){a=par[i][0];b=par[i][1];c=a*b/(a+b);NQ("Networks",a+" Ω and "+b+" Ω resistors are in parallel. Equivalent resistance?",c,[a+b,c*2,Math.abs(a-b)||c+3],"Ω","Parallel: Req = (R1×R2)/(R1+R2) = ("+a+"×"+b+")/"+(a+b)+" = "+fmt(c)+" Ω.");}
+var vd=[[12,2,4],[20,5,5],[9,1,2],[24,4,8],[15,3,2],[10,3,7]];
+for(i=0;i<vd.length;i++){a=vd[i][0];b=vd[i][1];c=vd[i][2];var v=a*c/(b+c);NQ("Networks",a+" V source is in series with "+b+" Ω and "+c+" Ω. Voltage across the "+c+" Ω resistor (voltage divider)?",v,[a*b/(b+c),a/2,a],"V","Voltage divider: V = Vs × R2/(R1+R2) = "+a+"×"+c+"/"+(b+c)+" = "+fmt(v)+" V.");}
+var pw=[[10,5],[20,10],[12,6],[9,3],[15,5]];
+for(i=0;i<pw.length;i++){a=pw[i][0];b=pw[i][1];c=a*a/b;NQ("Networks",a+" V is applied across a "+b+" Ω resistor. Power dissipated?",c,[a/b,a*b,c/2],"W","P = V²/R = "+(a*a)+"/"+b+" = "+fmt(c)+" W.");}
+var rc=[[10,100],[5,200],[20,50],[2,500]];
+for(i=0;i<rc.length;i++){a=rc[i][0];b=rc[i][1];c=a*b/1000;NQ("Networks","R = "+a+" kΩ, C = "+b+" µF. RC time constant τ?",c,[c*10,c/10,a*b],"s","τ = RC = "+a+"×10³ × "+b+"×10⁻⁶ = "+fmt(c)+" s.");}
+var res=[[1,100],[4,25],[10,10]];
+for(i=0;i<res.length;i++){a=res[i][0];b=res[i][1];c=1/(2*Math.PI*Math.sqrt(a*1e-3*b*1e-6))/1000;NQ("Networks","L = "+a+" mH, C = "+b+" µF. Approximate series resonance frequency?",Math.round(c*10)/10,[Math.round(c*20)/10,Math.round(c*5)/10,Math.round(c*31.4)/10],"kHz","f0 = 1/(2π√LC) ≈ "+fmt(Math.round(c*10)/10)+" kHz.");}
+
+var inv=[[10,100],[5,50],[10,47],[2,20],[10,220],[4,40]];
+for(i=0;i<inv.length;i++){a=inv[i][0];b=inv[i][1];c=-b/a;NQ("Analog","Op-amp inverting amplifier: R1 = "+a+" kΩ, Rf = "+b+" kΩ. Voltage gain?",c,[b/a,1+b/a,-a/b],"","Gain = −Rf/R1 = −"+b+"/"+a+" = "+fmt(c)+". Minus sign phase ulta dikhata hai.");}
+var non=[[10,90],[10,40],[5,45],[10,10]];
+for(i=0;i<non.length;i++){a=non[i][0];b=non[i][1];c=1+b/a;NQ("Analog","Op-amp non-inverting amplifier: R1 = "+a+" kΩ, Rf = "+b+" kΩ. Gain?",c,[b/a,-b/a,1+a/b],"","Gain = 1 + Rf/R1 = 1 + "+b+"/"+a+" = "+fmt(c)+".");}
+var beta=[[2,20],[1,10],[3,30],[5,25]];
+for(i=0;i<beta.length;i++){a=beta[i][0];b=beta[i][1];c=a*1000/b;NQ("Analog","In a BJT, Ic = "+a+" mA and Ib = "+b+" µA. What is β (hFE)?",c,[c/2,c*2,a*b],"","β = Ic/Ib = "+a+" mA / "+b+" µA = "+fmt(c)+".");}
+var ce=[[40,5],[20,10],[50,2],[25,4]];
+for(i=0;i<ce.length;i++){a=ce[i][0];b=ce[i][1];c=-a*b;NQ("Analog","CE amplifier: gm = "+a+" mS, Rc = "+b+" kΩ. Approximate voltage gain?",c,[a*b,-a/b,a+b],"","Av ≈ −gm·Rc = −"+a+"×"+b+" = "+fmt(c)+" (mS×kΩ dimensionless hota hai).");}
+var wien=[[10,0.01],[16,0.01],[10,0.1]];
+for(i=0;i<wien.length;i++){a=wien[i][0];b=wien[i][1];c=1/(2*Math.PI*a*1000*b*1e-6);NQ("Analog","Wien bridge oscillator: R = "+a+" kΩ, C = "+b+" µF. Approximate oscillation frequency?",Math.round(c),[Math.round(c*2),Math.round(c/2),Math.round(c*6.28)],"Hz","f = 1/(2πRC) ≈ "+Math.round(c)+" Hz.");}
+
+var dio=[[5.7,1],[10.7,2],[3.7,1],[12.7,4]];
+for(i=0;i<dio.length;i++){a=dio[i][0];b=dio[i][1];c=(a-0.7)/b;NQ("Devices","A silicon diode (0.7 V drop) is in series with a "+b+" kΩ resistor and a "+a+" V supply. Diode current?",c,[a/b,c*2,c/2],"mA","I = (Vs − 0.7)/R = ("+a+" − 0.7)/"+b+"k = "+fmt(c)+" mA.");}
+var led=[[5,2,15],[9,2,35],[12,3,45]];
+for(i=0;i<led.length;i++){a=led[i][0];b=led[i][1];c=led[i][2];var r=(a-b)/(c/1000);NQ("Devices","An LED (forward drop "+b+" V) is to run from a "+a+" V supply at "+c+" mA. Series resistor needed?",Math.round(r),[Math.round(r*2),Math.round(r/2),Math.round(a/(c/1000))],"Ω","R = (Vs − Vled)/I = ("+a+"−"+b+")/"+c+"mA ≈ "+Math.round(r)+" Ω.");}
+
+var bin=["1010","1101","10011","1111","10101","1000"];
+for(i=0;i<bin.length;i++){c=parseInt(bin[i],2);NQ("Digital","Decimal value of binary "+bin[i]+"?",c,[c+2,c-2,c*2],"","Har bit ki weight 2 ki power hai: "+bin[i]+"₂ = "+c+"₁₀.");}
+var bits=[8,32,64,128];
+for(i=0;i<bits.length;i++){c=Math.log2(bits[i]);NQ("Digital","How many flip-flops are needed for a mod-"+bits[i]+" counter?",c,[c+1,c-1,bits[i]/2],"","2^n = "+bits[i]+" ⇒ n = "+c+" flip-flops.");}
+var fd=[[16,4],[8,3],[32,5],[4,2]];
+for(i=0;i<fd.length;i++){a=fd[i][0];b=fd[i][1];c=a/Math.pow(2,b);NQ("Digital","A binary counter with "+b+" flip-flops has a "+a+" kHz clock. Output frequency?",c,[a/b,a*2,c*2],"kHz","Har flip-flop frequency aadhi karta hai: fout = "+a+"/2^"+b+" = "+fmt(c)+" kHz.");}
+var mx=[4,8,32];
+for(i=0;i<mx.length;i++){c=Math.log2(mx[i]);NQ("Digital",mx[i]+":1 multiplexer — how many select lines?",c,[c+1,c-1,mx[i]/2],"","2^n = "+mx[i]+" ⇒ n = "+c+" select lines.");}
+
+var st=[[0.5,10],[0.5,20],[1,5],[0.25,8]];
+for(i=0;i<st.length;i++){a=st[i][0];b=st[i][1];c=4/(a*b);NQ("Control","Second-order system: ζ = "+a+", ωn = "+b+" rad/s. Approximate settling time (2% band)?",c,[2/(a*b),1/(a*b),c*2],"s","ts ≈ 4/(ζωn) = 4/("+a+"×"+b+") = "+fmt(c)+" s.");}
+var db=[10,100,1000,10000];
+for(i=0;i<db.length;i++){c=20*Math.log10(db[i]);NQ("Control","Voltage gain is "+db[i]+". How much is that in dB?",c,[10*Math.log10(db[i]),c+20,c-10],"dB","dB = 20·log10(gain) = 20×"+Math.log10(db[i])+" = "+fmt(c)+" dB.");}
+var zt=[0.3,1,2];
+for(i=0;i<zt.length;i++){a=zt[i];var lbl=a<1?"Underdamped (with overshoot)":(a===1?"Critically damped":"Overdamped");var others=["Underdamped (with overshoot)","Critically damped","Overdamped","Undamped"].filter(function(x){return x!==lbl;});Q("Control","Damping ratio ζ = "+a+". How does the system behave?",[lbl,others[0],others[1],others[2]],0,"ζ<1 underdamped, ζ=1 critically damped, ζ>1 overdamped. Yahan ζ="+a+".");}
+
+var am=[[5,10],[8,10],[3,6],[9,12],[4,8]];
+for(i=0;i<am.length;i++){a=am[i][0];b=am[i][1];c=a/b;NQ("Communications","In AM, message amplitude is "+a+" V and carrier amplitude is "+b+" V. Modulation index m?",c,[b/a,c/2,1],"","m = Vm/Vc = "+a+"/"+b+" = "+fmt(c)+". m ≤ 1 hona chahiye.");}
+var sb=[[1000,5],[500,2],[100,3],[2000,10]];
+for(i=0;i<sb.length;i++){a=sb[i][0];b=sb[i][1];NQ("Communications","AM carrier "+a+" kHz, message "+b+" kHz. Upper sideband frequency?",a+b,[a-b,a,a+2*b],"kHz","USB = fc + fm = "+a+" + "+b+" = "+(a+b)+" kHz. LSB = fc − fm.");}
+var fm=[[75,15],[50,10],[25,5],[100,20],[40,8]];
+for(i=0;i<fm.length;i++){a=fm[i][0];b=fm[i][1];c=2*(a+b);NQ("Communications","FM: frequency deviation Δf = "+a+" kHz, message fm = "+b+" kHz. Bandwidth by Carson's rule?",c,[a+b,2*b,2*a],"kHz","BW = 2(Δf + fm) = 2("+a+"+"+b+") = "+c+" kHz.");}
+var ny=[3,5,10,20];
+for(i=0;i<ny.length;i++){NQ("Communications","A signal has maximum frequency "+ny[i]+" kHz. Minimum sampling rate (Nyquist)?",2*ny[i],[ny[i],ny[i]/2,4*ny[i]],"kHz","fs ≥ 2×fmax = "+(2*ny[i])+" kHz.");}
+var pcm=[4,8,10,12];
+for(i=0;i<pcm.length;i++){c=Math.pow(2,pcm[i]);NQ("Communications","PCM uses "+pcm[i]+" bits/sample. How many quantization levels?",c,[pcm[i]*10,c/2,c*2],"","Levels = 2^bits = 2^"+pcm[i]+" = "+c+".");}
+
+var wl=[100,150,600,30,75];
+for(i=0;i<wl.length;i++){c=300/wl[i];NQ("EM/Antennas","Wavelength of a "+wl[i]+" MHz signal in free space?",c,[c*2,c/2,c*10],"m","λ = c/f = 300/"+wl[i]+" = "+fmt(c)+" m (f MHz mein ho to λ(m)=300/f).");}
+var vs=[0.5,0.2,0.33,0];
+for(i=0;i<vs.length;i++){a=vs[i];c=(1+a)/(1-a);NQ("EM/Antennas","Reflection coefficient |Γ| = "+a+". VSWR?",Math.round(c*100)/100,[Math.round((1-a)/(1+a)*100)/100,1+a,2],"","VSWR = (1+|Γ|)/(1−|Γ|) = "+fmt(Math.round(c*100)/100)+".");}
+var dp=[100,200,50,300];
+for(i=0;i<dp.length;i++){c=300/dp[i]/2;NQ("EM/Antennas","Approximate length of a half-wave dipole for "+dp[i]+" MHz?",c,[c*2,c/2,c*4],"m","λ = "+fmt(300/dp[i])+" m, dipole = λ/2 = "+fmt(c)+" m.");}
+
+var rg=[10,20,50,100,4];
+for(i=0;i<rg.length;i++){a=rg[i];c=3e8*a*1e-6/2/1000;NQ("Radar/Microwave","A radar echo returns after "+a+" µs. Target range?",c,[c*2,c/2,c*10],"km","R = ct/2 = 3×10⁸×"+a+"µs/2 = "+fmt(c)+" km.");}
+var prf=[1000,500,2000,3000];
+for(i=0;i<prf.length;i++){a=prf[i];c=3e8/(2*a)/1000;NQ("Radar/Microwave","Radar PRF = "+a+" Hz. Maximum unambiguous range?",c,[c*2,c/2,c*10],"km","Rmax = c/(2×PRF) = "+fmt(c)+" km.");}
+var wg=[3,2,5];
+for(i=0;i<wg.length;i++){a=wg[i];c=2*a;NQ("Radar/Microwave","A rectangular waveguide has broad wall a = "+a+" cm. Cutoff wavelength λc for the TE10 mode?",c,[a,c*2,a/2],"cm","TE10 ke liye λc = 2a = "+c+" cm.");}
+
+var conv=[[3,4],[5,5],[10,4],[7,3]];
+for(i=0;i<conv.length;i++){a=conv[i][0];b=conv[i][1];c=a+b-1;NQ("Signals/DSP","Length of the linear convolution of a length-"+a+" and a length-"+b+" sequence?",c,[a+b,a*b,Math.max(a,b)],"","Length = L + M − 1 = "+a+"+"+b+"−1 = "+c+".");}
+var fft=[8,16,32,64];
+for(i=0;i<fft.length;i++){a=fft[i];c=(a/2)*Math.log2(a);NQ("Signals/DSP","Total butterflies (approx. complex multiplications) in a "+a+"-point FFT?",c,[a*a,a*Math.log2(a),a/2],"","Butterflies = (N/2)·log₂N = "+(a/2)+"×"+Math.log2(a)+" = "+c+".");}
+var fres=[[8000,1024],[16000,2048],[4000,512],[8000,512]];
+for(i=0;i<fres.length;i++){a=fres[i][0];b=fres[i][1];c=a/b;NQ("Signals/DSP","Sampling rate "+a+" Hz, DFT size "+b+". Frequency resolution?",Math.round(c*100)/100,[Math.round(c*200)/100,Math.round(c*50)/100,a/1000],"Hz","Δf = fs/N = "+a+"/"+b+" ≈ "+fmt(Math.round(c*100)/100)+" Hz.");}
+
+var mem=[10,12,14,16];
+for(i=0;i<mem.length;i++){a=mem[i];c=Math.pow(2,a)/1024;NQ("Microprocessors","Address bus is "+a+" bits. Addressable memory?",c,[c*2,c/2,a*2],"KB","Memory = 2^"+a+" bytes = "+fmt(c)+" KB.");}
+var al=[[4,"KB"],[16,"KB"],[64,"KB"]];
+for(i=0;i<al.length;i++){a=al[i][0];c=Math.log2(a*1024);NQ("Microprocessors","Address lines needed to address "+a+" KB of memory?",c,[c+1,c-1,a],"","2^n = "+a+"×1024 ⇒ n = "+c+" lines.");}
+
+var cro=[[2,1],[5,2],[1,0.5],[4,2],[10,5]];
+for(i=0;i<cro.length;i++){a=cro[i][0];b=cro[i][1];c=1/(a*b);NQ("Measurements","On a CRO, one cycle covers "+a+" divisions with time base "+b+" ms/div. Signal frequency?",c*1000,[c*500,c*2000,a*b*100],"Hz","Period = "+a+"×"+b+" = "+fmt(a*b)+" ms, f = 1/T = "+fmt(c*1000)+" Hz.");}
+var err=[[100,98],[50,49],[200,190],[10,9.5]];
+for(i=0;i<err.length;i++){a=err[i][0];b=err[i][1];c=Math.abs(a-b)/a*100;NQ("Measurements","True value "+a+", measured value "+b+". Percentage error?",c,[c*2,c/2,Math.abs(a-b)],"%","% error = |true−measured|/true × 100 = "+fmt(c)+"%.");}
+var br=[[100,200,50],[10,20,30],[1000,500,200],[50,100,25]];
+for(i=0;i<br.length;i++){a=br[i][0];b=br[i][1];c=br[i][2];var rx=b*c/a;NQ("Measurements","Wheatstone bridge at balance: R1="+a+" Ω, R2="+b+" Ω, R3="+c+" Ω. Unknown Rx = R2·R3/R1?",rx,[rx*2,rx/2,a+b+c],"Ω","Balance par Rx = R2·R3/R1 = "+b+"×"+c+"/"+a+" = "+fmt(rx)+" Ω.");}
+
+/* Aptitude generated */
+var pct=[[20,150],[15,200],[25,80],[10,450],[30,300],[40,250]];
+for(i=0;i<pct.length;i++){a=pct[i][0];b=pct[i][1];c=a*b/100;NQ("Aptitude","What is "+a+"% of "+b+"?",c,[c*2,c/2,b-a],"",a+"% of "+b+" = "+b+"×"+a+"/100 = "+fmt(c)+".");}
+var ratio=[[2,3,500],[3,5,800],[1,4,250],[5,7,600],[2,7,450]];
+for(i=0;i<ratio.length;i++){a=ratio[i][0];b=ratio[i][1];c=ratio[i][2];var share=c*a/(a+b);NQ("Aptitude","₹"+c+" is divided in the ratio "+a+":"+b+". How much does the first share get?",share,[c*b/(a+b),c/2,share*2],"₹","Total parts = "+(a+b)+", pehla hissa = "+c+"×"+a+"/"+(a+b)+" = ₹"+fmt(share)+".");}
+var spd=[[60,2],[45,4],[80,3],[50,5],[36,2.5]];
+for(i=0;i<spd.length;i++){a=spd[i][0];b=spd[i][1];c=a*b;NQ("Aptitude","A train travels at "+a+" km/h for "+b+" hours. Distance covered?",c,[a/b,c/2,a+b],"km","Distance = speed × time = "+a+"×"+b+" = "+fmt(c)+" km.");}
+var avg=[[10,20,30],[5,15,25],[40,50,60],[12,18,24]];
+for(i=0;i<avg.length;i++){a=avg[i];c=(a[0]+a[1]+a[2])/3;NQ("Aptitude","Average of the numbers "+a.join(", ")+"?",c,[c+5,c-5,a[0]+a[1]+a[2]],"","Average = total/count = "+(a[0]+a[1]+a[2])+"/3 = "+fmt(c)+".");}
+var prof=[[100,120],[200,260],[500,450],[80,100]];
+for(i=0;i<prof.length;i++){a=prof[i][0];b=prof[i][1];c=Math.abs(b-a)/a*100;NQ("Aptitude","Cost price ₹"+a+", selling price ₹"+b+". Profit/loss percentage?",c,[Math.abs(b-a),c*2,c/2],"%","% = |SP−CP|/CP × 100 = "+fmt(c)+"% ("+(b>a?"profit":"loss")+").");}
+var si=[[1000,10,2],[5000,8,3],[2000,5,4],[10000,12,1]];
+for(i=0;i<si.length;i++){a=si[i][0];b=si[i][1];c=si[i][2];var intr=a*b*c/100;NQ("Aptitude","Simple interest on ₹"+a+" at "+b+"% per year for "+c+" years?",intr,[intr*2,intr/2,a*b/100],"₹","SI = P×R×T/100 = "+a+"×"+b+"×"+c+"/100 = ₹"+fmt(intr)+".");}
+var work=[[10,15],[6,12],[20,20],[12,6]];
+for(i=0;i<work.length;i++){a=work[i][0];b=work[i][1];c=a*b/(a+b);NQ("Aptitude","A can do a work in "+a+" days and B in "+b+" days. Working together, how many days will they take?",c,[a+b,(a+b)/2,c*2],"days","Ek din ka kaam = 1/"+a+"+1/"+b+", total din = "+fmt(c)+".");}
+var ser=[[2,3],[5,4],[10,7],[3,6],[7,5]];
+for(i=0;i<ser.length;i++){a=ser[i][0];b=ser[i][1];var seq=[a,a+b,a+2*b,a+3*b];NQ("Aptitude","Series: "+seq.join(", ")+", ? Next number?",a+4*b,[a+4*b+b,a+4*b-b,a+5*b],"","Har baar +"+b+" jud raha hai, agla = "+(a+4*b)+".");}
+var sq=[12,15,25];
+for(i=0;i<sq.length;i++){a=sq[i];NQ("Aptitude","What is "+a+"² (square)?",a*a,[a*2,a*a+a,a*a-a],"",a+"×"+a+" = "+(a*a)+".");}
+})();
+/* ============ App logic ============ */
+var QUOTAS={"Analog":14,"Devices":11,"Control":11,"Digital":11,"Networks":10,"Communications":15,"EM/Antennas":7,"Radar/Microwave":5,"Signals/DSP":9,"Microprocessors":4,"Measurements":3,"Aptitude":25};
+var DAYS=[
+ {date:"2026-12-17",label:"Day 1 — 17 Dec",title:"Diagnostic Full Mock",desc:"The first test. It shows where Geetu is strong and where she is weak. Do not worry about the score; just take it honestly."},
+ {date:"2026-12-18",label:"Day 2 — 18 Dec",title:"Weak-Topic Heavy Mock",desc:"More questions from yesterday's weak topics. First read the teaching in your result, then take this mock."},
+ {date:"2026-12-19",label:"Day 3 — 19 Dec",title:"Weak-Topic Heavy Mock",desc:"Weak areas are targeted again. The goal: do not repeat the same mistakes."},
+ {date:"2026-12-20",label:"Day 4 — 20 Dec",title:"Weak-Topic Heavy Mock",desc:"Focus on speed and accuracy. 125 questions in 120 minutes — about 57 seconds per question."},
+ {date:"2026-12-21",label:"Day 5 — 21 Dec",title:"Final Full Mock + Revision",desc:"The final full mock, just like the paper. After this, only weak-topic revision and formulas. The paper is tomorrow!"}
+];
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function istToday(){
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+  catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+}
+var IS_DEMO=/(?:[?&]demo=arya(?:&|$))/.test(location.search)||location.hash==="#demo-arya";
+var INPROGRESS_KEY="geetu_bel_inprogress_v1";
+function loadInProgress(){try{var v=JSON.parse(localStorage.getItem(INPROGRESS_KEY)||"null");return (v&&v.qs&&v.qs.length)?v:null;}catch(e){return null;}}
+function clearInProgress(){try{localStorage.removeItem(INPROGRESS_KEY);}catch(e){}}
+function saveInProgress(){
+  if(!test||!test.active||test.isDemo)return;
+  try{localStorage.setItem(INPROGRESS_KEY,JSON.stringify({
+    qs:test.qs,answers:test.answers,marked:test.marked,idx:test.idx,
+    secondsLeft:test.secondsLeft,totalSeconds:test.totalSeconds,
+    violations:test.violations,title:test.title,type:test.type,
+    dayIdx:test.dayIdx,isPractice:test.isPractice,weak:test.weak||null,
+    savedAt:Date.now()}));}catch(e){}
+}
+window.addEventListener("pagehide",saveInProgress);
+document.addEventListener("visibilitychange",function(){if(document.hidden)saveInProgress();});
+function loadHistory(){try{return JSON.parse(localStorage.getItem("geetu_bel_history_v1")||"[]");}catch(e){return[];}}
+function saveHistory(h){try{localStorage.setItem("geetu_bel_history_v1",JSON.stringify(h));}catch(e){}}
+/* ---- Online result storage ----
+   The shared index object maps each 4-digit code to that result's own storage
+   object on the same free service: attemptsByCode = { "4821": "<object id>" }.
+   (This service rejects request bodies over ~1 KB, so a full result cannot live
+   inside the index itself; each result object holds the compact full attempt
+   plus a snapshot of her whole past-results history.) */
+var ONLINE_BASE="https://api.restful-api.dev/objects";
+var ONLINE_URL=ONLINE_BASE+"/ff808181a2289a8e01a28377e60e0950";
+var TOPIC_ORDER=["Analog","Devices","Control","Digital","Networks","Communications","EM/Antennas","Radar/Microwave","Signals/DSP","Microprocessors","Measurements","Aptitude"];
+var PENDING_KEY="geetu_bel_pending_sync_v1";
+function loadPending(){try{return JSON.parse(localStorage.getItem(PENDING_KEY)||"[]");}catch(e){return[];}}
+function savePending(list){try{localStorage.setItem(PENDING_KEY,JSON.stringify(list));}catch(e){}}
+function queuePending(attempt){
+  var list=loadPending().filter(function(a){return a.submittedAt!==attempt.submittedAt;});
+  list.push(attemptSummary(attempt));savePending(list);
+}
+function removePending(submittedAt){
+  savePending(loadPending().filter(function(a){return a.submittedAt!==submittedAt;}));
+}
+function fetchWithTimeout(url,opts){
+  opts=opts||{};
+  if(window.AbortController){
+    var ctl=new AbortController();opts.signal=ctl.signal;
+    setTimeout(function(){try{ctl.abort();}catch(e){}},9000);
+  }
+  return fetch(url,opts);
+}
+function fetchIndex(){
+  return fetchWithTimeout(ONLINE_URL,{headers:{"Accept":"application/json"}}).then(function(r){
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return r.json();
+  }).then(function(j){
+    var by=(j&&j.data&&j.data.attemptsByCode)||{};
+    return (by&&typeof by==="object"&&!Array.isArray(by))?by:{};
+  });
+}
+function putIndex(byCode){
+  return fetchWithTimeout(ONLINE_URL,{method:"PUT",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify({name:"geetu-bel-mock-index",data:{attemptsByCode:byCode,v:1}})
+  }).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
+}
+function randomCode(byCode){
+  var local={};loadHistory().forEach(function(a){if(a.code)local[a.code]=1;});
+  loadPending().forEach(function(a){if(a.code)local[a.code]=1;});
+  for(var i=0;i<200;i++){
+    var c=String(1000+Math.floor(Math.random()*9000));
+    if(!(byCode&&byCode[c])&&!local[c])return c;
+  }
+  return String(1000+Math.floor(Math.random()*9000));
+}
+function attemptSummary(a){
+  return {code:a.code||"",dayNum:(typeof a.dayNum==="number"?a.dayNum:null),
+    dateLabel:a.dateLabel||"",submittedAt:a.submittedAt||"",label:a.label||"",type:a.type||"",
+    dayDate:a.dayDate||null,score:num(a.score),correct:num(a.correct),wrong:num(a.wrong),
+    unattempted:num(a.unattempted),total:num(a.total),accuracy:num(a.accuracy),
+    timeUsedSec:num(a.timeUsedSec),violations:num(a.violations),
+    topics:a.topics||{},weak:(a.weak&&a.weak.length?a.weak:weakTopicsFrom(a)),
+    doubts:Array.isArray(a.doubts)?a.doubts:[],oid:a.oid||""};
+}
+function updateLocalAttempt(attempt){
+  var hist=loadHistory(),found=false;
+  hist=hist.map(function(a){
+    if(a.submittedAt&&a.submittedAt===attempt.submittedAt){found=true;
+      a.code=attempt.code;a.synced=!!attempt.synced;if(attempt.oid)a.oid=attempt.oid;return a;}
+    return a;
+  });
+  if(found)saveHistory(hist);
+}
+function validOid(x){return typeof x==="string"&&/^[a-f0-9]{20,40}$/i.test(x);}
+var OID_PREFIX="ff808181a2289a8e01a2837";
+function encodeOidForIndex(oid){
+  return (typeof oid==="string"&&oid.indexOf(OID_PREFIX)===0)?oid.slice(OID_PREFIX.length):oid;
+}
+function decodeOidFromIndex(entry){
+  if(validOid(entry))return entry;
+  if(typeof entry==="string"&&/^[a-f0-9]{9}$/i.test(entry))return OID_PREFIX+entry;
+  return null;
+}
+function epochSec(a){
+  var t=Date.parse(a.submittedAt||"");
+  return isNaN(t)?Math.floor(Date.now()/1000):Math.floor(t/1000);
+}
+function istDateOf(d){
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);}
+  catch(e){return d.toISOString().slice(0,10);}
+}
+function compactAttempt(a){
+  return [num(a.dayNum),a.type==="mini"?1:0,epochSec(a),num(a.score),num(a.correct),
+    num(a.wrong),num(a.unattempted),num(a.accuracy),num(a.timeUsedSec),num(a.violations),
+    num(a.total),
+    TOPIC_ORDER.map(function(t){var x=(a.topics||{})[t];return x?[num(x.pct),num(x.c),num(x.t)]:null;}),
+    String(a.label||"").slice(0,70),a.dayDate||""];
+}
+function compactHistoryEntry(a){
+  return [a.code||"",num(a.dayNum),a.type==="mini"?1:0,epochSec(a),num(a.score),num(a.total),
+    num(a.accuracy),num(a.correct),num(a.wrong),num(a.unattempted),num(a.violations),
+    num(a.timeUsedSec),
+    weakOf(a).map(function(t){return TOPIC_ORDER.indexOf(t);}).filter(function(i){return i>=0;}).join(","),
+    String(a.label||"").slice(0,70)];
+}
+function expandCompact(code,arr,doubts){
+  arr=Array.isArray(arr)?arr:[];
+  var topics={};
+  (Array.isArray(arr[11])?arr[11]:[]).forEach(function(x,i){
+    if(Array.isArray(x)&&TOPIC_ORDER[i])topics[TOPIC_ORDER[i]]={pct:num(x[0]),c:num(x[1]),t:num(x[2])};
+  });
+  var when=new Date(num(arr[2])*1000);
+  var a=sanitizeAttempt({code:code,dayNum:num(arr[0]),type:arr[1]===1?"mini":"full",
+    submittedAt:isNaN(when)?"":when.toISOString(),dateLabel:isNaN(when)?"":istDateOf(when),
+    score:num(arr[3]),correct:num(arr[4]),wrong:num(arr[5]),unattempted:num(arr[6]),
+    accuracy:num(arr[7]),timeUsedSec:num(arr[8]),violations:num(arr[9]),total:num(arr[10]),
+    topics:topics,label:String(arr[12]||""),dayDate:arr[13]||null,doubts:doubts||[]});
+  a.weak=weakOf(a);
+  return a;
+}
+function expandHistoryEntry(h){
+  h=Array.isArray(h)?h:[];
+  var when=new Date(num(h[3])*1000);
+  var weak=String(h[12]||"").split(",").filter(function(x){return x!=="";})
+    .map(function(i){return TOPIC_ORDER[parseInt(i,10)];}).filter(Boolean);
+  return sanitizeAttempt({code:String(h[0]||""),dayNum:num(h[1]),type:h[2]===1?"mini":"full",
+    submittedAt:isNaN(when)?"":when.toISOString(),dateLabel:isNaN(when)?"":istDateOf(when),
+    score:num(h[4]),total:num(h[5]),accuracy:num(h[6]),correct:num(h[7]),wrong:num(h[8]),
+    unattempted:num(h[9]),violations:num(h[10]),timeUsedSec:num(h[11]),topics:{},
+    weak:weak,label:String(h[13]||"")});
+}
+function expandOnlineData(code,data,oid){
+  if(!data||!Array.isArray(data.a))return null;
+  var doubts=(Array.isArray(data.d)?data.d:[]).map(function(q){return{q:String(q).slice(0,500),date:""};});
+  var focus=expandCompact(code,data.a,doubts);
+  if(validOid(oid))focus.oid=oid;
+  return {focus:focus,history:(Array.isArray(data.h)?data.h:[]).map(expandHistoryEntry)};
+}
+function fetchAttemptObject(oid){
+  return fetchWithTimeout(ONLINE_BASE+"/"+oid,{headers:{"Accept":"application/json"}})
+    .then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+    .then(function(j){return (j&&j.data)||null;});
+}
+function buildAttemptObjectBody(attempt,hist){
+  var doubts=(Array.isArray(attempt.doubts)?attempt.doubts:[])
+    .map(function(d){return String(d.q||d).slice(0,160);}).slice(0,6);
+  var snapshot=hist.filter(function(a){return !a.isDemo;}).slice(-10).map(compactHistoryEntry);
+  var body={name:"geetu-bel-result-"+attempt.code,
+    data:{v:2,code:attempt.code,a:compactAttempt(attempt),h:snapshot,d:doubts}};
+  /* stay safely under this service's ~1 KB request limit */
+  while(JSON.stringify(body).length>900&&snapshot.length>1)snapshot.shift();
+  while(JSON.stringify(body).length>900&&doubts.length)doubts.pop();
+  if(JSON.stringify(body).length>900)body.data.a[12]=String(body.data.a[12]||"").slice(0,30);
+  return body;
+}
+function saveAttemptObject(attempt,hist){
+  var body=buildAttemptObjectBody(attempt,hist);
+  var hasOid=validOid(attempt.oid);
+  return fetchWithTimeout(hasOid?ONLINE_BASE+"/"+attempt.oid:ONLINE_BASE,{
+    method:hasOid?"PUT":"POST",
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(body)
+  }).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(function(j){
+    if(j&&validOid(j.id)){attempt.oid=j.id;updateLocalAttempt(attempt);}
+    if(!validOid(attempt.oid))throw new Error("no object id");
+    return attempt.oid;
+  });
+}
+/* Save one attempt online under its 4-digit code: result object first, then the
+   shared index (GET, add code -> object id, PUT back). Retries once; on failure
+   queues it for the next visit. onUpdate(code,state) fires with state
+   "saved" | "queued" | "code" (code regenerated on collision). */
+function syncAttemptOnline(attempt,onUpdate){
+  if(!attempt||attempt.isDemo)return Promise.resolve(false);
+  function tryOnce(){
+    return fetchIndex().then(function(byCode){
+      var existing=decodeOidFromIndex(byCode[attempt.code])||byCode[attempt.code];
+      if(existing&&existing!==attempt.oid){
+        attempt.code=randomCode(byCode);
+        updateLocalAttempt(attempt);
+        if(onUpdate)onUpdate(attempt.code,"code");
+      }
+      var hist=loadHistory();
+      if(!hist.some(function(a){return a.submittedAt===attempt.submittedAt;}))hist=hist.concat([attempt]);
+      return saveAttemptObject(attempt,hist).then(function(oid){
+        byCode[attempt.code]=encodeOidForIndex(oid);
+        return putIndex(byCode);
+      });
+    });
+  }
+  return tryOnce().catch(function(){return tryOnce();}).then(function(){
+    attempt.synced=true;updateLocalAttempt(attempt);removePending(attempt.submittedAt);
+    if(onUpdate)onUpdate(attempt.code,"saved");
+    return true;
+  }).catch(function(){
+    attempt.synced=false;updateLocalAttempt(attempt);queuePending(attempt);
+    if(onUpdate)onUpdate(attempt.code,"queued");
+    return false;
+  });
+}
+/* Merge the online history into this device's past results. */
+function mergeOnlineHistory(byCode){
+  var codes=Object.keys(byCode).filter(function(c){return /^\d{4}$/.test(c);});
+  if(!codes.length)return Promise.resolve(false);
+  return Promise.all(codes.map(function(code){
+    var entry=decodeOidFromIndex(byCode[code]);
+    if(entry)
+      return fetchAttemptObject(entry)
+        .then(function(data){return expandOnlineData(code,data,entry);})
+        .catch(function(){return null;});
+    var rawEntry=byCode[code];
+    if(rawEntry&&rawEntry.attempt)
+      return Promise.resolve({focus:sanitizeAttempt(rawEntry.attempt),
+        history:(Array.isArray(rawEntry.history)?rawEntry.history:[]).map(sanitizeAttempt)});
+    return Promise.resolve(null);
+  })).then(function(results){
+    var online=[];
+    results.forEach(function(r){
+      if(!r)return;
+      online.push(r.focus);
+      (r.history||[]).forEach(function(a){online.push(a);});
+    });
+    if(!online.length)return false;
+    var hist=loadHistory(),changed=false;
+    function keyOf(a){return a.submittedAt||((a.code||"")+"|"+(a.dateLabel||"")+"|"+(a.label||"")+"|"+a.score);}
+    var seen={};hist.forEach(function(a){seen[keyOf(a)]=a;});
+    online.forEach(function(raw){
+      var a=sanitizeAttempt(raw);if(!a.total&&!a.label)return;
+      if(raw.oid)a.oid=raw.oid;
+      var k=keyOf(a);
+      if(seen[k]){
+        if(a.code&&seen[k].code!==a.code){seen[k].code=a.code;changed=true;}
+        if(a.oid&&seen[k].oid!==a.oid){seen[k].oid=a.oid;changed=true;}
+        if(!seen[k].synced){seen[k].synced=true;changed=true;}
+        /* fill in topic detail if this device only had the snapshot entry */
+        if(a.topics&&Object.keys(a.topics).length&&
+           !(seen[k].topics&&Object.keys(seen[k].topics).length)){
+          seen[k].topics=a.topics;changed=true;
+        }
+      }else{
+        a.synced=true;hist.push(a);seen[k]=a;changed=true;
+      }
+    });
+    if(changed){
+      hist.sort(function(x,y){return String(x.submittedAt||x.dateLabel||"").localeCompare(String(y.submittedAt||y.dateLabel||""));});
+      saveHistory(hist);
+    }
+    return changed;
+  });
+}
+var homeSyncStarted=false;
+function setSyncStatus(html){var el=$("syncStatus");if(el)el.innerHTML=html;}
+function initOnlineSync(){
+  setSyncStatus("Checking online results…");
+  var pending=loadPending();
+  var chain=Promise.resolve();
+  pending.forEach(function(a){
+    chain=chain.then(function(){return syncAttemptOnline(a,null);});
+  });
+  chain.then(function(){return fetchIndex();})
+  .then(function(byCode){return mergeOnlineHistory(byCode);})
+  .then(function(){
+    var left=loadPending().length;
+    setSyncStatus(left
+      ?'<span class="syncwarn">⚠️ '+left+' result(s) still waiting to save online — they will retry automatically. Keep the 4-digit code safe and send Arya the full WhatsApp message for those.</span>'
+      :'<span class="syncok">✅ Past results synced online. Arya can open your full performance with any 4-digit code.</span>');
+    renderHome();
+  }).catch(function(){
+    setSyncStatus('<span class="syncwarn">⚠️ Could not reach online storage right now. Your past results on this device are safe below, and unsaved results will retry automatically next time you open this site.</span>');
+  });
+}
+function rng(seed){var t=seed>>>0;return function(){t+=0x6D2B79F5;var r=Math.imul(t^t>>>15,1|t);r^=r+Math.imul(r^r>>>7,61|r);return((r^r>>>14)>>>0)/4294967296;};}
+function shuffled(arr,rand){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function weakTopicsFrom(attempt){
+  if(!attempt||!attempt.topics)return[];
+  return Object.keys(attempt.topics).filter(function(t){var s=attempt.topics[t];return s.t>=2&&s.pct<50;})
+    .sort(function(a,b){return attempt.topics[a].pct-attempt.topics[b].pct;});
+}
+function lastFullAttempt(){
+  var h=loadHistory();for(var i=h.length-1;i>=0;i--){if(h[i].type==="full")return h[i];}return null;
+}
+function buildMock(dayIdx,isPractice){
+  var hist=loadHistory(),last=lastFullAttempt();
+  var quotas={},t;for(t in QUOTAS)quotas[t]=QUOTAS[t];
+  if(dayIdx>0||isPractice){
+    var weak=weakTopicsFrom(last);
+    weak.forEach(function(w){if(quotas[w])quotas[w]+=Math.ceil(quotas[w]*0.6);});
+    var total=0;for(t in quotas)total+=quotas[t];
+    while(total>125){
+      var cand=Object.keys(quotas).filter(function(k){return weak.indexOf(k)<0&&quotas[k]>2;})
+        .sort(function(a,b){return quotas[b]-quotas[a];})[0];
+      if(!cand)break;quotas[cand]--;total--;
+    }
+  }
+  var prevIds={};
+  if(last&&last.qids)last.qids.forEach(function(id){prevIds[id]=1;});
+  var seed=20261217+dayIdx*7919+(isPractice?Math.floor(Math.random()*100000):0);
+  if(dayIdx===0&&!isPractice)seed=20261217;
+  var rand=rng(seed),picked=[];
+  var order=Object.keys(QUOTAS).filter(function(k){return k!=="Aptitude";}).concat(["Aptitude"]);
+  order.forEach(function(topic){
+    var pool=BANK.filter(function(q){return q.topic===topic;});
+    var fresh=shuffled(pool.filter(function(q){return !prevIds[q.id];}),rand);
+    var old=shuffled(pool.filter(function(q){return prevIds[q.id];}),rand);
+    var take=fresh.concat(old).slice(0,Math.min(quotas[topic],pool.length));
+    picked=picked.concat(take);
+  });
+  /* top up if any topic pool was short */
+  if(picked.length<125){
+    var used={};picked.forEach(function(q){used[q.id]=1;});
+    var rest=shuffled(BANK.filter(function(q){return !used[q.id]&&q.topic!=="Aptitude";}),rand);
+    picked=picked.concat(rest.slice(0,125-picked.length));
+  }
+  return picked.slice(0,125).map(function(q){return prepareQ(q,rand);});
+}
+function prepareQ(q,rand){
+  var idx=shuffled([0,1,2,3],rand);
+  return {id:q.id,topic:q.topic,q:q.q,opts:idx.map(function(i){return q.opts[i];}),
+    ans:idx.indexOf(q.ans),exp:q.exp,concept:q.concept};
+}
+function buildMini(weak){
+  var topics=(weak&&weak.length)?weak.slice(0,3):["Networks","Analog","Digital"];
+  var rand=rng(Math.floor(Math.random()*1000000));
+  var pool=BANK.filter(function(q){return topics.indexOf(q.topic)>=0;});
+  var last=lastFullAttempt(),prev={};
+  if(last&&last.qids)last.qids.forEach(function(id){prev[id]=1;});
+  var fresh=shuffled(pool.filter(function(q){return !prev[q.id];}),rand);
+  var old=shuffled(pool.filter(function(q){return prev[q.id];}),rand);
+  return fresh.concat(old).slice(0,10).map(function(q){return prepareQ(q,rand);});
+}
+
+function buildDemo(){
+  var topics=["Networks","Analog","Digital","Microprocessors","Communications","Radar/Microwave","Measurements","Control"];
+  var rand=rng(Math.floor(Math.random()*1000000)+7),picked=[];
+  topics.forEach(function(topic){
+    var pool=shuffled(BANK.filter(function(q){return q.topic===topic;}),rand);
+    if(pool.length)picked.push(pool[0]);
+  });
+  var apt=shuffled(BANK.filter(function(q){return q.topic==="Aptitude";}),rand);
+  picked=picked.concat(apt.slice(0,10-picked.length));
+  return picked.slice(0,10).map(function(q){return prepareQ(q,rand);});
+}
+/* ---- Home ---- */
+function resumeLabel(saved){
+  if(saved.type==="mini")return "Resume Weak-Topic Mini-Retest";
+  if(saved.type==="full"&&saved.dayIdx>=0)return "Resume Day "+(saved.dayIdx+1)+" Mock"+(saved.isPractice?" (Practice)":"");
+  return "Resume your test";
+}
+function renderResume(){
+  var slot=$("resumeSlot");if(!slot)return;
+  var saved=loadInProgress();
+  if(!saved){slot.innerHTML="";return;}
+  var answered=saved.answers.filter(function(a){return a!==null;}).length;
+  var minsLeft=Math.max(0,Math.ceil(saved.secondsLeft/60));
+  slot.innerHTML='<div class="card resumeCard"><h2>⏸️ Test in progress, Geetu</h2>'+
+    '<p class="mut">You left a test unfinished. Your answers are auto-saved on this device — continue exactly where you left off, with the same questions and remaining time. No login needed.</p>'+
+    '<div class="row"><button class="btn-green" id="resumeBtn">▶ '+esc(resumeLabel(saved))+' — '+answered+' answered, '+minsLeft+' min left</button>'+
+    '<button id="discardBtn">Discard saved test</button></div></div>';
+  $("resumeBtn").addEventListener("click",function(){resumeTest(saved);});
+  $("discardBtn").addEventListener("click",function(){
+    showModal("<h2>Discard the saved test?</h2><p class='mut'>Your saved answers for <b>"+esc(saved.title)+"</b> ("+answered+" answered) will be deleted. This cannot be undone.</p>"+
+      "<div class='row'><button class='btn-danger' id='confirmDiscard'>Yes, discard</button><button id='cancelDiscard'>Keep it</button></div>");
+    $("confirmDiscard").addEventListener("click",function(){clearInProgress();hideModal();renderHome();});
+    $("cancelDiscard").addEventListener("click",hideModal);
+  });
+}
+function renderDemoCard(){
+  var slot=$("demoSlot");if(!slot)return;
+  if(!IS_DEMO){slot.innerHTML="";return;}
+  slot.innerHTML='<div class="card demoCard"><h2>🧪 Demo Test — only for Arya</h2>'+
+    '<p class="mut">This 10-question / 10-minute demo is visible <b>only</b> because this link has the demo key in it. The normal link you send Geetu has <b>no demo</b> on it — she will never see this card. The demo uses the same CBT screen and result teaching as the real mock, and its result is <b>not</b> saved into Geetu\'s performance history.</p>'+
+    '<p class="mut"><b>How you track Geetu:</b> after each real mock her result is saved online and her screen shows a big unique <b>4-digit result code</b>. She sends you just that code on WhatsApp; you enter it in <b>Arya Performance View</b> below and her full performance opens — score, weak topics, doubts and all past results. This demo is never saved online and its code starts with 0.</p>'+
+    '<button class="btn-primary" id="demoBtn" style="width:100%">▶ Start Demo Test (10 questions · 10 minutes)</button></div>';
+  $("demoBtn").addEventListener("click",function(){openInstructions(-1,true,null,true);});
+}
+function renderHome(){
+  renderResume();renderDemoCard();
+  $("bankCount").textContent=BANK.length;
+  var today=istToday();
+  var paper=new Date("2026-12-22T00:00:00+05:30"),now=new Date();
+  var daysLeft=Math.max(0,Math.ceil((paper-now)/86400000));
+  $("countdown").textContent=daysLeft;
+  var hist=loadHistory();
+  var doneDates={};hist.forEach(function(a){if(a.dayDate)doneDates[a.dayDate]=a;});
+  $("dayList").innerHTML=DAYS.map(function(d,i){
+    var unlocked=today>=d.date;
+    var done=doneDates[d.date];
+    return '<div class="day'+(unlocked?"":" locked")+'"><div class="dnum"><small>DEC</small>'+d.date.slice(8)+'</div><div style="flex:1"><b>'+esc(d.label)+' · '+esc(d.title)+'</b> '+
+      (done?'<span class="tag tag-strong">Done · Score '+num(done.score)+'</span>':unlocked?'<span class="tag tag-blue">Unlocked</span>':'<span class="tag tag-mid">🔒 Unlocks on '+d.date.slice(8)+' Dec</span>')+
+      '<div class="mut small">'+esc(d.desc)+'</div>'+
+      (unlocked?'<button data-day="'+i+'" class="dayStart" style="margin-top:8px">'+(done?"Retake / Practise":"Take this mock")+'</button>':"")+
+      '</div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".dayStart"),function(btn){
+    btn.addEventListener("click",function(){openInstructions(parseInt(btn.getAttribute("data-day"),10),false);});
+  });
+  var todayIdx=DAYS.findIndex(function(d){return d.date===today;});
+  if(todayIdx>=0)$("todayBtn").textContent="▶ Start today's mock ("+DAYS[todayIdx].label+")";
+  else if(today<DAYS[0].date)$("todayBtn").textContent="▶ Day 1 mock (unlocks 17 Dec — practise for now)";
+  else $("todayBtn").textContent="▶ Practise the final mock";
+  $("todayBtn").onclick=function(){
+    if(todayIdx>=0)openInstructions(todayIdx,false);
+    else if(today<DAYS[0].date)openInstructions(0,true);
+    else openInstructions(4,true);
+  };
+  renderPastResults();
+  if(!homeSyncStarted){homeSyncStarted=true;initOnlineSync();}
+}
+function fmtWhen(a){
+  if(a.submittedAt){
+    var d=new Date(a.submittedAt);
+    if(!isNaN(d))try{return d.toLocaleString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true});}catch(e){}
+  }
+  return a.dateLabel||"";
+}
+function weakOf(a){
+  if(a.weak&&a.weak.length)return a.weak;
+  var w=weakTopicsFrom(a);
+  if(!w.length&&a.topics)w=Object.keys(a.topics).filter(function(t){return a.topics[t].pct<50;});
+  return w;
+}
+function renderPastResults(){
+  var hist=loadHistory().filter(function(a){return a.type!=="demo";});
+  var box=$("pastPerf");if(!box)return;
+  if(!hist.length){
+    box.innerHTML='<p class="mut">No test taken yet, Geetu. Take the first diagnostic mock — it will show where you need to focus. Do not worry; the first score is only a starting point.</p>';
+    return;
+  }
+  var items=hist.map(function(a,i){return{a:a,i:i};}).reverse();
+  box.innerHTML=items.map(function(x){
+    var a=x.a,weak=weakOf(a);
+    return '<button class="pastItem" data-past="'+x.i+'">'+
+      '<span class="score"><b>'+num(a.score)+'</b><span>/ '+num(a.total)+' marks</span></span>'+
+      '<span style="flex:1"><b>'+esc(a.label||"Mock test")+'</b><br>'+
+      '<span class="mut small">'+esc(fmtWhen(a))+' · Accuracy '+num(a.accuracy)+'% · Correct '+num(a.correct)+' · Wrong '+num(a.wrong)+' · Skipped '+num(a.unattempted)+'</span><br>'+
+      (weak.length?'<span class="tag tag-weak">Weak</span> <span class="small">'+esc(weak.join(", "))+'</span>'
+                  :'<span class="tag tag-strong">No weak topic</span>')+
+      (a.code?' &nbsp;<span class="codepill">'+esc(a.code)+'</span>':'')+
+      (a.synced===false?' <span class="tag tag-mid">Saving pending</span>':'')+
+      '<br><span class="mut small">Tap to see full detail →</span></span></button>';
+  }).join("")+
+  '<p class="mut small">Geetu, if the trend is rising you are on the right track. If it dips, do not worry — read the weak-topic teaching and take the mini-retest. Send Arya the 4-digit code of your latest test.</p>';
+  Array.prototype.forEach.call(box.querySelectorAll("[data-past]"),function(btn){
+    btn.addEventListener("click",function(){
+      showPastDetail(hist[parseInt(btn.getAttribute("data-past"),10)]);
+    });
+  });
+}
+function showPastDetail(a){
+  if(!a)return;
+  var weak=weakOf(a);
+  var strong=a.topics?Object.keys(a.topics).filter(function(t){return a.topics[t].pct>=70;}):[];
+  var mins=Math.floor(num(a.timeUsedSec)/60),secs=num(a.timeUsedSec)%60;
+  $("pastDetail").innerHTML='<div class="card" style="margin:12px 0 0;background:#fbfdff">'+
+    '<h3 style="margin-top:0">'+esc(a.label||"Mock test")+'</h3>'+
+    '<p class="mut small">'+esc(fmtWhen(a))+(a.code?' · Result code <span class="codepill">'+esc(a.code)+'</span> — send this code to Arya':'')+'</p>'+
+    '<div class="grid grid3"><div class="stat"><b>'+num(a.score)+'</b><span>Score / '+num(a.total)+'</span></div>'+
+    '<div class="stat"><b>'+num(a.accuracy)+'%</b><span>Accuracy</span></div>'+
+    '<div class="stat"><b>'+mins+'m '+secs+'s</b><span>Time used</span></div>'+
+    '<div class="stat"><b>'+num(a.correct)+'</b><span>Correct (+1)</span></div>'+
+    '<div class="stat"><b>'+num(a.wrong)+'</b><span>Wrong (−0.25)</span></div>'+
+    '<div class="stat"><b>'+num(a.unattempted)+'</b><span>Unattempted (0)</span></div></div>'+
+    '<p style="margin:12px 0 0">'+(weak.length?'<span class="tag tag-weak">Weak</span> <b>'+esc(weak.join(", "))+'</b><br>':'<span class="tag tag-strong">No weak topic</span><br>')+
+    (strong.length?'<span class="tag tag-strong">Strong</span> <b>'+esc(strong.join(", "))+'</b>':'')+'</p>'+
+    (a.topics&&Object.keys(a.topics).length?'<h3>Topic-wise performance</h3><table><tr><th>Topic</th><th>Correct</th><th></th><th>%</th></tr>'+topicRows(a.topics)+'</table>':"")+
+    ((a.doubts&&a.doubts.length)?'<h3>Saved doubts</h3><ul class="tight">'+a.doubts.map(function(d){return "<li>"+esc(d.q||d)+"</li>";}).join("")+"</ul>":"")+
+    '</div>';
+  $("pastDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function show(view){
+  ["home","instructions","result","arya"].forEach(function(v){$(v).classList.toggle("hidden",v!==view);});
+  window.scrollTo(0,0);
+}
+
+/* ---- Test engine ---- */
+var pending=null,test=null,timerInt=null,wmInt=null;
+function openInstructions(dayIdx,isPractice,miniWeak,isDemo){
+  if(isDemo){
+    pending={type:"demo",dayIdx:-1,isPractice:true,isDemo:true,
+      title:"Demo Test for Arya (10 questions)",minutes:10,count:10};
+  }else if(miniWeak){
+    pending={type:"mini",dayIdx:-1,isPractice:true,weak:miniWeak,
+      title:"Weak-Topic Mini-Retest (10 questions)",minutes:10,count:10};
+  }else{
+    pending={type:"full",dayIdx:dayIdx,isPractice:isPractice,
+      title:DAYS[dayIdx].label+" — "+DAYS[dayIdx].title+(isPractice?" (Practice)":""),minutes:120,count:125};
+  }
+  $("insTitle").textContent=pending.title;
+  $("insPattern").textContent=pending.count+" questions, "+pending.minutes+" minutes.";
+  $("insNote").innerHTML=pending.isDemo
+    ?"<b>Demo mode, Arya:</b> this demo appears only on your demo link. The normal link Geetu receives has no demo. This result will not be saved into Geetu's performance history. No login is needed anywhere on this site."
+    :"No login needed. Your answers auto-save on this device as you go — if the page closes, reopen the link and tap <b>Resume</b> to continue exactly where you left off.";
+  show("instructions");
+}
+$("insBackBtn").addEventListener("click",function(){renderHome();show("home");});
+$("practiceBtn").addEventListener("click",function(){
+  var today=istToday();var idx=DAYS.findIndex(function(d){return d.date===today;});
+  openInstructions(idx>=0?idx:0,true);
+});
+$("aryaOpenBtn").addEventListener("click",function(){show("arya");});
+$("refreshPastBtn").addEventListener("click",function(){homeSyncStarted=true;initOnlineSync();});
+$("aryaBackBtn").addEventListener("click",function(){renderHome();show("home");});
+
+function enterCBT(){
+  $("cbtTitle").textContent=test.title+" · "+(test.isDemo?"Arya (Demo)":"Geetu");
+  $("warn").style.display=test.violations>0?"block":"none";
+  if(test.violations>0)$("warn").textContent="⚠️ Warnings so far: "+test.violations+"/3. Do not switch tabs/apps during the test. At 3 violations the test will auto-submit.";
+  show("none");$("cbt").classList.remove("hidden");
+  $("chatFab").classList.add("hidden");$("chatPanel").classList.add("hidden");
+  try{var el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(function(){});}catch(e){}
+  renderQ();renderPalette();updateTimer();saveInProgress();
+  clearInterval(timerInt);
+  timerInt=setInterval(function(){
+    if(!test||!test.active)return;
+    test.secondsLeft--;updateTimer();
+    if(test.secondsLeft%5===0)saveInProgress();
+    if(test.secondsLeft<=0)finishTest(test.isDemo?"Time is up — the demo has been auto-submitted.":"Time is up, Geetu — the test has been auto-submitted.");
+  },1000);
+  moveWatermark();clearInterval(wmInt);wmInt=setInterval(moveWatermark,3500);
+}
+function startFresh(){
+  var qs=pending.type==="demo"?buildDemo():pending.type==="mini"?buildMini(pending.weak):buildMock(pending.dayIdx,pending.isPractice);
+  test={qs:qs,answers:new Array(qs.length).fill(null),marked:new Array(qs.length).fill(false),
+    idx:0,secondsLeft:pending.minutes*60,totalSeconds:pending.minutes*60,
+    violations:0,startedAt:Date.now(),active:true,title:pending.title,
+    type:pending.type,dayIdx:pending.dayIdx,isPractice:pending.isPractice,
+    isDemo:!!pending.isDemo,weak:pending.weak||null,lastViolationAt:0};
+  enterCBT();
+}
+function resumeTest(saved){
+  test={qs:saved.qs,answers:saved.answers,marked:saved.marked,idx:saved.idx||0,
+    secondsLeft:saved.secondsLeft,totalSeconds:saved.totalSeconds,
+    violations:saved.violations||0,startedAt:Date.now(),active:true,title:saved.title,
+    type:saved.type,dayIdx:saved.dayIdx,isPractice:saved.isPractice,
+    isDemo:false,weak:saved.weak||null,lastViolationAt:0};
+  enterCBT();
+}
+$("startBtn").addEventListener("click",function(){
+  var saved=pending.isDemo?null:loadInProgress();
+  if(saved){
+    var answered=saved.answers.filter(function(a){return a!==null;}).length;
+    showModal("<h2>A saved test is in progress</h2><p class='mut'>Geetu, <b>"+esc(saved.title)+"</b> is saved with "+answered+" answered. Starting a new test will replace that saved progress.</p>"+
+      "<div class='row'><button class='btn-green' id='modalResume'>Resume saved test</button>"+
+      "<button class='btn-danger' id='modalReplace'>Start new, replace saved</button>"+
+      "<button id='modalCancel'>Cancel</button></div>");
+    $("modalResume").addEventListener("click",function(){hideModal();resumeTest(saved);});
+    $("modalReplace").addEventListener("click",function(){hideModal();clearInProgress();startFresh();});
+    $("modalCancel").addEventListener("click",hideModal);
+    return;
+  }
+  startFresh();
+});
+function moveWatermark(){
+  var wm=$("wm"),area=$("qarea");if(!wm||!area)return;
+  var t=new Date();
+  wm.textContent=(test&&test.isDemo?"Arya (Demo)":"Geetu")+" · "+t.toLocaleTimeString("en-IN",{hour12:false});
+  wm.style.left=(10+Math.random()*45)+"%";
+  wm.style.top=(8+Math.random()*70)+"%";
+}
+function updateTimer(){
+  var s=Math.max(0,test.secondsLeft);
+  var m=Math.floor(s/60),sec=s%60;
+  $("timer").textContent=String(m).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+  $("timer").className=s<600?"low":"";
+  $("timer").id="timer";
+}
+function renderQ(){
+  var q=test.qs[test.idx];
+  var section=q.topic==="Aptitude"?"Aptitude / Reasoning":"Technical";
+  $("qmeta").textContent="Question "+(test.idx+1)+" / "+test.qs.length+" · "+section+(test.marked[test.idx]?" · ⭐ Marked for review":"");
+  $("qtext").textContent=q.q;
+  $("cbtProg").textContent="Answered: "+test.answers.filter(function(a){return a!==null;}).length+" / "+test.qs.length;
+  var letters=["A","B","C","D"];
+  $("opts").innerHTML=q.opts.map(function(o,i){
+    return '<button class="opt'+(test.answers[test.idx]===i?" sel":"")+'" data-opt="'+i+'"><span class="letter">'+letters[i]+'</span><span>'+esc(o)+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(btn){
+    btn.addEventListener("click",function(){
+      test.answers[test.idx]=parseInt(btn.getAttribute("data-opt"),10);
+      renderQ();renderPalette();saveInProgress();
+    });
+  });
+  $("qarea").scrollTop=0;
+}
+function renderPalette(){
+  $("palGrid").innerHTML=test.qs.map(function(q,i){
+    var cls="pal";
+    if(test.answers[i]!==null&&test.marked[i])cls+=" ansmarked";
+    else if(test.answers[i]!==null)cls+=" answered";
+    else if(test.marked[i])cls+=" marked";
+    if(i===test.idx)cls+=" current";
+    return '<button class="'+cls+'" data-q="'+i+'">'+(i+1)+'</button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".pal"),function(btn){
+    btn.addEventListener("click",function(){test.idx=parseInt(btn.getAttribute("data-q"),10);renderQ();renderPalette();saveInProgress();});
+  });
+}
+function gotoQ(i){test.idx=Math.max(0,Math.min(test.qs.length-1,i));renderQ();renderPalette();saveInProgress();}
+$("prevBtn").addEventListener("click",function(){gotoQ(test.idx-1);});
+$("nextBtn").addEventListener("click",function(){gotoQ(test.idx+1);});
+$("clearBtn").addEventListener("click",function(){test.answers[test.idx]=null;renderQ();renderPalette();saveInProgress();});
+$("markBtn").addEventListener("click",function(){test.marked[test.idx]=!test.marked[test.idx];gotoQ(test.idx+1);});
+$("jumpTech").addEventListener("click",function(){gotoQ(0);});
+$("jumpApt").addEventListener("click",function(){
+  var i=test.qs.findIndex(function(q){return q.topic==="Aptitude";});
+  gotoQ(i>=0?i:0);
+});
+$("submitBtn").addEventListener("click",function(){
+  var ans=test.answers.filter(function(a){return a!==null;}).length;
+  var marked=test.marked.filter(Boolean).length;
+  showModal("<h2>Submit the test"+(test.isDemo?", Arya (Demo)?":", Geetu?")+"</h2><p class='mut'>Attempted: <b>"+ans+"</b> / "+test.qs.length+
+    "<br>Unattempted: <b>"+(test.qs.length-ans)+"</b><br>Marked for review: <b>"+marked+"</b>"+
+    "<br><br>Remember: a wrong answer costs −0.25. If you are not sure, it is better to skip.</p>"+
+    "<div class='row'><button class='btn-danger' id='confirmSubmit'>Yes, submit</button>"+
+    "<button id='cancelSubmit'>No, back to the test</button></div>");
+  $("confirmSubmit").addEventListener("click",function(){hideModal();finishTest("");});
+  $("cancelSubmit").addEventListener("click",hideModal);
+});
+function showModal(html){$("modalBox").innerHTML=html;$("modal").classList.remove("hidden");}
+function hideModal(){$("modal").classList.add("hidden");}
+
+/* ---- Anti-cheating ---- */
+function violation(reason){
+  if(!test||!test.active)return;
+  var now=Date.now();
+  if(now-test.startedAt<4000)return;
+  if(now-test.lastViolationAt<2500)return;
+  test.lastViolationAt=now;test.violations++;saveInProgress();
+  var w=$("warn");w.style.display="block";
+  w.textContent="⚠️ "+(test.isDemo?"Arya (Demo)":"Geetu")+", warning "+test.violations+"/3: "+reason+" Do not switch tabs/apps during the test. At 3 violations the test will auto-submit.";
+  if(test.violations>=3)finishTest(test.isDemo?"3 violations (tab/app switching), so the demo has been auto-submitted.":"3 violations (tab/app switching), so the test has been auto-submitted, Geetu. Next time, please stay on the test screen throughout.");
+}
+document.addEventListener("visibilitychange",function(){if(document.hidden)violation("Tab/app switch detected.");});
+window.addEventListener("blur",function(){violation("Leaving the window detected.");});
+document.addEventListener("fullscreenchange",function(){
+  if(test&&test.active&&!document.fullscreenElement)violation("Exiting fullscreen detected.");
+});
+["contextmenu","copy","cut","paste","selectstart"].forEach(function(ev){
+  document.addEventListener(ev,function(e){if(test&&test.active)e.preventDefault();});
+});
+document.addEventListener("keydown",function(e){
+  if(!test||!test.active)return;
+  var k=(e.key||"").toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&["c","v","x","p","s","u"].indexOf(k)>=0)e.preventDefault();
+  if(k==="printscreen")e.preventDefault();
+});
+
+/* ---- Finish + result + teaching ---- */
+function finishTest(autoMsg){
+  if(!test||!test.active)return;
+  test.active=false;clearInterval(timerInt);clearInterval(wmInt);
+  try{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});}catch(e){}
+  $("cbt").classList.add("hidden");hideModal();
+  $("chatFab").classList.remove("hidden");
+  var correct=0,wrong=0,unatt=0,topics={};
+  test.qs.forEach(function(q,i){
+    if(!topics[q.topic])topics[q.topic]={c:0,t:0};
+    topics[q.topic].t++;
+    if(test.answers[i]===null)unatt++;
+    else if(test.answers[i]===q.ans){correct++;topics[q.topic].c++;}
+    else wrong++;
+  });
+  Object.keys(topics).forEach(function(t){topics[t].pct=Math.round(topics[t].c/topics[t].t*100);});
+  var score=Math.round((correct-wrong*0.25)*100)/100;
+  var attempted=correct+wrong;
+  var accuracy=attempted?Math.round(correct/attempted*100):0;
+  var timeUsed=test.totalSeconds-Math.max(0,test.secondsLeft);
+  var dayNum=test.isDemo?0:(test.dayIdx>=0?test.dayIdx+1:(function(){var t=istToday();var ix=DAYS.findIndex(function(d){return d.date===t;});return ix>=0?ix+1:(t<DAYS[0].date?1:5);})());
+  var attempt={dateLabel:istToday(),label:test.title,type:test.type,dayNum:dayNum,
+    dayDate:(test.type==="full"&&!test.isPractice&&test.dayIdx>=0)?DAYS[test.dayIdx].date:null,
+    score:score,correct:correct,wrong:wrong,unattempted:unatt,total:test.qs.length,
+    accuracy:accuracy,timeUsedSec:timeUsed,violations:test.violations,
+    topics:topics,qids:test.qs.map(function(q){return q.id;})};
+  attempt.isDemo=!!test.isDemo;
+  attempt.submittedAt=new Date().toISOString();
+  attempt.doubts=test.isDemo?[]:loadDoubts();
+  attempt.weak=Object.keys(topics).filter(function(t){return topics[t].pct<50;})
+    .sort(function(a,b){return topics[a].pct-topics[b].pct;});
+  if(test.isDemo){
+    attempt.code=encodeResultCode(0,score); /* demo code always starts with 0, never saved online */
+  }else{
+    attempt.code=randomCode(null);
+    attempt.synced=false;
+    var hist=loadHistory();hist.push(attempt);saveHistory(hist);
+    queuePending(attempt);
+    clearInProgress();
+  }
+  renderResult(attempt,autoMsg);
+  show("result");
+}
+function num(v,fb){var n=Number(v);return isFinite(n)?n:(fb||0);}
+function sanitizeTopics(topics){
+  var out={};
+  if(topics&&typeof topics==="object"){
+    Object.keys(topics).slice(0,30).forEach(function(t){
+      var v=topics[t]||{};
+      out[String(t).slice(0,60)]={c:num(v.c),t:num(v.t),pct:Math.max(0,Math.min(100,num(v.pct)))};
+    });
+  }
+  return out;
+}
+function sanitizeAttempt(a){
+  a=(a&&typeof a==="object")?a:{};
+  return {code:/^\d{4}$/.test(String(a.code||""))?String(a.code):"",
+    dayNum:(typeof a.dayNum==="number"?a.dayNum:null),
+    dateLabel:String(a.dateLabel||"").slice(0,20),submittedAt:String(a.submittedAt||"").slice(0,40),
+    label:String(a.label||"").slice(0,120),type:String(a.type||"").slice(0,20),
+    dayDate:a.dayDate?String(a.dayDate).slice(0,20):null,
+    score:num(a.score),correct:num(a.correct),wrong:num(a.wrong),
+    unattempted:num(a.unattempted),total:num(a.total),accuracy:num(a.accuracy),
+    timeUsedSec:num(a.timeUsedSec),violations:num(a.violations),topics:sanitizeTopics(a.topics),
+    weak:Array.isArray(a.weak)?a.weak.slice(0,20).map(function(w){return String(w).slice(0,60);}):[],
+    oid:validOid(a.oid)?a.oid:"",
+    doubts:Array.isArray(a.doubts)?a.doubts.slice(0,100).map(function(d){
+      d=(d&&typeof d==="object")?d:{q:String(d||"")};
+      return {q:String(d.q||"").slice(0,500),date:String(d.date||"").slice(0,30)};
+    }):[]};
+}
+function sanitizePayload(data){
+  data=(data&&typeof data==="object")?data:{};
+  var doubts=Array.isArray(data.doubts)?data.doubts.slice(0,100).map(function(d){
+    d=(d&&typeof d==="object")?d:{};
+    return {q:String(d.q||"").slice(0,500),date:String(d.date||"").slice(0,30)};
+  }):[];
+  return {name:String(data.name||"Geetu").slice(0,60),exam:String(data.exam||"BEL").slice(0,120),
+    paper:String(data.paper||"22 Dec 2026").slice(0,40),
+    attempts:Array.isArray(data.attempts)?data.attempts.slice(0,100).map(sanitizeAttempt):[],
+    doubts:doubts};
+}
+function topicRows(topics){
+  return Object.keys(topics).sort(function(a,b){return topics[a].pct-topics[b].pct;}).map(function(t){
+    var s=topics[t];
+    var tag=s.pct<50?'<span class="tag tag-weak">Weak</span>':s.pct>=70?'<span class="tag tag-strong">Strong</span>':'<span class="tag tag-mid">Average</span>';
+    return "<tr><td><b>"+esc(t)+"</b> "+tag+"</td><td>"+num(s.c)+"/"+num(s.t)+"</td><td><div class='bar'><i style='width:"+Math.max(0,Math.min(100,num(s.pct)))+"%'></i></div></td><td><b>"+num(s.pct)+"%</b></td></tr>";
+  }).join("");
+}
+/* Demo code only: always starts with 0 and is never saved online.
+   Real codes are unique random 4-digit codes (1000-9999) saved in the online index. */
+function encodeResultCode(day,score){
+  var v=Math.round((num(score)+31.25)*4);
+  v=Math.max(0,Math.min(625,v));
+  return String(Math.max(0,Math.min(5,day|0)))+String(v).padStart(3,"0");
+}
+function fmtScore(x){return String(Math.round(num(x)*100)/100);}
+function dayName(day){
+  if(day===0)return "Demo test";
+  var d=DAYS[day-1];
+  return d?("Day "+day+" — "+d.title+" ("+d.label.split("—")[1].trim()+")"):("Day "+day);
+}
+function buildShortMessage(attempt,code){
+  return "Arya, my BEL mock result code is "+code+". Score: "+fmtScore(attempt.score)+"/"+attempt.total+
+    " ("+(attempt.dayNum?"Day "+attempt.dayNum+" · ":"")+attempt.dateLabel+"). Open 'Arya Performance View' on the website and enter this 4-digit code to see my full performance.";
+}
+function buildResultMessage(attempt,weak,code){
+  var mins=Math.floor(attempt.timeUsedSec/60),secs=attempt.timeUsedSec%60;
+  var doubts=attempt.isDemo?[]:loadDoubts();
+  var lines=[
+    attempt.isDemo?"Arya, my demo test result is ready.":"Arya, my BEL mock result is ready.",
+    "Result code: "+code,
+    "Day: "+attempt.dayNum+" · "+attempt.label+" · "+attempt.dateLabel,
+    "Score: "+fmtScore(attempt.score)+"/"+attempt.total,
+    "Correct: "+attempt.correct+" | Wrong: "+attempt.wrong+" | Unattempted: "+attempt.unattempted,
+    "Accuracy: "+attempt.accuracy+"%",
+    "Time used: "+mins+"m "+secs+"s",
+    "Violations: "+attempt.violations,
+    "Weak topics: "+(weak.length?weak.map(function(t){return t+" "+attempt.topics[t].pct+"%";}).join(", "):"none — every topic is at 50% or above")
+  ];
+  if(doubts.length){
+    lines.push("Saved doubts ("+doubts.length+"):");
+    doubts.forEach(function(d){lines.push("- "+d.q);});
+  }else{
+    lines.push("Saved doubts: none");
+  }
+  lines.push("");
+  lines.push("To see this on the website, open 'Arya Performance View' and enter the 4-digit code "+code+". If the code does not open yet, paste this full message there.");
+  return lines.join("\n");
+}
+function renderResult(attempt,autoMsg){
+  var isDemo=!!attempt.isDemo;
+  var weak=isDemo?Object.keys(attempt.topics).filter(function(t){return attempt.topics[t].pct<50;}).sort(function(a,b){return attempt.topics[a].pct-attempt.topics[b].pct;}):weakTopicsFrom(attempt);
+  var mins=Math.floor(attempt.timeUsedSec/60),secs=attempt.timeUsedSec%60;
+  if(typeof attempt.dayNum!=="number")attempt.dayNum=isDemo?0:1;
+  var code=isDemo?encodeResultCode(0,attempt.score):(attempt.code||randomCode(null));
+  attempt.code=code;
+  var syncState=isDemo?"demo":"saving";
+  var waText=isDemo?buildResultMessage(attempt,weak,code):buildShortMessage(attempt,code);
+  var wrongQs=test.qs.map(function(q,i){return{q:q,i:i};})
+    .filter(function(x){return test.answers[x.i]!==x.q.ans;});
+  var html="";
+  html+='<div class="card" style="text-align:center"><h2>'+(isDemo?"Arya, your demo result 🧪":"Geetu, your result 🎉")+'</h2>'+
+    (autoMsg?'<p class="mut"><b>'+esc(autoMsg)+'</b></p>':"")+
+    '<div class="scorebig">'+attempt.score+' <span style="font-size:22px;color:var(--mut)">/ '+attempt.total+'</span></div>'+
+    '<p class="mut">'+(isDemo?"Demo complete, Arya. This is exactly what Geetu sees after a real mock — score, topic-wise analysis and Hinglish teaching for every mistake. This demo result was not saved into Geetu's performance history, and the normal link Geetu receives has no demo on it."
+      :attempt.score>=attempt.total*0.6?"Excellent, Geetu! Keep this pace and the paper is yours.":attempt.score>=attempt.total*0.4?"Good start, Geetu. The weak-topic teaching is below — read it and tomorrow's score will rise.":"Do not worry, Geetu. This score is only a starting point. Every mistake is explained below — we will fix them one by one and you will be ready by the 21st.")+'</p>'+
+    '<div class="grid grid3"><div class="stat"><b>'+attempt.correct+'</b><span>Correct (+1)</span></div>'+
+    '<div class="stat"><b>'+attempt.wrong+'</b><span>Wrong (−0.25)</span></div>'+
+    '<div class="stat"><b>'+attempt.unattempted+'</b><span>Unattempted (0)</span></div>'+
+    '<div class="stat"><b>'+attempt.accuracy+'%</b><span>Accuracy (of attempted)</span></div>'+
+    '<div class="stat"><b>'+mins+'m '+secs+'s</b><span>Time used</span></div>'+
+    '<div class="stat"><b>'+attempt.violations+'</b><span>Violations (tab switch)</span></div></div></div>';
+
+  if(isDemo){
+    html+='<div class="card demoCard"><h2>🧪 Demo note for Arya</h2>'+
+    '<p class="mut">Your 4-digit demo result code:</p>'+
+    '<span class="bigcode" id="resultCode">'+code+'</span>'+
+    '<p class="mut">Demo codes always start with <b>0</b> and are <b>never saved online</b>. On Geetu\'s real result screen this same spot shows her unique <b>4-digit result code</b> — her result is saved online under that code, she sends you just the code on WhatsApp, and you enter it in <b>Arya Performance View</b> to see her full performance and all past results. The normal link she receives has no demo and needs no login.</p>'+
+    '<div class="row" style="margin-top:10px"><button id="copyCodeBtn">Copy demo message</button></div><p class="mut small" id="copyMsg"></p></div>';
+  }else{
+  html+='<div class="card" style="border:2px solid var(--green)"><h2>📲 Send this code to Arya</h2>'+
+    '<p class="mut">Geetu, do not skip this step — Arya will see your performance and plan tomorrow. Your 4-digit result code is:</p>'+
+    '<span class="bigcode" id="resultCode">'+code+'</span>'+
+    '<p class="mut small" id="syncMsg">Saving your result online…</p>'+
+    '<p class="mut">Just send Arya this <b>4-digit code</b> on WhatsApp. He will open <b>Arya Performance View</b> on this website, enter the code, and see your full performance with all your past results.</p>'+
+    '<div class="row" style="margin-top:10px"><a class="yt" id="waBtn" style="background:var(--green);justify-content:center" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(waText)+'">Send code to Arya on WhatsApp</a>'+
+    '<button id="copyCodeBtn">Copy code message</button></div><p class="mut small" id="copyMsg"></p></div>';
+  }
+
+  html+='<div class="card"><h2>📊 Topic-wise performance</h2><table><tr><th>Topic</th><th>Correct</th><th></th><th>%</th></tr>'+
+    topicRows(attempt.topics)+'</table></div>';
+
+  if(weak.length){
+    html+='<div class="card"><h2>'+(isDemo?"🎯 Topics missed in this demo":"🎯 Geetu, these topics are weak — fix these first")+'</h2>'+
+      weak.map(function(t){
+        return '<div class="lesson"><b>'+esc(t)+' ('+attempt.topics[t].pct+'%)</b><br>'+esc(CONCEPTS[t]||"")+
+        '<div style="margin-top:10px"><a class="yt" target="_blank" rel="noopener" href="'+ytLink(t)+'">▶ Search best YouTube video: '+esc(t)+' (BEL/GATE)</a></div></div>';
+      }).join("")+
+      '<p class="mut">After watching the video, take the mini-retest right away — that is how the concept becomes solid.</p>'+
+      '<button class="btn-primary" id="miniBtn" style="width:100%">'+(isDemo?"Retake the demo (10 fresh questions)":"Take the 10-question weak-topic mini-retest (10 minutes)")+'</button></div>';
+  }else{
+    html+='<div class="card"><h2>🌟 No weak topics!</h2><p class="mut">'+(isDemo?"Every demo topic was answered correctly.":"Geetu, every topic is above 50%. Now work on speed and accuracy.")+'</p>'+
+      '<button class="btn-primary" id="miniBtn" style="width:100%">'+(isDemo?"Retake the demo (10 fresh questions)":"Take a 10-question revision mini-test")+'</button></div>';
+  }
+
+  html+='<div class="card"><h2>📖 Teaching for wrong / skipped questions ('+wrongQs.length+')</h2>'+
+    '<p class="mut">'+(isDemo?"Below every mistake is the correct answer, explanation and the concept in easy Hinglish — exactly what Geetu reads after her mock.":"Geetu, below every mistake you will find the correct answer, the explanation and the concept in easy Hinglish. Reading this is the real preparation.")+'</p>'+
+    wrongQs.map(function(x){
+      var q=x.q,your=test.answers[x.i];
+      return '<div class="review"><div class="qmeta">Q'+(x.i+1)+' · '+esc(q.topic)+'</div>'+
+      '<div style="font-weight:600;line-height:1.5">'+esc(q.q)+'</div>'+
+      '<p>'+(your===null?'<span class="wrong">You skipped this.</span>':'<span class="wrong">Your answer: '+esc(q.opts[your])+'</span>')+
+      '<br><span class="right">Correct answer: '+esc(q.opts[q.ans])+'</span></p>'+
+      '<p class="mut"><b>Explanation:</b> '+esc(q.exp)+'</p>'+
+      '<div class="lesson">'+esc(q.concept)+'</div>'+
+      '<button class="doubtBtn" data-topic="'+esc(q.topic)+'" style="margin-top:10px">💬 Ask Jarvis about this ('+esc(q.topic)+')</button></div>';
+    }).join("")+'</div>';
+
+  html+='<div class="card"><h2>💬 Ask Jarvis your doubts</h2><p class="mut">Geetu, if anything in the teaching above is not clear, ask Jarvis right here — write in Hinglish and get an instant easy answer, formula, example and practice question.</p>'+
+    '<button class="btn-primary" id="resultChatBtn" style="width:100%">💬 Ask Jarvis your doubts</button></div>';
+  html+='<div class="card"><div class="row"><button class="btn-primary" id="homeBtn">'+(isDemo?"Home":"Home — see tomorrow\'s plan")+'</button>'+
+    '<button id="againBtn">'+(isDemo?"Retake demo":"Take another practice mock")+'</button></div></div>';
+  $("resultWrap").innerHTML=html;
+  if($("copyCodeBtn"))$("copyCodeBtn").addEventListener("click",function(){
+    var done=function(){$("copyMsg").textContent="Copied — now send it to Arya. Your 4-digit code is "+code+".";};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(waText).then(done,function(){$("copyMsg").textContent="Copy failed — just tell Arya your 4-digit code: "+code;});
+    else $("copyMsg").textContent="Copy is not available here — just tell Arya your 4-digit code: "+code;
+  });
+  if(!isDemo){
+    syncAttemptOnline(attempt,function(newCode,state){
+      code=newCode;attempt.code=newCode;
+      if(state!=="code")syncState=state;
+      var codeEl=$("resultCode");if(codeEl)codeEl.textContent=code;
+      waText=(syncState==="queued")?buildResultMessage(attempt,weak,code):buildShortMessage(attempt,code);
+      var wa=$("waBtn");if(wa)wa.href="https://wa.me/?text="+encodeURIComponent(waText);
+      var sm=$("syncMsg");
+      if(sm){
+        if(syncState==="saved")sm.innerHTML='<span class="syncok">✅ Saved online — Arya can open your full performance with this code.</span>';
+        else if(syncState==="queued")sm.innerHTML='<span class="syncwarn">⚠️ Could not save online right now (internet issue). Do not worry: your code is saved on this phone and saving will retry automatically next time you open this site. For now, tap the WhatsApp button — it will send Arya your full result summary along with the code, so he can still see everything.</span>';
+        else sm.textContent="Saving your result online…";
+      }
+    });
+  }
+  $("miniBtn").addEventListener("click",function(){if(isDemo)openInstructions(-1,true,null,true);else openInstructions(-1,true,weak);});
+  $("resultChatBtn").addEventListener("click",function(){openChat(weak.length?"Explain "+weak[0]:"");});
+  Array.prototype.forEach.call(document.querySelectorAll(".doubtBtn"),function(btn){
+    btn.addEventListener("click",function(){openChat("Explain "+btn.getAttribute("data-topic"));});
+  });
+  $("homeBtn").addEventListener("click",function(){renderHome();show("home");});
+  $("againBtn").addEventListener("click",function(){
+    if(isDemo){openInstructions(-1,true,null,true);return;}
+    var today=istToday();var idx=DAYS.findIndex(function(d){return d.date===today;});
+    openInstructions(idx>=0?idx:0,true);
+  });
+}
+
+/* ---- Arya view ---- */
+$("aryaShowBtn").addEventListener("click",function(){
+  var raw=$("aryaCode").value.trim();
+  $("aryaMsg").textContent="";
+  /* 1) Just the 4-digit code -> fetch her full performance online */
+  if(/^\d{4}$/.test(raw)){
+    if(raw.charAt(0)==="0"){
+      $("aryaMsg").textContent="That code starts with 0 — that is a demo code, Arya. Demo results are never saved online. Ask Geetu for the 4-digit code from her real test result screen.";
+      $("aryaDash").innerHTML="";return;
+    }
+    lookupCode(raw,null);
+    return;
+  }
+  /* 2) A pasted WhatsApp message containing the code */
+  var m=raw.match(/(?:result code is|Result code:)\s*(\d{4})/i)||raw.match(/\b(\d{4})\b/);
+  if(m&&m[1].charAt(0)!=="0"){lookupCode(m[1],parseResultMessage(raw));return;}
+  /* 3) Older long codes (accepted silently, never displayed) */
+  try{
+    var b64=raw.indexOf("GEETU1.")===0?raw.slice(7):raw;
+    var data=sanitizePayload(JSON.parse(decodeURIComponent(escape(atob(b64.replace(/\s+/g,""))))));
+    if(data.attempts&&data.attempts.length){renderArya(data);return;}
+  }catch(e){}
+  $("aryaMsg").textContent="Could not read that — enter Geetu's 4-digit result code exactly as she sent it.";
+  $("aryaDash").innerHTML="";
+});
+function lookupCode(code,msg){
+  $("aryaMsg").textContent="Looking up code "+code+"…";
+  $("aryaDash").innerHTML="";
+  fetchIndex().then(function(byCode){
+    var entry=decodeOidFromIndex(byCode[code]);
+    if(entry){
+      return fetchAttemptObject(entry).then(function(data){
+        var ex=expandOnlineData(code,data,entry);
+        if(!ex)throw new Error("bad result object");
+        $("aryaMsg").textContent="";
+        return renderAryaOnline(code,ex,byCode);
+      });
+    }
+    var rawEntry=byCode[code];
+    if(rawEntry&&rawEntry.attempt){ /* older index format, if ever present */
+      $("aryaMsg").textContent="";
+      var focus=sanitizeAttempt(rawEntry.attempt);
+      renderArya({name:"Geetu",exam:"BEL Probationary Engineer (Electronics)",paper:"22 Dec 2026",
+        attempts:(Array.isArray(rawEntry.history)&&rawEntry.history.length?rawEntry.history:[rawEntry.attempt]).map(sanitizeAttempt),
+        doubts:focus.doubts||[]},code,focus);
+      return null;
+    }
+    if(msg&&msg.score!==""){ /* offline-saved result: full message was pasted */
+      $("aryaMsg").textContent="";
+      renderAryaParsed(code,msg);
+      return null;
+    }
+    $("aryaMsg").textContent="❌ No result found for code "+code+". Please check the 4 digits with Geetu — she may have copied it wrong, or her phone could not save the result online yet. If saving was pending, ask her to open the website once with internet, then try this code again.";
+    return null;
+  }).catch(function(){
+    var local=loadHistory().filter(function(a){return a.code===code;})[0];
+    if(local){
+      $("aryaMsg").textContent="Could not reach online storage, but this result is saved on this device — showing it below.";
+      renderArya({name:"Geetu",exam:"BEL Probationary Engineer (Electronics)",paper:"22 Dec 2026",
+        attempts:loadHistory().filter(function(a){return a.type!=="demo";}).map(sanitizeAttempt),
+        doubts:local.doubts||[]},code,sanitizeAttempt(local));
+      return;
+    }
+    if(msg&&msg.score!==""){
+      $("aryaMsg").textContent="Could not reach online storage — showing the summary from Geetu's message below.";
+      renderAryaParsed(code,msg);
+      return;
+    }
+    $("aryaMsg").textContent="⚠️ Could not reach online storage right now (internet issue). Check your connection and tap “Show performance” again. If Geetu sent a full WhatsApp summary, paste that whole message here instead.";
+  });
+}
+function renderAryaOnline(code,ex,byCode){
+  var focus=ex.focus;
+  var history=(ex.history||[]).slice();
+  /* also pull every other result in the index so the trend is complete */
+  var others=Object.keys(byCode||{}).filter(function(c){
+    return c!==code&&/^\d{4}$/.test(c)&&decodeOidFromIndex(byCode[c]);
+  });
+  return Promise.all(others.map(function(c){
+    var oid=decodeOidFromIndex(byCode[c]);
+    return fetchAttemptObject(oid)
+      .then(function(data){var e=expandOnlineData(c,data,oid);return e?e.focus:null;})
+      .catch(function(){return null;});
+  })).then(function(fetched){
+    fetched.forEach(function(a){if(a)history.push(a);});
+    if(!history.some(function(a){return a.code===code||(a.submittedAt&&a.submittedAt===focus.submittedAt);}))
+      history.push(focus);
+    var seen={},dedup=[];
+    history.forEach(function(a){
+      var k=a.submittedAt||a.code;
+      if(k&&seen[k]){
+        /* prefer the entry with topic detail */
+        if(a.topics&&Object.keys(a.topics).length&&
+           !(seen[k].topics&&Object.keys(seen[k].topics).length)){
+          dedup[dedup.indexOf(seen[k])]=a;seen[k]=a;
+        }
+        return;
+      }
+      if(k)seen[k]=a;
+      dedup.push(a);
+    });
+    dedup.sort(function(x,y){return String(x.submittedAt||x.dateLabel||"").localeCompare(String(y.submittedAt||y.dateLabel||""));});
+    renderArya({name:"Geetu",exam:"BEL Probationary Engineer (Electronics)",paper:"22 Dec 2026",
+      attempts:dedup,doubts:focus.doubts||[]},code,focus);
+  });
+}
+function renderAryaParsed(code,msg){
+  var total=msg.total||"125";
+  var html='<div class="card"><h2>Geetu — BEL Probationary Engineer (Electronics) · Paper: 22 Dec 2026</h2>'+
+    '<p class="mut">Result code:</p><span class="bigcode">'+esc(code)+'</span>'+
+    '<p class="mut small">This result had not saved online yet, so this is the summary from Geetu\'s WhatsApp message. Ask her to open the website once with internet — saving retries automatically, and then this code will open her full performance with all past results.</p>'+
+    '<div class="grid grid3" style="margin-top:14px">'+
+    '<div class="stat"><b>'+esc(msg.score)+'</b><span>Score / '+esc(total)+'</span></div>'+
+    '<div class="stat"><b>'+esc(msg.accuracy||"–")+'%</b><span>Accuracy (of attempted)</span></div>'+
+    '<div class="stat"><b>'+esc(msg.timeUsed||"–")+'</b><span>Time used</span></div>'+
+    '<div class="stat"><b>'+esc(msg.correct||"–")+'</b><span>Correct (+1)</span></div>'+
+    '<div class="stat"><b>'+esc(msg.wrong||"–")+'</b><span>Wrong (−0.25)</span></div>'+
+    '<div class="stat"><b>'+esc(msg.unattempted||"–")+'</b><span>Unattempted (0)</span></div></div>'+
+    '<p class="mut small">'+esc(msg.dayLine||"")+' · Violations: '+esc(msg.violations||"0")+'</p>'+
+    '<h3>Weak topics</h3>'+
+    (msg.weak&&msg.weak.indexOf("none")!==0
+      ?'<p>'+msg.weak.split(",").map(function(w){return '<span class="tag tag-weak">Weak</span> <b>'+esc(w.trim())+'</b>';}).join("<br>")+'</p>'
+      :'<p class="mut">No weak topics — every topic is at 50% or above.</p>')+
+    (msg.doubts.length?'<h3>💬 Geetu\'s saved doubts (for Jarvis/Arya to answer)</h3><ul class="tight">'+
+      msg.doubts.map(function(d){return "<li>"+esc(d)+"</li>";}).join("")+"</ul>"
+      :'<p class="mut">No saved doubts with this result.</p>')+
+    '</div>';
+  $("aryaDash").innerHTML=html;
+}
+function parseResultMessage(raw){
+  function grab(re){var mm=raw.match(re);return mm?mm[1].trim():"";}
+  var cwu=raw.match(/Correct:\s*(\d+)\s*\|\s*Wrong:\s*(\d+)\s*\|\s*Unattempted:\s*(\d+)/);
+  var doubts=[];
+  var dm=raw.match(/Saved doubts \(\d+\):\n([\s\S]*?)(?:\n\n|$)/);
+  if(dm)doubts=dm[1].split("\n").map(function(l){return l.replace(/^-\s*/,"").trim();}).filter(Boolean);
+  return {
+    dayLine:grab(/Day:\s*([^\n]+)/),
+    score:grab(/Score:\s*(-?[\d.]+)\s*\//),
+    total:grab(/Score:\s*-?[\d.]+\s*\/\s*(\d+)/),
+    correct:cwu?cwu[1]:"",wrong:cwu?cwu[2]:"",unattempted:cwu?cwu[3]:"",
+    accuracy:grab(/Accuracy:\s*([\d.]+)%/),
+    timeUsed:grab(/Time used:\s*([^\n]+)/),
+    violations:grab(/Violations:\s*(\d+)/),
+    weak:grab(/Weak topics:\s*([^\n]+)/),
+    doubts:doubts
+  };
+}
+function renderArya(data,code,focus){
+  var atts=data.attempts||[];
+  if(!atts.length){$("aryaDash").innerHTML='<div class="card"><p class="mut">No attempts found for that code yet.</p></div>';return;}
+  var last=focus||atts[atts.length-1];
+  var weak=weakOf(last);
+  var strong=Object.keys(last.topics||{}).filter(function(t){return last.topics[t].pct>=70;})
+    .sort(function(a,b){return last.topics[b].pct-last.topics[a].pct;});
+  var lastMins=Math.floor(num(last.timeUsedSec)/60),lastSecs=num(last.timeUsedSec)%60;
+  /* average topic % across full attempts */
+  var agg={};
+  atts.filter(function(a){return a.type==="full";}).forEach(function(a){
+    Object.keys(a.topics||{}).forEach(function(t){
+      if(!agg[t])agg[t]={c:0,t:0};
+      agg[t].c+=a.topics[t].c;agg[t].t+=a.topics[t].t;
+    });
+  });
+  Object.keys(agg).forEach(function(t){agg[t].pct=Math.round(agg[t].c/agg[t].t*100);});
+  $("aryaDash").innerHTML=
+    '<div class="card"><h2>'+esc(data.name||"Geetu")+' — '+esc(data.exam||"BEL")+' (Paper: '+esc(data.paper||"22 Dec 2026")+')</h2>'+
+    (code?'<p class="mut">Result code:</p><span class="bigcode">'+esc(code)+'</span>':"")+
+    '<h3>'+(code?"This test":"Latest test")+' — '+esc(last.label||"")+'</h3>'+
+    '<p class="mut small">'+esc(fmtWhen(last))+'</p>'+
+    '<div class="grid grid3"><div class="stat"><b>'+num(last.score)+'</b><span>Score / '+num(last.total)+'</span></div>'+
+    '<div class="stat"><b>'+num(last.accuracy)+'%</b><span>Accuracy (of attempted)</span></div>'+
+    '<div class="stat"><b>'+lastMins+'m '+lastSecs+'s</b><span>Time used</span></div>'+
+    '<div class="stat"><b>'+num(last.correct)+'</b><span>Correct (+1)</span></div>'+
+    '<div class="stat"><b>'+num(last.wrong)+'</b><span>Wrong (−0.25)</span></div>'+
+    '<div class="stat"><b>'+num(last.unattempted)+'</b><span>Unattempted (0)</span></div></div>'+
+    '<p class="mut small">Violations (tab switch): '+num(last.violations)+' · Total attempts so far: '+atts.length+'</p>'+
+    '<h3>All past results — score trend</h3>'+
+    atts.slice().reverse().map(function(a){
+      var w=weakOf(a);
+      return '<div class="pastItem"><span class="score"><b>'+num(a.score)+'</b><span>/ '+num(a.total)+' marks</span></span>'+
+      '<span style="flex:1"><b>'+esc(a.label||"Mock test")+'</b><br>'+
+      '<span class="mut small">'+esc(fmtWhen(a))+' · Accuracy '+num(a.accuracy)+'% · Correct '+num(a.correct)+' · Wrong '+num(a.wrong)+' · Skipped '+num(a.unattempted)+' · Violations '+num(a.violations)+'</span><br>'+
+      (w.length?'<span class="tag tag-weak">Weak</span> <span class="small">'+esc(w.join(", "))+'</span>':'<span class="tag tag-strong">No weak topic</span>')+
+      (a.code?' &nbsp;<span class="codepill">'+esc(a.code)+'</span>':'')+'</span></div>';
+    }).join("")+
+    '</div>'+
+    '<div class="card"><h2>Weak &amp; strong areas (this test)</h2>'+
+    (weak.length?weak.map(function(t){return '<p><span class="tag tag-weak">Weak</span> <b>'+esc(t)+'</b> — '+num(last.topics[t]&&last.topics[t].pct)+'% ('+num(last.topics[t]&&last.topics[t].c)+'/'+num(last.topics[t]&&last.topics[t].t)+') &nbsp;<a target="_blank" rel="noopener" href="'+ytLink(t)+'">YouTube search</a></p>';}).join(""):'<p class="mut">No topic is below 50% in this test.</p>')+
+    (strong.length?strong.map(function(t){return '<p><span class="tag tag-strong">Strong</span> <b>'+esc(t)+'</b> — '+num(last.topics[t].pct)+'% ('+num(last.topics[t].c)+'/'+num(last.topics[t].t)+')</p>';}).join(""):"")+
+    '<h3>Topic % — this test</h3><table><tr><th>Topic</th><th>Correct</th><th></th><th>%</th></tr>'+topicRows(last.topics||{})+'</table>'+
+    (Object.keys(agg).length?'<h3>Topic % — average across all full mocks</h3><table><tr><th>Topic</th><th>Correct</th><th></th><th>%</th></tr>'+topicRows(agg)+'</table>':"")+'</div>'+
+    ((data.doubts&&data.doubts.length)?'<div class="card"><h2>💬 Geetu\'s saved doubts (for Jarvis/Arya to answer)</h2><ul class="tight">'+
+      data.doubts.map(function(d){return "<li>"+esc(d.q)+' <span class="mut small">('+esc(d.date||"")+')</span></li>';}).join("")+"</ul></div>":"");
+}
+
+
+/* ============ Jarvis doubt solver (built-in knowledge base) ============ */
+var KB=[];
+function K(keys,topic,title,simple,formula,solved,pq,pa){
+  KB.push({keys:keys,topic:topic,title:title,simple:simple,formula:formula,solved:solved,pq:pq,pa:pa});
+}
+K(["thevenin","thevinin"],"Networks","Thevenin Theorem",
+"Geetu, socho poora bada circuit ek dabba hai jisme sirf do taar bahar nikle hain. Thevenin kehta hai: us dabbe ko ek battery (Vth) aur uske series mein ek resistor (Rth) samajh lo — bahar se bilkul waisa hi behave karega. Jaise ghar ki poori wiring ko ek plug point samajh lena. Steps: 1) Load hatao, khule terminals ka voltage = Vth. 2) Sources band karke (voltage short, current open) resistance dekho = Rth. 3) Load wapas lagao, current nikalo.",
+"Vth = open-circuit voltage · Rth = resistance of deactivated circuit · IL = Vth/(Rth+RL)",
+"Example: 12 V source, series 2 Ω aur 4 Ω, load 4 Ω ke across Vth chahiye. Load hatao: Vth = 12×4/(2+4) = 8 V. Rth = 2∥4 = 1.33 Ω. Agar RL = 2.67 Ω lage to IL = 8/(1.33+2.67) = 2 A.",
+"Vth = 20 V, Rth = 5 Ω, RL = 15 Ω. Load current kitna?","IL = 20/(5+15) = 1 A.");
+K(["norton"],"Networks","Norton Theorem",
+"Geetu, Norton Thevenin ka bhai hai, bas style alag: poora circuit ek current source (In) aur uske parallel mein resistor (Rn) ban jata hai. Jaise paani ki tanki se fixed flow wala nal + side mein leakage wala rasta. In = terminals ko short karke behne wala current. Rn hamesha Rth ke barabar hota hai — ye rat lo, exam mein yahi ghumate hain.",
+"In = short-circuit current · Rn = Rth · Vth = In × Rn",
+"Example: Vth = 12 V, Rth = 4 Ω diya hai. Norton mein In = Vth/Rth = 3 A, Rn = 4 Ω. Dono equivalent ek dusre mein badle ja sakte hain.",
+"In = 2 A, Rn = 10 Ω. Vth kitna hoga?","Vth = In×Rn = 20 V.");
+K(["superposition","super position"],"Networks","Superposition Theorem",
+"Geetu, jab circuit mein 2-3 sources hon to ek saath confuse mat ho. Ek-ek source ko on rakho, baaki band (voltage short, current open), har baar response nikalo, phir sab jod do. Jaise teen dost dhakka de rahe hon — har ek ka dhakka alag napo, total jod do. Dhyaan: sirf linear circuit mein lagta hai, aur power superposition se nahi nikalti (power V²/R hai, linear nahi).",
+"Total response = algebraic sum of each source acting alone (linear circuits only)",
+"Example: 10 V aur 5 V dono 5 Ω resistor ko current de rahe hain ek hi direction mein. Akele 10 V se 2 A, akele 5 V se 1 A, total 3 A. Agar direction ulta ho to ghata denge.",
+"Do sources akele 4 A aur −1 A (ulta) dete hain. Total current?","4 + (−1) = 3 A.");
+K(["maximum power","max power","power transfer"],"Networks","Maximum Power Transfer",
+"Geetu, load ko sabse zyada power tab milti hai jab load resistance source ke internal resistance ke barabar ho. Jaise speaker aur amplifier ki matching. Ek trap: is point par efficiency sirf 50% hoti hai — aadhi power source ke andar hi kharch ho jati hai. Isliye power system mein matching nahi karte, wahan efficiency chahiye.",
+"At RL = Rth, Pmax = Vth²/(4·Rth) · Efficiency then = 50%",
+"Example: Vth = 20 V, Rth = 5 Ω. RL = 5 Ω rakho to Pmax = 400/(4×5) = 20 W.",
+"Vth = 10 V, Rth = 2 Ω. Maximum power kitni?","Pmax = 100/(8) = 12.5 W, RL = 2 Ω par.");
+K(["resonance","resonant","q factor","quality factor"],"Networks","Resonance and Q Factor",
+"Geetu, jhule ko sahi time par dhakka do to wo bahut uncha jata hai — resonance wahi hai. Series RLC mein ek frequency par XL = XC cancel ho jate hain, impedance sabse kam (sirf R), current sabse zyada. Parallel resonance mein ulta: impedance sabse zyada. Q batata hai resonance kitna sharp hai — Q zyada matlab band patla, selectivity achhi.",
+"f0 = 1/(2π√LC) · Q(series) = ω0L/R = 1/(ω0CR) · Bandwidth = f0/Q",
+"Example: L = 10 mH, C = 10 µF. f0 = 1/(2π√(10⁻²×10⁻⁵)) ≈ 503 Hz.",
+"f0 = 1000 Hz, Q = 10. Bandwidth kitni?","BW = f0/Q = 100 Hz.");
+K(["bjt","transistor bias","beta","hfe"],"Analog","BJT (Bipolar Junction Transistor)",
+"Geetu, BJT ek nal (tap) jaisa hai: chhoti si base current (haath ghumana) badi collector current (paani ka flow) control karti hai. β batata hai kitna guna bada. Teen mode: active (amplifier), saturation (switch ON), cutoff (switch OFF). Yaad rakho Ie = Ic + Ib, aur Vbe ≈ 0.7 V (silicon) jab on ho.",
+"Ic = β·Ib · Ie = Ic + Ib · gm = Ic/VT (VT ≈ 26 mV)",
+"Example: β = 100, Ib = 20 µA. Ic = 100×20µ = 2 mA. Ie ≈ 2.02 mA.",
+"Ic = 5 mA, β = 50. Ib kitna?","Ib = Ic/β = 0.1 mA = 100 µA.");
+K(["fet","mosfet","jfet","pinch"],"Analog","FET / MOSFET",
+"Geetu, FET BJT se alag hai: ye current se nahi, gate voltage se control hota hai — jaise bina chhuye haath ke ishare se nal khulna. Gate insulated hai isliye input current lagbhag zero, input impedance bahut high. MOSFET ke type: enhancement (Vgs do tab channel bane) aur depletion (channel pehle se hai). CMOS mein NMOS+PMOS jodi hoti hai, power bahut kam khata hai.",
+"Id = K(Vgs − Vth)² (saturation) · gm = 2K(Vgs − Vth) · Input impedance ≈ ∞",
+"Example: K = 0.5 mA/V², Vgs = 4 V, Vth = 2 V. Id = 0.5×(2)² = 2 mA.",
+"Vgs = Vth ho jaye to Id kitna?","Id = 0 — channel banna hi shuru hota hai, ye threshold point hai.");
+K(["amplifier","ce amplifier","common emitter","gain"],"Analog","Amplifiers (CE/CB/CC)",
+"Geetu, teen configuration yaad rakho: CE (common emitter) — gain sabse zyada, output ulta (180°), sabse common. CC (emitter follower) — gain ≈ 1, lekin input impedance high, output low, isliye buffer. CB — input impedance low, high frequency ke liye achha. Jaise CE = zor se bolne wala, CC = beech wala jo bojh uthata hai bina awaaz badle.",
+"CE gain Av ≈ −gm·Rc · CC gain ≈ 1 · gm = Ic/26mV",
+"Example: Ic = 2.6 mA ⇒ gm = 2.6/26 = 100 mS? Nahi — gm = 0.1 S = 100 mS. Rc = 1 kΩ ho to Av = −100. (Dhyaan: Ic mA mein, VT 26 mV.)",
+"gm = 40 mS, Rc = 2.5 kΩ. CE gain?","Av = −40×2.5 = −100.");
+K(["oscillator","barkhausen","wien","hartley","colpitts","crystal oscillator"],"Analog","Oscillators",
+"Geetu, oscillator bina input diye khud signal banata hai — jaise mic speaker ke paas le jao to seeti bajne lagti hai (positive feedback). Barkhausen shart: loop gain = 1 aur phase 0°/360°. Naam yaad rakho: Hartley = tapped inductor, Colpitts = capacitive divider, Wien bridge = audio frequency, Crystal = sabse stable frequency (ghadi mein yahi hai).",
+"Barkhausen: |Aβ| = 1, phase = 0°/360° · Wien: f = 1/(2πRC) · LC: f = 1/(2π√LC)",
+"Example: Wien oscillator R = 10 kΩ, C = 0.01 µF. f = 1/(2π×10⁴×10⁻⁸) ≈ 1592 Hz.",
+"Hartley aur Colpitts mein feedback element ka fark?","Hartley mein tapped inductor, Colpitts mein capacitive divider.");
+K(["op-amp","opamp","op amp","inverting","non-inverting","non inverting"],"Analog","Op-Amp",
+"Geetu, op-amp ko do golden rules se samjho: 1) Dono input ka voltage barabar (V+ = V−, virtual short) 2) Input mein current nahi jata. Bas, har circuit inhi do se solve hota hai. Inverting mein signal ulta aur gain −Rf/R1; non-inverting mein seedha aur gain 1+Rf/R1. Ideal op-amp: infinite gain, infinite input impedance, zero output impedance.",
+"Inverting: Av = −Rf/R1 · Non-inverting: Av = 1 + Rf/R1 · CMRR ideal = ∞",
+"Example: R1 = 10 kΩ, Rf = 100 kΩ, inverting. Gain = −10. Input 0.5 V do to output −5 V.",
+"Non-inverting mein R1 = 10 kΩ, Rf = 90 kΩ. Gain?","Av = 1 + 90/10 = 10.");
+K(["feedback","negative feedback"],"Analog","Feedback",
+"Geetu, negative feedback matlab output ka hissa ulta karke input mein milana — jaise gaadi chalate hue speed dekhkar accelerator adjust karna. Gain kam ho jata hai lekin stability, bandwidth badhti hai, distortion ghatta hai. Positive feedback oscillator banata hai. Exam trap: negative feedback gain ghataata hai, badhata nahi.",
+"Closed-loop gain Af = A/(1+Aβ) · Bandwidth increases (1+Aβ) times",
+"Example: A = 1000, β = 0.01. Af = 1000/(1+10) ≈ 90.9. Gain ghata, lekin stable ho gaya.",
+"A = 100, Aβ = 9. Closed-loop gain?","Af = 100/10 = 10.");
+K(["diode","zener","led","scr","triac","diac","devices","device","semiconductor"],"Devices","Diode / Zener / SCR",
+"Geetu, diode one-way valve hai: forward mein chalega (Si 0.7 V), reverse mein band. Zener khaas hai — reverse breakdown mein voltage fix rakhta hai, isliye regulator. LED forward mein light deta hai, photodiode reverse mein light sense karta hai. SCR ek baar trigger ho to gate se band nahi hota, current holding se neeche jana chahiye. TRIAC dono direction mein chalta hai (fan regulator).",
+"Si diode drop ≈ 0.7 V · Zener = voltage regulator · SCR off: anode current < holding current",
+"Example: 5.7 V supply, Si diode + 1 kΩ series. I = (5.7−0.7)/1k = 5 mA.",
+"LED drop 2 V, supply 5 V, current 15 mA chahiye. Series R?","R = (5−2)/15mA = 200 Ω.");
+K(["logic gate","gates","de morgan","demorgan","nand","nor","xor","boolean"],"Digital","Logic Gates and Boolean Algebra",
+"Geetu, gates digital ke eent-patthar hain: AND (sab 1 tab 1), OR (koi 1 tab 1), NOT (ulta), NAND/NOR universal gates hain — inse kuch bhi bana sakte ho. XOR matlab dono alag hon tab 1. De Morgan: NOT(A·B) = NOT A + NOT B; NOT(A+B) = NOT A · NOT B. Absorption: A + AB = A. Ye teen rat lo, aadhe digital sawal yahin se bante hain.",
+"NAND/NOR = universal · XOR = 1 when inputs differ · A + AB = A",
+"Example: A=1, B=0. A·B=0, A+B=1, A⊕B=1, NOT(A·B)=1.",
+"A + A·B simplify karo.","A (absorption law).");
+K(["adder","half adder","full adder"],"Digital","Adders",
+"Geetu, half adder do bit jodta hai: Sum = A⊕B, Carry = A·B. Full adder mein pichhla carry (Cin) bhi judta hai, isliye 3 input. Bade number jodne ke liye full adders ki chain banti hai (ripple carry). Jaise haath se jodte waqt haasil (carry) aage le jate ho, wahi kaam hai.",
+"Half: S=A⊕B, C=A·B · Full: S=A⊕B⊕Cin, Cout = majority(A,B,Cin)",
+"Example: A=1,B=1,Cin=1. Sum = 1 (1⊕1⊕1=1), Cout = 1. Matlab 1+1+1 = 3 = binary 11. Sahi hai.",
+"A=1, B=0, Cin=1. Sum aur Cout?","Sum = 0, Cout = 1 (total 2 = binary 10).");
+K(["flip flop","flip-flop","flipflop","race around","jk","sr latch","d flip","t flip"],"Digital","Flip-Flops and Race-Around",
+"Geetu, flip-flop 1 bit yaad rakhne wala dabba hai. JK sabse khaas: J=K=1 par output toggle (ulta) hota hai. Race-around tab hota hai jab clock pulse lambi ho aur output baar-baar toggle kare — jaise switch dabaye rakho aur light jhapakti rahe. Ilaaj: master-slave JK ya edge-triggered flip-flop. D flip-flop data ko clock par copy karta hai; T toggle karta hai.",
+"JK: J=K=1 toggles · D: Q(next)=D · Setup = data stable before clock, Hold = after clock",
+"Example: JK mein J=K=1, Q=0 hai. Ek clock edge par Q=1, agle par Q=0 — toggle.",
+"Race-around kis flip-flop mein aur kab hota hai?","JK mein, J=K=1 aur clock pulse lambi (level-triggered) ho tab.");
+K(["counter","mod counter","ring counter","johnson"],"Digital","Counters",
+"Geetu, counter flip-flops ki chain hai jo ginati karti hai. n flip-flops = 2ⁿ states (mod-2ⁿ). Har flip-flop frequency aadhi kar deta hai — isliye counter frequency divider bhi hai. Ring counter mein states = n, Johnson mein 2n. Mod-10 (decade) counter ke liye 4 flip-flops chahiye (2³=8 kam padta hai).",
+"States = 2ⁿ · fout = fclk/2ⁿ · Ring = n states, Johnson = 2n",
+"Example: Mod-16 counter = 4 flip-flops. Clock 16 kHz do to aakhri output 1 kHz.",
+"Mod-10 counter ke liye kitne flip-flops?","4 (2⁴=16 ≥ 10, 2³=8 kam hai).");
+K(["mux","multiplexer","demux","decoder","encoder"],"Digital","MUX / Decoder",
+"Geetu, MUX ek railway track switch jaisa hai: kai inputs mein se select lines jisey chunein, wahi output par jata hai. 2ⁿ inputs ke liye n select lines. Decoder ulta kaam: n input se 2ⁿ lines mein se ek active. Encoder 2ⁿ se n banata hai. MUX se koi bhi logic function bhi bana sakte hain — exam mein ye trick puchte hain.",
+"MUX: 2ⁿ inputs, n select lines · Decoder: n → 2ⁿ",
+"Example: 8:1 MUX ko 3 select lines chahiye (2³=8).",
+"16:1 MUX ke select lines?","4 (2⁴=16).");
+K(["8085","register","accumulator","program counter","stack pointer"],"Microprocessors","8085 Registers",
+"Geetu, 8085 ek 8-bit microprocessor hai. Accumulator (A) sabse main register — saara arithmetic yahin hota hai. B,C,D,E,H,L general registers, jode mein 16-bit bhi bante hain (BC, DE, HL). PC agle instruction ka address rakhta hai, SP stack ka top. Address bus 16-bit isliye memory 64 KB. Flags: Sign, Zero, Auxiliary Carry, Parity, Carry.",
+"8085: 8-bit CPU, 16-bit address = 64 KB · A = accumulator · PC = next instruction address",
+"Example: MOV A,B matlab B ki copy A mein. ADD B matlab A = A + B.",
+"8085 ki memory capacity kitni aur kyun?","64 KB, kyunki address bus 16-bit hai (2¹⁶ = 65536).");
+K(["interrupt","trap","rst"],"Microprocessors","8085 Interrupts",
+"Geetu, interrupt matlab CPU ko beech mein rok kar urgent kaam karwana — jaise padhte hue phone baj jaye. Priority order rat lo: TRAP sabse upar (non-maskable, band nahi kar sakte), phir RST 7.5 (edge triggered), RST 6.5, RST 5.5 (level triggered), sabse neeche INTR. EI/DI se maskable interrupts on/off hote hain.",
+"Priority: TRAP > RST 7.5 > 6.5 > 5.5 > INTR · TRAP non-maskable",
+"Example: Ek saath TRAP aur RST 7.5 aaye to CPU pehle TRAP serve karega.",
+"RST 7.5 edge triggered hai ya level?","Edge triggered. 6.5 aur 5.5 level triggered hain.");
+K(["am fm","am aur fm","difference am","modulation index"],"Communications","AM vs FM Difference",
+"Geetu, AM mein awaaz ke hisaab se carrier ki unchai (amplitude) badalti hai; FM mein uski raftaar (frequency). AM ka bandwidth kam (2fm) lekin noise zyada pakadta hai. FM ka bandwidth zyada lekin quality saaf, noise kam. Isiliye music FM par, door ki baat-cheet AM par. AM mein m>1 ho to awaaz bigad jati hai (overmodulation).",
+"AM: BW = 2fm, m = Vm/Vc ≤ 1 · FM: BW = 2(Δf+fm) (Carson), β = Δf/fm",
+"Example: AM carrier 1000 kHz, message 5 kHz. Sidebands 995 aur 1005 kHz, BW = 10 kHz.",
+"FM mein Δf = 75 kHz, fm = 15 kHz. Bandwidth?","BW = 2(75+15) = 180 kHz.");
+K(["amplitude modulation","am modulation","sideband","ssb","dsb"],"Communications","AM / SSB",
+"Geetu, AM mein carrier ke dono side sidebands bante hain jinme asal information hoti hai; carrier khud koi information nahi le jata, sirf power khata hai. SSB mein ek sideband aur carrier hata dete hain — bandwidth aadha, power bachta hai, isliye long-distance communication mein SSB use hota hai. DSB-SC mein carrier hata hai lekin dono sidebands hain.",
+"AM BW = 2fm · SSB BW = fm · Sidebands: fc ± fm",
+"Example: fc = 500 kHz, fm = 2 kHz. USB = 502, LSB = 498 kHz.",
+"Sabse kam bandwidth kiski: AM, DSB-SC, SSB?","SSB ki (sirf fm).");
+K(["frequency modulation","fm modulation","phase modulation","pm modulation"],"Communications","FM / PM",
+"Geetu, FM mein message ke hisaab se frequency idhar-udhar hoti hai, amplitude fix rehti hai — isliye receiver par limiter amplitude wala noise kaat deta hai aur awaaz saaf rehti hai. PM mein phase badalta hai; PM ko integrate karke FM jaisa bana sakte hain. Pre-emphasis: bhejne se pehle unchi awaaz boost, receiver par de-emphasis — hiss kam.",
+"β = Δf/fm · Carson BW = 2(Δf+fm) · β>1 wideband, β<1 narrowband FM",
+"Example: Δf = 50 kHz, fm = 10 kHz. β = 5, BW = 2(50+10) = 120 kHz.",
+"FM noise se immune kyun hai?","Information frequency mein hai, amplitude noise limiter se kat jata hai.");
+K(["demodulation","detector","superheterodyne","super het","if frequency","image frequency"],"Communications","Demodulation / Superheterodyne",
+"Geetu, demodulation matlab carrier se asal awaaz wapas nikalna. AM ke liye envelope detector (diode + RC) sabse simple. Superheterodyne receiver pehle signal ko fixed IF (AM mein 455 kHz) mein badalta hai, phir amplify/filter karta hai — jaise har station ko ek hi size ke dabbe mein daal kar check karna. Image frequency iski kamzori hai, RF preselector use rokta hai.",
+"AM IF = 455 kHz · FM IF = 10.7 MHz · Image frequency = fs + 2·IF",
+"Example: Station 1000 kHz, IF 455 kHz. Local oscillator = 1455 kHz, image = 1910 kHz.",
+"FM receiver ki IF kitni hoti hai?","10.7 MHz.");
+K(["sampling","nyquist","aliasing","pcm","quantization"],"Communications","Sampling / Nyquist / PCM",
+"Geetu, signal ko digital banane ke liye uske photo (samples) lene padte hain. Nyquist kehta hai: sabse tez frequency se kam se kam dugni raftaar se sample lo, warna aliasing — tez signal dheema dikhne lagega, jaise film mein pahiya ulta ghumta dikhta hai. PCM ke steps: sampling → quantization → encoding. Bits zyada = quantization error kam, har bit ≈ 6 dB SNR sudhaar.",
+"fs ≥ 2·fmax · PCM: Sampling → Quantization → Encoding · Levels = 2^bits",
+"Example: Voice fmax = 4 kHz, isliye sampling 8 kHz. 8 bits/sample matlab 256 levels.",
+"fmax = 10 kHz. Minimum sampling rate?","20 kHz (Nyquist rate).");
+K(["radar","range equation","prf"],"Radar/Microwave","Radar Basics",
+"Geetu, radar andhere mein chillakar goonj sunne jaisa hai: pulse bhejo, echo wapas aane ka time napo, doori nikal aayegi. Pulse jaata bhi hai aata bhi, isliye aadha karte hain. PRF (pulse kitni jaldi-jaldi) zyada rakho to door ka echo agle pulse se takra jayega — unambiguous range kam ho jayegi. Duplexer ek hi antenna se bhejna aur sunna dono karwata hai.",
+"R = c·t/2 · Rmax(unambiguous) = c/(2·PRF)",
+"Example: Echo 100 µs baad aaya. R = 3×10⁸×100×10⁻⁶/2 = 15 km.",
+"Echo 20 µs baad aaya. Range?","R = 3×10⁸×20µs/2 = 3 km.");
+K(["doppler","magnetron","klystron","twt","microwave tube"],"Radar/Microwave","Doppler / Microwave Tubes",
+"Geetu, train paas aaye to seeti unchi, door jaye to neechi — Doppler effect. Radar isi frequency shift se target ki speed napta hai. Microwave power banane wala magnetron hai (microwave oven mein bhi wahi). Klystron aur TWT amplifier hain; TWT ki bandwidth bahut zyada hoti hai. Gunn diode bhi microwave oscillator hai.",
+"Doppler shift ∝ target velocity · Magnetron = oscillator · Klystron/TWT = amplifier",
+"Example: Target paas aa raha ho to echo frequency badhi hui milegi; door jaye to ghari hui.",
+"Microwave oven mein konsa device power banata hai?","Magnetron.");
+K(["waveguide","cutoff frequency","te10","te mode","tm mode"],"Radar/Microwave","Waveguide",
+"Geetu, microwave frequency par aam taar kaam nahi karta, khokhli metal pipe (waveguide) chahiye — jaise awaaz ke liye pipe. Har waveguide ki ek cutoff frequency hoti hai, usse neeche wave aage badh hi nahi sakti. Sabse common mode TE10 hai, uske liye cutoff wavelength broad wall ki dugni (λc = 2a). Guide wavelength hamesha free-space wavelength se badi hoti hai.",
+"TE10: λc = 2a · fc = c/(2a) · λg > λ0",
+"Example: a = 3 cm. λc = 6 cm, fc = 3×10⁸/0.06 = 5 GHz. Isse neeche signal nahi jayega.",
+"a = 2 cm wale waveguide ki cutoff frequency?","fc = c/(2a) = 3×10⁸/0.04 = 7.5 GHz.");
+K(["vswr","reflection coefficient","transmission line","impedance matching","characteristic impedance","em","electromagnetic"],"EM/Antennas","VSWR / Transmission Line",
+"Geetu, paani ki pipe ke aakhir mein rukawat ho to lehar wapas takrati hai — transmission line mein bhi mismatch par wave reflect hoti hai. VSWR batata hai mismatch kitna hai: 1 matlab perfect match, zyada matlab zyada reflection, power barbaad. Characteristic impedance Z0 = √(L/C). Stub matching se mismatch theek karte hain.",
+"VSWR = (1+|Γ|)/(1−|Γ|) · Z0 = √(L/C) · Perfect match: Γ=0, VSWR=1",
+"Example: |Γ| = 0.5. VSWR = 1.5/0.5 = 3. Kaafi mismatch hai.",
+"|Γ| = 0.2 ho to VSWR?","VSWR = 1.2/0.8 = 1.5.");
+K(["antenna","dipole","gain dbi","yagi"],"EM/Antennas","Antennas",
+"Geetu, antenna taar ko hawa mein signal bhejne wala munh hai. Half-wave dipole sabse basic: lambai λ/2, impedance lagbhag 73 Ω. Gain dBi mein napte hain — gain zyada matlab energy ek direction mein focused, jaise torch vs bulb. Yagi-Uda directional hai (purana TV antenna), monopole λ/4 ka hota hai aur car/radio mein lagta hai.",
+"Dipole length = λ/2, R ≈ 73 Ω · λ(m) = 300/f(MHz) · Gain in dBi",
+"Example: 100 MHz par λ = 3 m, dipole = 1.5 m lamba hoga.",
+"200 MHz ke liye dipole length?","λ = 1.5 m, dipole = 0.75 m.");
+K(["cro","oscilloscope","lissajous","time base"],"Measurements","CRO (Oscilloscope)",
+"Geetu, CRO signal ki photo khinchne wala camera hai: screen par waveform dikhta hai. Vertical scale se amplitude (volt/div), time base se period (time/div) napte hain. Lissajous pattern do signals ki frequency aur phase compare karta hai. Trigger waveform ko screen par sthir (stable) rakhta hai, warna bhagta rahega.",
+"Period = divisions × time/div · f = 1/T · Lissajous = frequency/phase comparison",
+"Example: Ek cycle 4 div, time base 2 ms/div. T = 8 ms, f = 125 Hz.",
+"Cycle 5 div, time base 1 ms/div. Frequency?","T = 5 ms, f = 200 Hz.");
+K(["bridge","wheatstone","maxwell","schering","wien bridge measurement","lcr","q meter"],"Measurements","Bridges / LCR Meter",
+"Geetu, bridge ek tarazu hai: balance ho jaye to unknown value known values se nikal aati hai. Naam rat lo: Wheatstone = resistance, Maxwell = inductance, Schering = capacitance, Wien = frequency. LCR meter seedha L, C, R nap deta hai. Q-meter coil ka quality factor napta hai, resonance par kaam karta hai.",
+"Wheatstone=R · Maxwell=L · Schering=C · Wien=frequency",
+"Example: Wheatstone balance par Rx = R2·R3/R1. R1=100, R2=200, R3=50 ho to Rx = 100 Ω.",
+"Capacitance napne ke liye konsa bridge?","Schering bridge.");
+K(["accuracy","precision","error","resolution"],"Measurements","Accuracy / Precision / Error",
+"Geetu, accuracy matlab nishane ke kitna paas (sach ke paas), precision matlab saare nishan aapas mein kitne paas (repeatable) — dono alag hain, exam yahin fasata hai. Error teen type ke: gross (insaan ki galti), systematic (instrument ki khami), random (bina wajah ka utaar-chadhaav). Resolution sabse chhota change jo instrument dikha sake.",
+"% Error = |true − measured|/true × 100",
+"Example: True 100 V, measured 98 V. Error = 2%.",
+"True 50, measured 49. Percentage error?","|50−49|/50×100 = 2%.");
+K(["routh","stability","hurwitz"],"Control","Routh-Hurwitz Stability",
+"Geetu, system stable hai ya nahi, ye poles batate hain: saare poles left-half plane mein hon to stable. Routh array bina roots nikale ye bata deta hai — first column mein sign kitni baar badla, utne poles right side mein (unstable). Jaise bina khole dabbe ke andar ka haal jaan lena. Ek bhi sign change = unstable.",
+"Poles LHP mein = stable · Routh first column sign changes = RHP poles ki sankhya",
+"Example: Characteristic equation s²+3s+2=0. Coefficients sab positive, Routh first column 1,3,2 — sign change nahi, stable.",
+"s²−s+2=0 stable hai?","Nahi — coefficient negative hai, pole RHP mein hoga, unstable.");
+K(["bode","gain margin","phase margin","margin"],"Control","Bode Plot / Margins",
+"Geetu, Bode plot system ka report card hai: frequency badhne par gain (dB mein) aur phase kaise badalte hain. Gain margin phase −180° par napte hain, phase margin gain 0 dB par. Dono positive hon to system stable, aur jitne zyada utna safe — jaise kinare se doori. Margin negative matlab system dolne (oscillate) lagega.",
+"Gain margin at phase −180° · Phase margin at gain 0 dB · Dono +ve = stable",
+"Example: Phase margin 45° achha mana jata hai — na zyada sust, na zyada dolne wala.",
+"Gain 100 dB mein kitna?","20·log10(100) = 40 dB.");
+K(["damping","overshoot","settling time","natural frequency","second order"],"Control","Damping / Second-Order Response",
+"Geetu, darwaza band karne wala spring socho: ζ (damping ratio) kam ho to darwaza baar-baar dolega (underdamped, overshoot), ζ=1 par bina dole band (critically damped), ζ>1 par dheere-dheere (overdamped). Overshoot sirf ζ par nirbhar hai; settling time ζ aur ωn dono par. ωn zyada matlab system tez.",
+"ζ<1 under · ζ=1 critical · ζ>1 over · ts ≈ 4/(ζωn)",
+"Example: ζ=0.5, ωn=10. ts = 4/(0.5×10) = 0.8 s.",
+"ζ = 0.3 wala system kaisa behave karega?","Underdamped — overshoot ke saath dolega.");
+K(["pid","controller","steady state error","type of system","transfer function"],"Control","PID / Steady-State Error / Type",
+"Geetu, PID controller teen dost hain: P tez reaction deta hai, I bachi hui galti (steady-state error) khatm karta hai, D aane wale overshoot ko pehle bhanp kar rokta hai. System ka type open-loop mein integrators (1/s) ki sankhya hai: type zyada, steady-state error kam. Type-1 system step input ka error zero kar deta hai.",
+"Type = number of 1/s terms · I action removes steady-state error · TF defined at zero initial conditions",
+"Example: Type-0 system step par finite error chhodta hai; type-1 zero; type-2 ramp par bhi zero.",
+"Steady-state error khatm karne ke liye konsi action?","Integral (I) action.");
+K(["embedded","8051","microcontroller","microprocessor","microprocessors"],"Microprocessors","Embedded / 8051",
+"Geetu, embedded system ek fixed kaam ke liye bana chhota computer hai — washing machine, AC remote, car ke andar. Microcontroller (jaise 8051) ek hi chip par CPU + memory + I/O rakhta hai, isliye sasta aur chhota. 8051 8-bit hai, 4 KB ROM, 128 byte RAM, 4 port (32 I/O lines). Real-time system mein jawab sahi hone ke saath time par bhi hona chahiye.",
+"8051: 8-bit, 4KB ROM, 128B RAM, 32 I/O lines · Microcontroller = CPU+memory+I/O on one chip",
+"Example: Traffic light controller embedded system hai — ek hi kaam, baar-baar, time par.",
+"Microprocessor aur microcontroller mein main fark?","Microcontroller mein memory aur I/O chip ke andar hi hote hain.");
+K(["adc","dac","analog to digital","digital to analog"],"Digital","ADC / DAC",
+"Geetu, ADC asal duniya ki analog awaaz ko digital number banata hai; DAC ulta karta hai. Resolution bits par hai: n bits = 2ⁿ levels. Flash ADC sabse tez (par mehenga), dual-slope sabse dheema par accurate (multimeter mein), SAR beech wala balance. DAC mein R-2R ladder sabse common hai kyunki sirf do value ke resistor chahiye.",
+"Levels = 2ⁿ · Flash = fastest · Dual-slope = most accurate, slowest",
+"Example: 8-bit ADC, full scale 5 V. Ek step = 5/256 ≈ 19.5 mV.",
+"10-bit ADC mein kitne levels?","2¹⁰ = 1024 levels.");
+K(["fft","dft","dsp","fir","iir","z transform","z-transform","convolution","signals","signal"],"Signals/DSP","DSP / FFT / Z-Transform",
+"Geetu, DSP matlab signal ko number banakar computer se saaf karna. DFT signal ko frequency mein todta hai, FFT usi ka tez tareeka hai. FIR filter hamesha stable aur linear phase de sakta hai; IIR kam order mein tez cutoff deta hai par stability ka dhyaan rakhna padta hai. Z-transform discrete signals ke liye hai, jaise Laplace continuous ke liye. Convolution time mein = multiplication frequency mein.",
+"FFT butterflies = (N/2)log₂N · FIR always stable · Convolution length = L+M−1",
+"Example: 16-point FFT mein butterflies = 8×4 = 32.",
+"Length 5 aur 4 ke convolution ki length?","5+4−1 = 8.");
+K(["percentage","percent","pratishat"],"Aptitude","Percentage Shortcut",
+"Geetu, percentage ka matlab har 100 mein kitna. Shortcut: 10% matlab dashansh ek jagah peeche, 50% matlab aadha, 25% matlab chauthai. Base hamesha dhyaan se dekho — 'A, B se 20% zyada' aur 'B, A se kitna kam' ke jawab alag hote hain, yahi trap hai.",
+"x% of y = y×x/100 · +20% then −20% = net −4%",
+"Example: 250 ka 20% = 50. 80 ka 15% = 12 (10% = 8, 5% = 4).",
+"400 ka 35% kitna?","140 (10% = 40, 30% = 120, 5% = 20).");
+K(["ratio","proportion","anupaat"],"Aptitude","Ratio Shortcut",
+"Geetu, ratio wale sawal mein pehle total parts nikalo, phir ek part ki value, phir jo pucha hai wo. Jaise mithaas baantna: 2:3 matlab kul 5 hisse. Paise, umar, mixture — sab isi ek trick se hote hain.",
+"One part = total/(sum of parts) · Share = part value × its parts",
+"Example: ₹500 ko 2:3 mein baanto. Total 5 parts, ek part ₹100, hisse ₹200 aur ₹300.",
+"₹800 ko 3:5 mein baanto, chhota hissa?","Total 8 parts, ek part ₹100, chhota hissa ₹300.");
+K(["speed","distance","train","kmph","km/h"],"Aptitude","Speed-Distance Shortcut",
+"Geetu, teen formula ek hi hai: Distance = Speed × Time. km/h ko m/s karne ke liye 5/18 se guna, ulta karne ke liye 18/5. Train platform paar kare to distance = train + platform ki lambai. Aamne-saamne aati cheezon ki relative speed judti hai, ek hi direction mein ghatti hai.",
+"D = S×T · km/h ×5/18 = m/s · Relative speed: opposite direction +, same direction −",
+"Example: 72 km/h = 72×5/18 = 20 m/s. 200 m lambi train khambe ko 10 s mein paar karegi.",
+"54 km/h ko m/s mein badlo.","54×5/18 = 15 m/s.");
+K(["average","ausat","mean"],"Aptitude","Average Shortcut",
+"Geetu, average = kul yog / kul sankhya. Shortcut: beech wale number ko base maan kar upar-neeche ka fark jodo-ghatao, bade number jodne ki galti bachegi. Naya number judne par average badle to total se kaam karo, average se nahi — yahi trap hai.",
+"Average = total/count · Total = average × count",
+"Example: 10, 20, 30 ka average 20. 5 numbers ka average 40 matlab total 200.",
+"12, 18, 24, 30 ka average?","Total 84, average = 21.");
+K(["work","kaam","pipe","tank"],"Aptitude","Work / Pipe Shortcut",
+"Geetu, kaam wale sawal mein ek din ka kaam nikalo: A 10 din mein kare to ek din mein 1/10. Dono saath hon to ek din ka kaam jod do, ulta kar do — din mil jayenge. Pipe bharne wala +, khaali karne wala −. LCM method aur bhi tez hai: total kaam LCM maan lo.",
+"One day's work = 1/total days · Together time = (a×b)/(a+b)",
+"Example: A 10 din, B 15 din. Saath = (10×15)/25 = 6 din.",
+"A 6 din, B 12 din. Saath kitne din?","(6×12)/18 = 4 din.");
+K(["profit","loss","interest","byaaj","simple interest","discount"],"Aptitude","Profit-Loss / Interest Shortcut",
+"Geetu, profit% hamesha cost price par nikalta hai, selling price par nahi — yahi sabse bada trap hai. Simple interest seedha hai: P×R×T/100. Discount marked price par milta hai. Teenon mein base pehchano, sawal aadha wahi solve ho jata hai.",
+"Profit% = profit/CP×100 · SI = PRT/100 · Discount% on marked price",
+"Example: CP ₹200, SP ₹260. Profit ₹60, profit% = 30%.",
+"₹5000 par 8% se 3 saal ka simple interest?","SI = 5000×8×3/100 = ₹1200.");
+K(["series","number series","pattern"],"Aptitude","Number Series Shortcut",
+"Geetu, series mein pehle difference dekho, phir ratio, phir square/cube. Difference bhi badh raha ho to dusra difference dekho. 1,4,9,16 squares hain; 2,3,5,7,11 primes. Alternate pattern bhi hota hai — ek chhod kar ek. 30 second mein pattern na mile to sawal chhod kar aage badho, exam mein time hi paisa hai.",
+"Check difference first, then ratio, then squares/cubes",
+"Example: 2, 6, 12, 20, 30 — difference 4,6,8,10 badh raha hai, agla difference 12, agla number 42.",
+"Series 3, 6, 11, 18, 27, ?","Difference 3,5,7,9 — agla 11, number = 38.");
+K(["networks","network theorem"],"Networks","Network Theorems (Overview)",
+"Geetu, network theorems bade circuit ko chhota karne ke shortcut hain. Thevenin: voltage source + series Rth. Norton: current source + parallel Rn. Superposition: ek-ek source on karke jodo. Maximum power jab RL = Rth. KCL charge conservation, KVL energy conservation. In paanch par pakad bana lo, networks ke zyadatar sawal yahin se aate hain.",
+"Vth in series with Rth · In in parallel with Rn=Rth · Superposition: linear only · Pmax at RL=Rth",
+"Example: Kisi ek theorem ka naam likh kar pucho, jaise 'thevenin samjhao' — main usi ko gehraai se samjha dunga.",
+"Thevenin aur Norton mein Rn aur Rth ka relation?","Rn = Rth, hamesha.");
+K(["analog","analog electronics"],"Analog","Analog Electronics (Overview)",
+"Geetu, analog ka dil hai amplifier. BJT current-controlled (Ic=βIb), FET voltage-controlled. CE gain zyada output ulta, CC buffer, CB high frequency. Op-amp ke do golden rules. Oscillator ke liye Barkhausen. Negative feedback gain ghataata hai par stability badhata hai. Kisi ek topic ka naam likho, main wahi samjha dunga.",
+"CE: Av=−gmRc · Op-amp inverting −Rf/R1 · Barkhausen |Aβ|=1",
+"Example: 'op-amp samjhao' ya 'oscillator kya hai' likh kar dekho.",
+"CE amplifier mein phase shift kitna?","180° (output ulta).");
+K(["digital","digital electronics"],"Digital","Digital Electronics (Overview)",
+"Geetu, digital matlab 0 aur 1 ki duniya. Gates eent hain, NAND/NOR universal. Half adder S=A⊕B, C=A·B. JK flip-flop J=K=1 par toggle, race-around master-slave se rukta hai. n flip-flop = mod-2ⁿ counter. MUX 2ⁿ inputs, n select lines. Kisi ek ka naam likho, wahi gehraai se samjha dunga.",
+"S=A⊕B, C=A·B · JK toggles · Counter states = 2ⁿ",
+"Example: 'flip flop race around kya hai' likh kar pucho.",
+"Mod-16 counter ke flip-flops?","4.");
+K(["communication","communications","modulation"],"Communications","Communication Systems (Overview)",
+"Geetu, modulation message ko carrier par bithana hai taaki wo door tak jaye. AM amplitude badalta hai (BW 2fm), FM frequency (BW 2(Δf+fm), saaf awaaz), PM phase. SSB sabse kam bandwidth. Sampling Nyquist se: fs ≥ 2fmax. Superheterodyne receiver IF par kaam karta hai. Kisi ek ka naam likho, wahi samjha dunga.",
+"AM BW=2fm · FM BW=2(Δf+fm) · fs≥2fmax · SSB BW=fm",
+"Example: 'AM FM difference' likh kar pucho.",
+"AM ki bandwidth fm ke hisaab se?","2fm.");
+K(["control system","control systems","control"],"Control","Control Systems (Overview)",
+"Geetu, control system output ko sahi jagah rakhta hai, jaise AC kamre ka temperature. Poles LHP mein hon to stable. ζ damping batata hai — kam ζ matlab overshoot. Routh array stability bina roots ke batata hai. Bode plot se gain/phase margin. PID mein I steady-state error khatm karta hai. Kisi ek ka naam likho, wahi samjha dunga.",
+"Poles in LHP = stable · ζ<1 underdamped · ts≈4/(ζωn)",
+"Example: 'routh samjhao' ya 'bode plot kya hai' likho.",
+"ζ=1 matlab?","Critically damped — bina dole settle.");
+K(["measurement","measurements","instrumentation"],"Measurements","Measurements (Overview)",
+"Geetu, measurements mein teen cheezein pakki karo: CRO waveform napta hai (amplitude + period), bridges unknown R/L/C napte hain (Wheatstone R, Maxwell L, Schering C, Wien frequency), aur accuracy banam precision ka fark. LCR meter seedha value deta hai, Q-meter coil ka Q. Kisi ek ka naam likho, wahi samjha dunga.",
+"Wheatstone=R · Maxwell=L · Schering=C · Wien=f",
+"Example: 'CRO samjhao' ya 'bridge konsa kab' likho.",
+"Inductance ke liye konsa bridge?","Maxwell bridge.");
+K(["aptitude","reasoning","shortcut"],"Aptitude","Aptitude Shortcuts (Overview)",
+"Geetu, aptitude mein formula se zyada shortcut aur base ki pehchan kaam aati hai. Percentage ka base, ratio mein total parts, speed mein 5/18, average mein total, kaam mein ek din ka hissa, profit% cost price par. Kisi ek ka naam likho — 'percentage shortcut', 'work wala sawal' — main wahi samjha dunga.",
+"km/h×5/18=m/s · Profit% on CP · One day's work = 1/days",
+"Example: 'percentage samjhao' likh kar pucho.",
+"72 km/h = kitne m/s?","20 m/s.");
+var SUGGESTED=["Explain Thevenin theorem","AM vs FM difference","What is flip-flop race around?","8085 interrupts","Op-amp gain formula","Explain counters","How is radar range calculated?","How to measure frequency with a CRO?","Routh stability","Percentage shortcut"];
+var chatLast=null,chatOpened=false,revealSeq=0;
+function loadDoubts(){try{return JSON.parse(localStorage.getItem("geetu_doubts_v1")||"[]");}catch(e){return[];}}
+function saveDoubt(q){
+  var d=loadDoubts();d.push({q:q,date:istToday()});
+  try{localStorage.setItem("geetu_doubts_v1",JSON.stringify(d));}catch(e){}
+  renderMyDoubts();
+}
+function renderMyDoubts(){
+  var d=loadDoubts(),el=$("myDoubtsHome");if(!el)return;
+  el.innerHTML=d.length?'<p class="mut small" style="margin-top:10px"><b>My saved doubts ('+d.length+')</b> — these go to Arya/Jarvis with your result code:</p><ul class="tight small">'+
+    d.map(function(x){return "<li>"+esc(x.q)+"</li>";}).join("")+"</ul>":"";
+}
+function normQ(s){return " "+String(s).toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ")+" ";}
+function matchKB(query){
+  var q=normQ(query),best=null,bestScore=0;
+  KB.forEach(function(e){
+    var score=0;
+    e.keys.forEach(function(k){
+      if(q.indexOf(" "+k+" ")>=0||q.indexOf(" "+k)>=0)score+=k.split(" ").length*3+k.length/10;
+    });
+    if(score>bestScore){bestScore=score;best=e;}
+  });
+  return bestScore>0?best:null;
+}
+function closestTopics(query){
+  var words=normQ(query).trim().split(" ").filter(function(w){return w.length>3;});
+  var scored=KB.map(function(e){
+    var s=0;words.forEach(function(w){e.keys.forEach(function(k){if(k.indexOf(w)>=0||w.indexOf(k)>=0)s++;});});
+    return{e:e,s:s};
+  }).filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});
+  var seen={},out=[];
+  scored.forEach(function(x){if(!seen[x.e.title]&&out.length<3){seen[x.e.title]=1;out.push(x.e);}});
+  return out;
+}
+function addMsg(html,who){
+  var div=document.createElement("div");
+  div.className="msg "+who;div.innerHTML=html;
+  $("chatMsgs").appendChild(div);
+  $("chatMsgs").scrollTop=$("chatMsgs").scrollHeight;
+  return div;
+}
+function practiceHtml(e){
+  revealSeq++;var id="rev"+revealSeq;
+  return '<div style="margin-top:10px"><b>✏️ Practice question:</b> '+esc(e.pq)+
+    '<br><button class="chip revealBtn" data-target="'+id+'" style="margin-top:8px">Show answer</button>'+
+    '<div class="revealAns" id="'+id+'">'+esc(e.pa)+'</div></div>';
+}
+function bindReveals(scope){
+  Array.prototype.forEach.call(scope.querySelectorAll(".revealBtn"),function(btn){
+    btn.addEventListener("click",function(){
+      var t=document.getElementById(btn.getAttribute("data-target"));
+      if(t)t.style.display=t.style.display==="block"?"none":"block";
+    });
+  });
+}
+function ytSearchLink(query,label){
+  return '<a class="yt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+
+    encodeURIComponent(query)+'">'+esc(label)+'</a>';
+}
+function replyFull(e){
+  var div=addMsg('<h4>'+esc(e.title)+'</h4>'+esc(e.simple)+
+    '<div class="f">📌 Formula / key points: '+esc(e.formula)+'</div>'+
+    '<b>🧮 Solved example:</b> '+esc(e.solved)+practiceHtml(e)+
+    '<div style="margin-top:10px">'+ytSearchLink((YT_QUERY[e.topic]||e.title)+" "+e.title+" BEL GATE lecture Hindi","▶ Watch video: "+e.title)+'</div>',"jarvis");
+  bindReveals(div);
+}
+function replyFollow(kind,e){
+  var html="";
+  if(kind==="example")html='<h4>'+esc(e.title)+' — example</h4><b>🧮 Solved example:</b> '+esc(e.solved)+'<br><br>'+esc(e.simple);
+  else if(kind==="formula")html='<h4>'+esc(e.title)+' — formula</h4><div class="f">📌 '+esc(e.formula)+'</div>Geetu, ye formula ek copy mein likh kar rat lo, exam mein yahi kaam aayega.';
+  else if(kind==="practice"){var d=addMsg('<h4>'+esc(e.title)+' — practice</h4>'+practiceHtml(e),"jarvis");bindReveals(d);return;}
+  else if(kind==="video")html='<h4>'+esc(e.title)+' — video</h4>Geetu, this opens a search for the best video on this topic. Watch the first good lecture, then come back and try a practice question here.<div style="margin-top:10px">'+ytSearchLink((YT_QUERY[e.topic]||e.title)+" "+e.title+" BEL GATE lecture Hindi","▶ Watch video: "+e.title)+'</div>';
+  addMsg(html,"jarvis");
+}
+function setChips(list){
+  $("chatChips").innerHTML=list.map(function(c){return '<button class="chip chatChip">'+esc(c)+'</button>';}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".chatChip"),function(btn){
+    btn.addEventListener("click",function(){askJarvis(btn.textContent);});
+  });
+}
+function askJarvis(text){
+  var q=String(text||"").trim();if(!q)return;
+  addMsg(esc(q),"me");
+  var low=q.toLowerCase();
+  var follow=null;
+  if(/example|udaharan|udhaharan/.test(low))follow="example";
+  else if(/formula/.test(low))follow="formula";
+  else if(/practice|sawal do|question do/.test(low))follow="practice";
+  else if(/video|youtube|yt /.test(low)||low==="video bhejo")follow="video";
+  var e=matchKB(q);
+  if(e&&!(follow&&chatLast&&e===chatLast&&low.length<30)){
+    chatLast=e;replyFull(e);
+  }else if(follow&&chatLast){
+    replyFollow(follow,chatLast);
+  }else if(e){
+    chatLast=e;replyFull(e);
+  }else{
+    saveDoubt(q);
+    var close=closestTopics(q);
+    var div=addMsg('<h4>Geetu, I have saved this doubt 📝</h4>'+
+      'I could not find a confirmed answer in my built-in notes, so this is saved under <b>“my saved doubts”</b> — it will reach Arya/Jarvis with your result code and they will answer it. Meanwhile:'+
+      (close.length?'<br><br><b>Related topics — pick one:</b><br>'+close.map(function(c){
+        return '<button class="chip closeChip" data-q="Explain '+esc(c.title)+'" style="margin:4px 4px 0 0">'+esc(c.title)+'</button>';
+      }).join(""):"")+
+      '<div style="margin-top:10px">'+ytSearchLink(q+" BEL GATE lecture Hindi","▶ Search this doubt on YouTube")+'</div>',"jarvis");
+    Array.prototype.forEach.call(div.querySelectorAll(".closeChip"),function(btn){
+      btn.addEventListener("click",function(){askJarvis(btn.getAttribute("data-q"));});
+    });
+  }
+  setChips(chatLast?["Give an example","Show the formula","Give a practice question","Send a video"]:SUGGESTED.slice(0,6));
+}
+function openChat(prefill){
+  $("chatPanel").classList.remove("hidden");
+  if(!chatOpened){
+    chatOpened=true;
+    addMsg('<h4>Hello Geetu, I am Jarvis 🙏</h4>Write any concept you do not understand here, in Hinglish or English — for example <i>“thevenin samajh nahi aaya”</i>, <i>“AM FM difference”</i> or <i>“what is flip-flop race around”</i>. I will explain it in easy Hinglish, with the formula, a solved example, a practice question and a video link. Any doubt I cannot solve here is saved and sent to Arya.',"jarvis");
+    setChips(SUGGESTED.slice(0,6));
+  }
+  if(prefill){askJarvis(prefill);}
+  else{$("chatText").focus();}
+}
+$("chatFab").addEventListener("click",function(){openChat("");});
+$("homeChatBtn").addEventListener("click",function(){openChat("");});
+$("chatClose").addEventListener("click",function(){$("chatPanel").classList.add("hidden");});
+$("chatSend").addEventListener("click",function(){
+  var v=$("chatText").value;$("chatText").value="";askJarvis(v);
+});
+$("chatText").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){var v=$("chatText").value;$("chatText").value="";askJarvis(v);}
+});
+$("homeChips").innerHTML=SUGGESTED.map(function(c){return '<button class="chip homeChip">'+esc(c)+'</button>';}).join("");
+Array.prototype.forEach.call(document.querySelectorAll(".homeChip"),function(btn){
+  btn.addEventListener("click",function(){openChat(btn.textContent);});
+});
+renderMyDoubts();
+renderHome();
+</script>
+</body>
+</html>
