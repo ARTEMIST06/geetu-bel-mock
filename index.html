@@ -116,6 +116,30 @@ ul.tight{line-height:1.65;padding-left:20px}
 .syncok{color:#116b3a;font-weight:700}.syncwarn{color:#8a5a00;font-weight:700}
 @media(max-width:560px){.pastItem{flex-direction:column}.pastItem .score{flex:none;width:100%}}
 .revealAns{display:none;background:#e2f6ea;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:600}
+/* Rapid Fire + Short Tricks */
+select,input[type=search]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font:inherit;min-height:44px;background:#fff;color:var(--ink)}
+.rf-stats{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.rf-stats span{background:#f4f8ff;border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-weight:700;font-size:14px}
+.rf-timerbar{height:10px;background:#e6edf7;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.rf-timerbar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .2s linear}
+.rf-timerbar i.low{background:var(--red)}
+.rf-feedback{border-radius:12px;padding:13px 15px;margin:12px 0;line-height:1.6}
+.rf-feedback.good{background:#e2f6ea;border:1px solid #9fd8b4}
+.rf-feedback.bad{background:#fde8e8;border:1px solid #f0b4b4}
+.opt.rf-correct{border-color:var(--green);background:#eafaf1}
+.opt.rf-correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+.opt.rf-wrong{border-color:var(--red);background:#fdecec}
+.opt.rf-wrong .letter{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{opacity:1;cursor:default}
+.trick-grid{display:grid;gap:12px;margin-top:12px}
+@media(min-width:700px){.trick-grid{grid-template-columns:1fr 1fr}}
+.trick{border:1px solid var(--line);border-radius:14px;padding:15px;background:#fbfdff;min-width:0}
+.trick h3{margin:6px 0 8px;font-size:16.5px;line-height:1.35}
+.trick .formula{background:var(--navy2);color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;line-height:1.55;overflow-wrap:anywhere}
+.trick p{margin:9px 0 0;line-height:1.6;font-size:14.5px}
+.trick .lbl{font-weight:800;color:var(--navy)}
+.trick .trap{background:#fff1d6;border-radius:9px;padding:8px 11px}
+.chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
 </style>
 </head>
 <body>
@@ -143,6 +167,7 @@ ul.tight{line-height:1.65;padding-left:20px}
         <li><b>Step 2 — Take the test honestly</b> in fullscreen. Do not switch tabs or apps; 3 violations will auto-submit the test.</li>
         <li><b>Step 3 — Read your result.</b> Every wrong or skipped question is explained in easy Hinglish, with your weak topics, a YouTube video link, and a 10-question mini-retest.</li>
         <li><b>Step 4 — Ask Jarvis</b> whenever a concept is not clear. You can write your doubt in Hinglish or English.</li>
+        <li><b>Between mocks — ⚡ Rapid Fire</b> for speed (20 questions, 30 seconds each) and <b>🧠 Short Tricks</b> cards for last-minute formula revision, both on this home screen.</li>
         <li><b>Step 5 — Send your 4-digit result code to Arya.</b> After every test you get a big <b>4-digit code</b> on the result screen. Just send that code to Arya on WhatsApp — he enters it on this same website and sees your full performance and all your past results.</li>
         <li><b>No login, ever.</b> If the page closes or the phone locks mid-test, do not worry — your answers auto-save on this device. Reopen the same link and tap <b>Resume</b> on the home screen to continue exactly where you left off, with the same questions and remaining time.</li>
       </ul>
@@ -157,6 +182,33 @@ ul.tight{line-height:1.65;padding-left:20px}
         <button id="practiceBtn">Practice mock (anytime)</button>
       </div>
       <p class="mut small">The practice mock is also a full 125 questions / 120 minutes. After the result, you also get a 10-question mini-retest on your weak topics.</p>
+    </div>
+
+    <div class="card" id="rapidCard" style="border:2px solid var(--amber)">
+      <h2>⚡ Rapid Fire — 20 questions, 30 seconds each</h2>
+      <p class="mut">Geetu, this is your speed round: one question at a time, <b>30 seconds</b> to answer, instant right/wrong with a one-line explanation. Build a <b>streak</b> of correct answers in a row — your best streak is saved on this device. Practice only: this score is <b>not</b> added to your mock results or your 4-digit code.</p>
+      <div id="rapidSetup">
+        <label for="rapidTopic" style="font-weight:700;display:block;margin-bottom:6px">Choose topic</label>
+        <select id="rapidTopic">
+          <option value="__all">All topics (mixed round)</option>
+          <option value="__weak">🎯 My weak topics only</option>
+        </select>
+        <p class="mut small" id="rapidWeakNote"></p>
+        <div class="rf-stats"><span>🏆 Best streak: <b id="rapidBest">0</b></span><span>⏱️ 30 sec / question</span><span>🎯 Round of 20</span></div>
+        <button class="btn-primary" id="rapidStart" style="width:100%">▶ Start Rapid Fire round</button>
+      </div>
+      <div id="rapidPlay" class="hidden"></div>
+    </div>
+
+    <div class="card" id="tricksCard" style="border:2px solid var(--purple)">
+      <h2>🧠 Short Tricks — last-minute revision cards</h2>
+      <p class="mut">Geetu, every priority area has shortcut cards here: the formula, when to use it, one mini example, and the common trap that costs marks. Search anything — try <i>thevenin</i>, <i>8085</i>, <i>carson</i> or <i>routh</i> — or filter by topic.</p>
+      <label for="trickSearch" style="font-weight:700;display:block;margin-bottom:6px">Search tricks</label>
+      <input type="search" id="trickSearch" placeholder="Search a trick, formula or topic…" autocomplete="off">
+      <div class="chips" id="trickChips" style="padding:12px 0 0"></div>
+      <p class="mut small" id="trickCount"></p>
+      <div class="trick-grid" id="trickGrid"></div>
+      <button id="trickMore" class="hidden" style="width:100%;margin-top:12px">Show all tricks</button>
     </div>
 
     <div class="card" style="border:2px solid var(--blue)">
@@ -1038,6 +1090,7 @@ function renderHome(){
     else openInstructions(4,true);
   };
   renderPastResults();
+  if(typeof refreshRapidMeta==="function")refreshRapidMeta();
   if(!homeSyncStarted){homeSyncStarted=true;initOnlineSync();}
 }
 function fmtWhen(a){
@@ -2117,6 +2170,230 @@ $("homeChips").innerHTML=SUGGESTED.map(function(c){return '<button class="chip h
 Array.prototype.forEach.call(document.querySelectorAll(".homeChip"),function(btn){
   btn.addEventListener("click",function(){openChat(btn.textContent);});
 });
+/* ============ Rapid Fire (practice only — never saved to results/code) ============ */
+var RAPID_BEST_KEY="geetu_rapid_best_streak_v1";
+var RAPID_TOPICS=["Networks","Analog","Digital","Microprocessors","Communications","Radar/Microwave","Measurements","Control","Devices","Signals/DSP","EM/Antennas","Aptitude"];
+var RAPID_LABELS={"Networks":"Network Theorems","Analog":"Analog (BJT/FET/Op-amp)","Digital":"Digital (Flip-flops/Counters)","Microprocessors":"Microprocessors (8085)","Communications":"Communication (AM/FM)","Radar/Microwave":"Radar & Microwave","Measurements":"Measurements (CRO/Bridges)","Control":"Control + Embedded","Devices":"Devices","Signals/DSP":"Signals / DSP","EM/Antennas":"EM / Antennas","Aptitude":"Aptitude"};
+var rapid=null,rapidInt=null;
+function rapidBest(){try{return parseInt(localStorage.getItem(RAPID_BEST_KEY)||"0",10)||0;}catch(e){return 0;}}
+function rapidSaveBest(v){try{localStorage.setItem(RAPID_BEST_KEY,String(v));}catch(e){}}
+function currentWeakTopics(){
+  var w=weakTopicsFrom(lastFullAttempt());
+  if(w.length)return w;
+  var hist=loadHistory();
+  for(var i=hist.length-1;i>=0;i--){var x=weakOf(hist[i]);if(x&&x.length)return x;}
+  return [];
+}
+function refreshRapidMeta(){
+  var sel=$("rapidTopic");if(!sel)return;
+  if(sel.options.length<=2){
+    RAPID_TOPICS.forEach(function(t){
+      if(BANK.some(function(q){return q.topic===t;})){
+        var o=document.createElement("option");o.value=t;o.textContent=RAPID_LABELS[t]||t;sel.appendChild(o);
+      }
+    });
+  }
+  $("rapidBest").textContent=rapidBest();
+  var weak=currentWeakTopics();
+  $("rapidWeakNote").innerHTML=weak.length
+    ?"🎯 Your current weak topics: <b>"+esc(weak.join(", "))+"</b>. Pick “My weak topics only” to drill exactly these."
+    :"Take a full mock first and your weak topics will appear here for a targeted Rapid Fire round.";
+}
+function stopRapidTimer(){if(rapidInt){clearInterval(rapidInt);rapidInt=null;}}
+function startRapid(){
+  stopRapidTimer();
+  var choice=$("rapidTopic").value,pool,note="";
+  if(choice==="__weak"){
+    var weak=currentWeakTopics();
+    pool=weak.length?BANK.filter(function(q){return weak.indexOf(q.topic)>=0;}):[];
+    if(!pool.length){pool=BANK.slice();note="No weak topics found yet, Geetu — this round is mixed from all topics. Take a full mock and this filter will target your weak areas.";}
+  }else if(choice==="__all"){pool=BANK.slice();}
+  else{pool=BANK.filter(function(q){return q.topic===choice;});}
+  if(!pool.length)pool=BANK.slice();
+  var rand=rng(Math.floor(Math.random()*1000000000)),picked=[],lastId=-1;
+  while(picked.length<20){
+    var cycle=shuffled(pool,rand);
+    if(cycle.length>1&&cycle[0].id===lastId){var tmp=cycle[0];cycle[0]=cycle[1];cycle[1]=tmp;}
+    for(var i=0;i<cycle.length&&picked.length<20;i++){picked.push(cycle[i]);lastId=cycle[i].id;}
+  }
+  rapid={qs:picked.map(function(q){return prepareQ(q,rand);}),idx:0,score:0,streak:0,bestRound:0,
+    answered:false,leftMs:30000,lastTick:Date.now(),note:note,choice:choice};
+  $("rapidSetup").classList.add("hidden");
+  $("rapidPlay").classList.remove("hidden");
+  renderRapidQ();
+  $("rapidCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function rapidStatsHtml(){
+  return '<div class="rf-stats"><span>Question '+(rapid.idx+1)+' / 20</span><span>✅ Score: '+rapid.score+'</span>'+
+    '<span>🔥 Streak: '+rapid.streak+'</span><span>🏆 Best streak: '+Math.max(rapidBest(),rapid.bestRound)+'</span></div>';
+}
+function renderRapidQ(){
+  var q=rapid.qs[rapid.idx];
+  rapid.answered=false;rapid.leftMs=30000;rapid.lastTick=Date.now();
+  $("rapidPlay").innerHTML=
+    (rapid.note&&rapid.idx===0?'<p class="mut small">'+esc(rapid.note)+'</p>':"")+
+    rapidStatsHtml()+
+    '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span class="tag tag-blue">'+esc(RAPID_LABELS[q.topic]||q.topic)+'</span>'+
+    '<b id="rapidClock" style="font-size:20px;font-variant-numeric:tabular-nums">30s</b></div>'+
+    '<div class="rf-timerbar"><i id="rapidBar" style="width:100%"></i></div>'+
+    '<div class="qtext" style="margin-top:12px">'+esc(q.q)+'</div>'+
+    '<div id="rapidOpts">'+q.opts.map(function(o,i){
+      return '<button class="opt" data-rf="'+i+'"><span class="letter">'+"ABCD"[i]+'</span><span>'+esc(o)+'</span></button>';
+    }).join("")+'</div>'+
+    '<div id="rapidFeedback"></div>'+
+    '<button id="rapidQuit" class="btn-ghost" style="margin-top:8px">✕ Quit round</button>';
+  Array.prototype.forEach.call($("rapidOpts").querySelectorAll("[data-rf]"),function(btn){
+    btn.addEventListener("click",function(){answerRapid(parseInt(btn.getAttribute("data-rf"),10));});
+  });
+  $("rapidQuit").addEventListener("click",quitRapid);
+  stopRapidTimer();
+  rapidInt=setInterval(rapidTick,100);
+}
+function rapidTick(){
+  if(!rapid||rapid.answered)return;
+  var now=Date.now();
+  if(document.hidden){rapid.lastTick=now;return;}
+  rapid.leftMs-=(now-rapid.lastTick);rapid.lastTick=now;
+  var secs=Math.max(0,Math.ceil(rapid.leftMs/1000));
+  var clock=$("rapidClock"),bar=$("rapidBar");
+  if(clock){clock.textContent=secs+"s";clock.style.color=secs<=5?"var(--red)":"";}
+  if(bar){bar.style.width=Math.max(0,rapid.leftMs/300)+"%";bar.className=rapid.leftMs<=5000?"low":"";}
+  if(rapid.leftMs<=0)answerRapid(-1);
+}
+function answerRapid(picked){
+  if(!rapid||rapid.answered)return;
+  rapid.answered=true;stopRapidTimer();
+  var q=rapid.qs[rapid.idx],timedOut=picked<0,correct=!timedOut&&picked===q.ans;
+  if(correct){
+    rapid.score++;rapid.streak++;
+    if(rapid.streak>rapid.bestRound)rapid.bestRound=rapid.streak;
+    if(rapid.streak>rapidBest())rapidSaveBest(rapid.streak);
+  }else{rapid.streak=0;}
+  Array.prototype.forEach.call($("rapidOpts").querySelectorAll("[data-rf]"),function(btn){
+    var i=parseInt(btn.getAttribute("data-rf"),10);
+    btn.disabled=true;
+    if(i===q.ans)btn.classList.add("rf-correct");
+    else if(i===picked)btn.classList.add("rf-wrong");
+  });
+  var last=rapid.idx>=rapid.qs.length-1;
+  $("rapidFeedback").innerHTML='<div class="rf-feedback '+(correct?"good":"bad")+'">'+
+    '<b>'+(correct?"✅ Correct, Geetu! 🔥 Streak "+rapid.streak:timedOut?"⏰ Time up!":"❌ Wrong.")+'</b> '+
+    (correct?"<br>":"Correct answer: <b>"+"ABCD"[q.ans]+". "+esc(q.opts[q.ans])+"</b><br>")+
+    esc(q.exp||"")+'</div>'+
+    '<div class="row"><button class="btn-primary" id="rapidNext">'+(last?"🏁 See round result":"Next question →")+'</button></div>';
+  var stats=$("rapidPlay").querySelector(".rf-stats");
+  if(stats)stats.outerHTML=rapidStatsHtml();
+  $("rapidNext").addEventListener("click",function(){
+    if(last)endRapid();else{rapid.idx++;renderRapidQ();}
+  });
+  $("rapidNext").focus();
+}
+function endRapid(){
+  stopRapidTimer();
+  var pct=Math.round(rapid.score/20*100);
+  var msg=pct>=80?"Outstanding speed and accuracy, Geetu — exam-ready pace! 🎉":
+    pct>=60?"Good round, Geetu. Read the explanations of the ones you missed and go again.":
+    pct>=40?"Keep going, Geetu — speed comes from the Short Tricks cards below. Revise, then retry.":
+    "No worry, Geetu — this round just shows what to revise. Open the Short Tricks cards, then try again.";
+  $("rapidPlay").innerHTML='<h3 style="margin-top:4px">🏁 Round complete!</h3>'+rapidStatsHtml()+
+    '<div class="grid grid3"><div class="stat"><b>'+rapid.score+' / 20</b><span>Score</span></div>'+
+    '<div class="stat"><b>'+pct+'%</b><span>Accuracy</span></div>'+
+    '<div class="stat"><b>🔥 '+rapid.bestRound+'</b><span>Best streak this round</span></div></div>'+
+    '<p class="mut">'+msg+'</p>'+
+    '<p class="mut small">Practice only — this score is not added to your mock results or 4-digit code. All-time best streak on this device: <b>'+rapidBest()+'</b>.</p>'+
+    '<div class="row"><button class="btn-primary" id="rapidAgain">↻ Play another round</button>'+
+    '<button id="rapidChange">Change topic</button>'+
+    '<button id="rapidTricks">🧠 Revise Short Tricks</button></div>';
+  $("rapidAgain").addEventListener("click",startRapid);
+  $("rapidChange").addEventListener("click",quitRapid);
+  $("rapidTricks").addEventListener("click",function(){$("tricksCard").scrollIntoView({behavior:"smooth",block:"start"});});
+  refreshRapidMeta();
+}
+function quitRapid(){
+  stopRapidTimer();rapid=null;
+  $("rapidPlay").classList.add("hidden");$("rapidPlay").innerHTML="";
+  $("rapidSetup").classList.remove("hidden");
+  refreshRapidMeta();
+}
+$("rapidStart").addEventListener("click",startRapid);
+
+/* ============ Short Tricks (topic-wise revision cards) ============ */
+/* [topic, trick name, formula/shortcut, when to use (Hinglish), mini example, common trap (Hinglish)] */
+var TRICKS=[
+["Networks","Thevenin in 3 steps","Vth = open-circuit voltage · Rth = resistance with sources off · I = Vth / (Rth + RL)","Load current/voltage puche aur circuit bada ho — load hatao, Vth napo, Rth napo, wapas jodo. Bas 3 step.","Vth = 12 V, Rth = 4 Ω, RL = 8 Ω → I = 12/12 = 1 A.","Dependent source ho to Rth ke liye test-source method lagega — sirf parallel-series wala shortcut galat hoga."],
+["Networks","Norton = Thevenin flipped","In = Vth / Rth · Rn = Rth (in parallel with load)","Current source wala equivalent mange, ya load parallel mein ho to Norton zyada tez padta hai.","Vth = 20 V, Rth = 5 Ω → In = 4 A, Rn = 5 Ω parallel.","Thevenin series, Norton parallel — ulta kar diya to poora sawal gaya. Rn hamesha Rth ke barabar."],
+["Networks","Superposition: kill one source","Voltage source → short · Current source → open · Dependent source → kabhi off nahi","Do ya zyada independent sources hon aur circuit linear ho. Ek-ek source on karke response jodo.","10 V akele se 2 A, 5 A source akele se −1 A → total 1 A.","Power superpose nahi hoti! Sirf voltage/current jodo, power baad mein total se nikalo."],
+["Networks","Maximum power shortcut","RL = Rth · Pmax = Vth² / (4·Rth)","“Maximum power kab milegi / kitni milegi” — seedha ye do formula, derivation mein time waste mat karo.","Vth = 20 V, Rth = 5 Ω → RL = 5 Ω, Pmax = 400/20 = 20 W.","Max power par efficiency sirf 50% hoti hai — “maximum efficiency” alag sawal hai, confuse mat hona."],
+["Networks","Parallel resistors in one line","2 resistors: R = (R1·R2)/(R1+R2) · n equal resistors: R = R/n","Parallel combination dikhte hi product-by-sum. Teen ya zyada hon to conductance (1/R) jodo.","6 Ω ∥ 3 Ω = 18/9 = 2 Ω. Chaar 20 Ω parallel = 5 Ω.","Parallel ka answer hamesha sabse chhote resistor se bhi chhota hoga — answer bada aaya to galti pakki."],
+["Analog","BJT gain in 10 seconds","gm = Ic / VT (VT ≈ 26 mV) · Av = −gm·(Rc ∥ RL)","CE amplifier ka voltage gain puche to pehle Ic se gm, phir Rc se multiply. Minus sign = 180° phase shift.","Ic = 1.3 mA → gm = 50 mS. Rc = 2 kΩ → Av = −100.","VT = 26 mV room temperature par. gm ki unit mA/V (mS) hai — Ic ampere mein rakha to answer 1000 guna off hoga."],
+["Analog","Beta chain","Ic = β·Ib · Ie = Ic + Ib = (β+1)·Ib ≈ Ic","Base current diya ho to Ic seedha β guna. Emitter current lagbhag Ic ke barabar maan sakte ho.","β = 100, Ib = 20 µA → Ic = 2 mA, Ie ≈ 2.02 mA.","β DC hai, hfe AC hai — dono ko ek mat samjho. Aur Ie hamesha Ic se thoda bada hota hai."],
+["Analog","Op-amp: the +1 rule","Inverting: Av = −Rf/R1 · Non-inverting: Av = 1 + Rf/R1","Gain dekhte hi pehle dekho input kis terminal par hai. Inverting mein minus, non-inverting mein +1 extra.","Rf = 100 kΩ, R1 = 10 kΩ → inverting −10, non-inverting +11.","Sabse common trap yahi +1 hai. Non-inverting gain kabhi 1 se kam nahi ho sakta."],
+["Analog","Oscillator pehchan (ID trick)","Hartley = tapped Inductor · Colpitts = Capacitive divider · Wien = RC, audio · Crystal = most stable · f = 1/(2π√LC)","Naam dekhkar circuit yaad karo: Hartley–L, Colpitts–C. Audio frequency = Wien, RF = LC, stability = crystal.","L = 10 µH, C = 100 pF → f ≈ 5 MHz.","Hartley/Colpitts ulta karna exam ka favourite trap hai. Barkhausen: loop gain = 1, phase 0°/360° — ye bhi rat lo."],
+["Analog","FET square law","Id = K·(Vgs − Vth)² (saturation) · gm = 2·Id/(Vgs − Vth)","MOSFET saturation mein ho to current overdrive voltage ke square se badhta hai.","Overdrive double (1 V → 2 V) → Id 4 guna.","Ye formula sirf saturation mein hai. Cutoff (Vgs < Vth) mein Id = 0, aur triode region ka formula alag hai."],
+["Digital","Flip-flop one-table trick","JK: 00 hold · 01 reset · 10 set · 11 toggle | D: Q = D | T: T=1 toggle, T=0 hold","Koi bhi flip-flop sawal aaye, ye chhoti table dimag mein banao — answer wahi se niklega.","JK mein J = K = 1, Q = 0 → next clock par Q = 1 (toggle).","SR mein S = R = 1 invalid hai, JK mein wahi toggle hai. Race-around master-slave JK se khatm hota hai."],
+["Digital","Counter bits shortcut","n flip-flops = 2ⁿ states · Mod-m ke liye flip-flops = ceil(log₂ m)","Mod number diya ho to 2 ki power dekho: usse just badi power ke flip-flops lagenge.","Mod-12 counter → 2⁴ = 16 ≥ 12, isliye 4 flip-flops.","Mod-12 matlab 0 se 11 tak 12 states — 12 flip-flops nahi! Ring counter states = n, Johnson = 2n."],
+["Digital","Adder + MUX in one breath","Half adder: Sum = A⊕B, Carry = A·B · MUX: select lines = log₂(inputs)","Adder dikhe to XOR/AND, MUX dikhe to inputs ka log₂. Dono 5-second wale sawal hain.","32:1 MUX → 5 select lines. A=1, B=1 → Sum 0, Carry 1.","Full adder mein carry-in bhi hota hai (3 input). Decoder MUX ka ulta hai: n input → 2ⁿ output."],
+["Digital","Boolean simplification shortcuts","A + A·B = A · A·(A+B) = A · De Morgan: NOT(A·B) = NOT A + NOT B","Lamba expression dikhe to pehle absorption law dhundho — aadha expression wahi gayab ho jata hai.","A + A·B + A·B·C = A (baar-baar absorption).","Complement todte waqt AND ↔ OR badalna mat bhoolo. NAND = bubbled OR, NOR = bubbled AND."],
+["Microprocessors","8085 interrupt priority ladder","TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR","Priority puche to ye seedhi yaad karo: “Trap, Seven, Six, Five, INTR” — upar se neeche.","TRAP aur RST 7.5 ek saath aaye to pehle TRAP serve hoga.","INTR sabse neeche hai aur non-vectored hai; TRAP non-maskable hai — DI instruction se bhi band nahi hota."],
+["Microprocessors","8085 size shortcuts","Data bus 8-bit · Address bus 16-bit → memory 2¹⁶ = 64 KB · A = accumulator","Bus/memory size ka sawal aaye to 2 ki power: address lines jitni, memory utni 2 ki power.","16 address lines → 65536 locations = 64 KB.","Register pairs (BC, DE, HL, SP, PC) 16-bit hain, lekin A, B, C… akele 8-bit. HL ko memory pointer kehte hain."],
+["Microprocessors","Flag order + ALE trick","Flags: S Z – AC – P – CY · ALE = demultiplex AD0–AD7 (address/data alag karo)","Flag register ka order ya ALE ka kaam — dono direct one-liner sawal bante hain.","Result zero → Z flag set. ALE high → AD bus par address hai.","Auxiliary carry BCD addition ke liye hai. Parity flag even parity par set hota hai, odd par nahi."],
+["Communications","AM formula pack","BW = 2·fm · m = Am/Ac (≤ 1) · Pt = Pc·(1 + m²/2)","AM ka koi bhi numerical ho, ye teen formula ghumenge. Pehle m nikalo, phir power/bandwidth.","fm = 5 kHz → BW = 10 kHz. m = 1 → Pt = 1.5·Pc.","m > 1 = overmodulation, envelope distort. Sideband power total ka sirf chhota hissa hoti hai."],
+["Communications","FM: Carson + beta","β = Δf / fm · BW ≈ 2·(Δf + fm) (Carson's rule)","FM bandwidth puche to Carson seedha lagao — Bessel table mein ghusne ki zaroorat nahi.","Δf = 75 kHz, fm = 15 kHz → β = 5, BW = 2×90 = 180 kHz.","β > 1 wideband, β < 1 narrowband. FM mein amplitude constant rehti hai, isliye limiter noise hata deta hai."],
+["Communications","Nyquist + PCM bits","fs ≥ 2·fmax · SNR ≈ 6.02·n + 1.76 dB (n = bits) · har extra bit ≈ +6 dB","Sampling rate ya quantization SNR — dono ke ready-made formula hain.","fmax = 4 kHz → fs ≥ 8 kHz. 8-bit PCM → SNR ≈ 50 dB.","Sampling se pehle anti-alias filter lagta hai. PCM order: sampling → quantization → encoding."],
+["Communications","Superhet image frequency","IF (AM) = 455 kHz · Image frequency = fs + 2·IF (high-side injection)","Receiver ke sawal mein image frequency hamesha signal se 2×IF door hoti hai.","fs = 1000 kHz → image = 1000 + 910 = 1910 kHz.","Image rejection RF preselector se behtar hoti hai, IF amplifier se nahi. SSB sabse kam bandwidth (fm) leta hai."],
+["Radar/Microwave","Radar range: aadha time","R = c·t / 2 · c = 3×10⁸ m/s","Echo ka time diya ho to c se guna karke aadha karo — pulse gaya bhi, aaya bhi.","t = 10 µs → R = 3×10⁸×10⁻⁵/2 = 1.5 km.","/2 bhoolna sabse bada trap hai. Yaad rakho: 1 µs ≈ 150 m range."],
+["Radar/Microwave","PRF vs unambiguous range","Rmax = c / (2·PRF)","PRF badhao to unambiguous range ghat ti hai — ye ulta sambandh hi sawal banta hai.","PRF = 1 kHz → Rmax = 3×10⁸/2000 = 150 km.","Zyada PRF velocity measurement ke liye achha, range ke liye bura — dono ek saath max nahi milte."],
+["Radar/Microwave","Doppler speed trick","fd = 2·vr / λ · λ = c/f","Target ki speed ya Doppler shift — pehle wavelength nikalo, phir 2vr/λ.","λ = 3 cm, vr = 30 m/s → fd = 60/0.03 = 2 kHz.","Sirf radial velocity (radar ki taraf/door wali) napti hai, side wali nahi. Paas aata target = frequency badhti hai."],
+["Radar/Microwave","Microwave device pehchan","Magnetron = generates power · Klystron/TWT = amplify · Waveguide cutoff: fc = c/(2a) (TE10)","Device ka naam dekhkar kaam bolo: magnetron banata hai, klystron/TWT badhata hai.","a = 2.286 cm (X-band) → fc ≈ 6.56 GHz.","Cutoff frequency se neeche wave waveguide mein propagate nahi karti. TWT wideband amplifier hai, klystron narrowband."],
+["Measurements","CRO reading in 2 steps","Vpp = vertical divisions × V/div · T = horizontal divisions × time/div · f = 1/T","Screen par divisions ginno, scale se guna karo. Voltage vertical se, time horizontal se.","4 div × 2 V/div = 8 Vpp. Period 2 ms → f = 500 Hz.","Vpp aur Vrms alag hain: sine ke liye Vrms = Vpp/(2√2). Vpp ko seedha Vrms mat likh dena."],
+["Measurements","Bridge pehchan map","Wheatstone = R · Maxwell = L · Schering = C · Wien = frequency","Bridge ka naam dekhkar quantity bolo — ye chaar jodi rat lo, direct number milta hai.","Inductance napna hai → Maxwell bridge. Capacitance → Schering.","Maxwell–L aur Schering–C ulta karna favourite trap hai. Bridge balance par galvanometer zero dikhata hai."],
+["Measurements","Meter loading + accuracy","Voltmeter = high resistance (parallel) · Ammeter = low resistance (series) · Accuracy = sach ke paas, Precision = repeatable","Meter jodne ka tareeka ya accuracy/precision ka farak — ye teen line hi poora sawal hai.","Ideal voltmeter R = ∞, ideal ammeter R = 0.","Galat meter resistance circuit ko badal deta hai (loading effect). Precise hona accurate hona nahi hai."],
+["Measurements","Lissajous phase trick","Ellipse se phase: sin φ = y-intercept / max vertical deflection","CRO par ellipse bane to phase difference is ratio se nikalo — do signal compare karne ka shortcut.","Intercept 2 div, max 4 div → sin φ = 0.5 → φ = 30°.","Seedhi line (45°) = 0° phase, gol circle = 90°. Ellipse ka jhukav direction bhi batata hai kaun aage hai."],
+["Control","Routh: sign change = danger","First column mein sign changes ki sankhya = RHP poles ki sankhya · koi sign change nahi = stable","Stability puche aur roots nikalna mushkil ho — Routh array banao, first column dekho.","First column: 1, 2, −1, 3 → 2 sign changes → 2 unstable poles.","First column mein zero aaye to epsilon method, poori row zero ho to auxiliary equation — ye do special case yaad rakho."],
+["Control","Damping ratio ready values","ζ = 0.5 → overshoot ≈ 16% · ζ = 0.707 → overshoot ≈ 4.3% · Settling time (2%) ≈ 4/(ζ·ωn)","Overshoot/settling time ke sawal mein ye do ζ value sabse zyada aati hain — ready rakho.","ζ = 0.5, ωn = 4 → settling ≈ 4/2 = 2 s.","Overshoot sirf ζ par nirbhar hai, ωn par nahi. Damped frequency ωd = ωn√(1−ζ²) hoti hai."],
+["Control","Type vs steady-state error","Type 0: step error finite · Type 1: step 0, ramp 1/Kv · Type 2: ramp 0","Open-loop mein 1/s kitne hain, wahi type hai. Phir error table seedhi lagao.","Type-1, Kv = 10 → ramp error = 0.1.","Type badhane se error ghat ta hai lekin stability mushkil hoti hai. PID mein I action error khatm karta hai."],
+["Control","Gain margin / phase margin","GM: phase = −180° par · PM: |G| = 1 (0 dB) par · Dono positive = stable (typical)","Margin kahan napte hain — ye jodi ulta karna hi trap hai. GM phase crossover par, PM gain crossover par.","GM = 6 dB, PM = 45° → system stable, achha margin.","Lead compensator transient (speed/overshoot) sudharta hai, lag compensator steady-state error. Root locus poles se shuru, zeros par khatm."],
+["Aptitude","Successive % change","Net % = a + b + (a·b)/100 (ghata ho to b negative rakho)","Do baar % badle/ghte to seedha jodo mat — ye formula ek line mein jawab deta hai.","+20% phir −20% → 20 − 20 − 4 = −4% (net ghata!).","+20 −20 zero nahi hota kyunki base badal jata hai. Profit % hamesha CP par, discount % hamesha MP par."],
+["Aptitude","Speed shortcuts","km/h → m/s: × 5/18 · m/s → km/h: × 18/5 · Barabar distance avg speed = 2xy/(x+y)","Unit badalna ho to 5/18, aane-jaane ki average speed ho to harmonic wala formula.","72 km/h = 20 m/s. 30 aur 60 km/h ki avg = 40 km/h.","Average speed 45 nahi hogi (arithmetic mean galat hai jab distance barabar ho). Time barabar ho tabhi seedha average."],
+["Aptitude","Work: rate jodo, time nahi","Ek din ka kaam = 1/din · Saath ka time = (a·b)/(a+b)","Kaam wale sawal mein din mat jodo, rate (1/din) jodo. Do logo ke liye product-by-sum.","A 6 din, B 12 din → saath mein 72/18 = 4 din.","Akele ke time se saath ka time hamesha kam hoga — answer zyada aaya to galti hai."],
+["Aptitude","SI vs CI difference","2 saal ka antar: CI − SI = P·(r/100)² · SI = P·r·t/100","Do saal ka CI−SI puche to poori table mat banao, seedha ye formula lagao.","P = ₹10,000, r = 10% → antar = 10000×0.01 = ₹100.","Ye shortcut sirf 2 saal ke liye hai. Ratio wale sawal mein pehle total parts nikalo, phir ek part ki value."],
+["Aptitude","Series pattern in 10 seconds","Pehle difference dekho, phir ratio, phir squares/cubes (n², n²+1, n³−1)","Series dikhe to teeno check ek-ek karke: antar badh raha hai? guna ho raha hai? square ke paas hai?","2, 6, 12, 20, 30 → antar 4,6,8,10 → agla antar 12 → 42.","Letter series mein A=1…Z=26 aur EJOTY (5,10,15,20,25) yaad rakho — position turant milti hai."],
+];
+var trickFilter="All",trickShowAll=false;
+function renderTricks(){
+  var q=($("trickSearch").value||"").toLowerCase().trim();
+  var cats=["All"];TRICKS.forEach(function(t){if(cats.indexOf(t[0])<0)cats.push(t[0]);});
+  $("trickChips").innerHTML=cats.map(function(c){
+    return '<button class="chip trickChip'+(c===trickFilter?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c==="All"?"All topics":c)+'</button>';
+  }).join("");
+  Array.prototype.forEach.call($("trickChips").querySelectorAll(".trickChip"),function(btn){
+    btn.addEventListener("click",function(){trickFilter=btn.getAttribute("data-cat");renderTricks();});
+  });
+  var list=TRICKS.filter(function(t){
+    if(trickFilter!=="All"&&t[0]!==trickFilter)return false;
+    if(!q)return true;
+    return t.join(" ").toLowerCase().indexOf(q)>=0;
+  });
+  var searching=!!q||trickFilter!=="All";
+  var shown=(searching||trickShowAll)?list:list.slice(0,12);
+  $("trickCount").textContent=list.length?("Showing "+shown.length+" of "+list.length+" trick cards"+(trickFilter!=="All"?" in "+trickFilter:"")+(q?' matching “'+q+'”':"")+"."):"";
+  $("trickGrid").innerHTML=list.length?shown.map(function(t){
+    return '<article class="trick"><span class="tag tag-blue">'+esc(t[0])+'</span><h3>'+esc(t[1])+'</h3>'+
+      '<div class="formula">'+esc(t[2])+'</div>'+
+      '<p><span class="lbl">When to use:</span> '+esc(t[3])+'</p>'+
+      '<p><span class="lbl">Mini example:</span> '+esc(t[4])+'</p>'+
+      '<p class="trap"><span class="lbl">⚠️ Common trap:</span> '+esc(t[5])+'</p></article>';
+  }).join(""):'<p class="mut">No trick card matches that search, Geetu. Try a topic name like “Networks” or a word like “formula”, “8085”, “bridge”.</p>';
+  var more=$("trickMore");
+  if(!searching&&!trickShowAll&&list.length>shown.length){
+    more.classList.remove("hidden");
+    more.textContent="Show all "+list.length+" tricks";
+  }else{more.classList.add("hidden");}
+}
+$("trickSearch").addEventListener("input",renderTricks);
+$("trickMore").addEventListener("click",function(){trickShowAll=true;renderTricks();});
+renderTricks();
+refreshRapidMeta();
 renderMyDoubts();
 renderHome();
 </script>
