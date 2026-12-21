@@ -151,6 +151,16 @@ select,input[type=search]{width:100%;padding:12px;border:1px solid var(--line);b
     <p style="margin-top:8px">This is your real-exam practice hall. Take one full mock every day, then see exactly where you went wrong and which topics are weak — every mistake is explained in easy Hinglish. Your paper is on <b>22 December 2026</b>, and by 21 December we will complete your preparation. Just take each test honestly; the plan is handled here.</p>
   </div></div>
   <div class="wrap">
+    <div class="card" id="finalCard" style="border:3px solid var(--red);background:#fff8f8">
+      <h2>🔥 Final Mock — Most Expected Questions</h2>
+      <p><span class="tag tag-weak">Paper tomorrow · 22 Dec</span> <span class="tag tag-blue">Unlocked now — no waiting</span></p>
+      <p class="mut">Geetu, this is your <b>final full mock before tomorrow's paper</b> — 125 fresh questions picked as the <b>closest to what can actually come</b>: multi-step numericals, statement-type questions and trap options, modelled on the real BEL pattern. Extra weight on your weaker areas — Communications, Networks and Aptitude. Take it in <b>one honest sitting</b>, exactly like the real CBT, then read the Hinglish teaching for every mistake.</p>
+      <div class="rf-stats"><span>📝 125 questions</span><span>⏱️ 120 minutes</span><span>🎯 100 Technical + 25 Aptitude</span><span>➕ +1 / −0.25</span></div>
+      <p class="mut small" id="finalStatus"></p>
+      <button class="btn-danger" id="finalBtn" style="width:100%;font-size:17px;padding:14px 16px">▶ Start Final Mock — 125 questions · 120 minutes</button>
+      <p class="mut small">Same real-exam rules: fullscreen, palette, anti-cheating warnings, auto-save/resume, full result analysis and your <b>4-digit result code</b> for Arya at the end. You can retake it anytime.</p>
+    </div>
+
     <div class="grid grid3">
       <div class="stat"><b id="countdown">–</b><span>days left for the paper (22 Dec)</span></div>
       <div class="stat"><b>125</b><span>questions · 120 minutes · +1 / −0.25</span></div>
@@ -655,6 +665,145 @@ for(i=0;i<ser.length;i++){a=ser[i][0];b=ser[i][1];var seq=[a,a+b,a+2*b,a+3*b];NQ
 var sq=[12,15,25];
 for(i=0;i<sq.length;i++){a=sq[i];NQ("Aptitude","What is "+a+"² (square)?",a*a,[a*2,a*a+a,a*a-a],"",a+"×"+a+" = "+(a*a)+".");}
 })();
+/* ============ FINAL MOCK — Most Expected Questions (fresh curated set) ============ */
+var FINAL_BANK=[];
+function FQ(t,q,o,a,e){FINAL_BANK.push({topic:t,q:q,opts:o,ans:a,exp:e,concept:CONCEPTS[t]||"",id:10000+FINAL_BANK.length});}
+/* ---- Analog (14) ---- */
+FQ("Analog","A CE stage has Ic = 2.6 mA (VT = 26 mV), Rc = 2 kΩ and an unbypassed emitter resistor RE = 100 Ω. The approximate voltage gain is:",["−200","−18.2","−20","−9.1"],1,"Geetu, pehle re = VT/Ic = 26/2.6 = 10 Ω. Gain ≈ −Rc/(re+RE) = −2000/(10+100) ≈ −18.2. Trap: RE ko ignore karke −200 mat nikalna, unbypassed RE gain ko bahut kam kar deta hai.");
+FQ("Analog","An op-amp integrator has R = 10 kΩ, C = 0.1 µF, zero initial output and a constant +2 V input. The output after 5 ms is:",["−2 V","−5 V","−10 V","+10 V"],2,"Geetu, integrator: Vout = −(1/RC)∫Vin dt. RC = 10k×0.1µ = 1 ms. Vout = −2×5ms/1ms = −10 V. Minus sign inverting input ki wajah se hai.");
+FQ("Analog","A differential amplifier has differential gain Ad = 1000 and common-mode gain Acm = 0.01. Its CMRR is:",["40 dB","60 dB","80 dB","100 dB"],3,"Geetu, CMRR = Ad/Acm = 1000/0.01 = 100,000. dB mein 20·log(10⁵) = 100 dB. Yaad rakho voltage ratio ke liye 20 log, power ke liye 10 log.");
+FQ("Analog","Two cascaded amplifier stages have gains of 20 dB and 30 dB. The overall voltage gain (linear) is approximately:",["50","316","600","1000"],1,"Geetu, dB judte hain: 20+30 = 50 dB. Linear gain = 10^(50/20) ≈ 316. Trap: 50 dB ko seedha 50 guna mat samajhna.");
+FQ("Analog","A BJT circuit has VCC = 12 V, Rc = 2 kΩ, RE = 1 kΩ and Ic ≈ Ie = 2 mA. VCE is approximately:",["4 V","8 V","6 V","10 V"],2,"Geetu, KVL lagao: VCE = VCC − Ic·Rc − Ie·RE = 12 − 4 − 2 = 6 V. Sirf Rc ka drop lena aadha jawab hai, RE ka drop bhi ghatega.");
+FQ("Analog","A JFET has IDSS = 8 mA and VP = −4 V. At VGS = −2 V (saturation), drain current ID is:",["1 mA","2 mA","4 mA","6 mA"],1,"Geetu, square law: ID = IDSS(1 − VGS/VP)² = 8(1 − 0.5)² = 8×0.25 = 2 mA. VGS/VP dono negative hain, ratio positive 0.5 aayega.");
+FQ("Analog","A Colpitts oscillator has L = 10 µH, C1 = 100 pF and C2 = 100 pF. Oscillation frequency is approximately:",["3.56 MHz","5.03 MHz","7.12 MHz","10.07 MHz"],2,"Geetu, Colpitts mein C1 aur C2 series mein hain: Ceq = 50 pF. f = 1/(2π√(L·Ceq)) = 1/(2π√(10µ×50p)) ≈ 7.12 MHz. Capacitors ko parallel jodna trap hai.");
+FQ("Analog","An amplifier with open-loop gain A = 1000 uses negative feedback with β = 0.01. Closed-loop gain is approximately:",["100","90.9","10","1000"],1,"Geetu, Af = A/(1+Aβ) = 1000/(1+10) = 90.9. 1/β = 100 sirf tab hota hai jab Aβ bahut bada ho — yahan exact formula lagana padega.");
+FQ("Analog","An op-amp summing amplifier has Rf = 20 kΩ. Input 1 V comes through 10 kΩ and input 2 V through 20 kΩ. Output voltage is:",["−3 V","−4 V","−6 V","+4 V"],1,"Geetu, har input ka alag gain: Vout = −[Rf/R1·V1 + Rf/R2·V2] = −[2×1 + 1×2] = −4 V. Virtual ground par currents judte hain.");
+FQ("Analog","A first-order RC low-pass filter has R = 15.9 kΩ and C = 0.01 µF. Its cutoff frequency is approximately:",["100 Hz","1 kHz","10 kHz","159 Hz"],1,"Geetu, fc = 1/(2πRC) = 1/(2π×15.9k×0.01µ) ≈ 1 kHz. 15.9 dekhte hi pehchan lo — 2π×15.9 ≈ 100, isliye hisaab saaf banta hai.");
+FQ("Analog","Crossover distortion in a push-pull output stage is practically eliminated by using:",["Class A operation","Class B with zero bias","Class AB with slight forward bias","Class C operation"],2,"Geetu, Class B mein dono transistor zero-crossing par band rehte hain, wahi crossover distortion hai. Class AB mein halki bias dekar dono ko thoda on rakhte hain, distortion khatm aur efficiency Class A se behtar.");
+FQ("Analog","An emitter follower has β = 99, source resistance Rs = 10 kΩ and RE = 1 kΩ. Approximate output resistance is:",["91 Ω","100 Ω","1000 Ω","1100 Ω"],0,"Geetu, Rout ≈ RE ∥ (Rs/(β+1)) = 1000 ∥ (10000/100) = 1000 ∥ 100 ≈ 91 Ω. Source resistance base se emitter par (β+1) se divide hokar dikhta hai.");
+FQ("Analog","An op-amp has slew rate 0.5 V/µs. For an undistorted sine output of 10 V peak, maximum frequency is approximately:",["796 Hz","7.96 kHz","15.9 kHz","50 kHz"],1,"Geetu, full-power bandwidth: fmax = SR/(2π·Vm) = 0.5×10⁶/(2π×10) ≈ 7.96 kHz. Amplitude zyada ho to allowed frequency kam ho jati hai — ye slew-rate distortion hai, small-signal bandwidth nahi.");
+FQ("Analog","In a Wien-bridge oscillator, the amplifier gain must be at least 3 because:",["The RC network phase shift is 180°","The feedback factor at oscillation frequency is 1/3","The crystal Q is low","Barkhausen requires loop gain of 3"],1,"Geetu, Wien network oscillation frequency par signal ka sirf 1/3 hissa wapas deta hai (phase 0°). Loop gain 1 karne ke liye amplifier gain 3 chahiye. 29 wala gain RC phase-shift oscillator ka hai, confuse mat hona.");
+/* ---- Devices (13) ---- */
+FQ("Devices","A silicon diode carries 2.6 mA at room temperature (VT = 26 mV, η = 1). Its dynamic (small-signal) resistance is approximately:",["100 Ω","26 Ω","10 Ω","2.6 Ω"],2,"Geetu, rd = η·VT/ID = 26 mV/2.6 mA = 10 Ω. Current badhega to dynamic resistance ghatega — ye DC resistance (V/I) se alag hai.");
+FQ("Devices","A zener regulator: supply 12 V, series resistor 320 Ω, zener voltage 5.6 V, load resistor 560 Ω. Zener current is:",["0 mA","10 mA","20 mA","30 mA"],1,"Geetu, pehle total current = (12−5.6)/320 = 20 mA. Load current = 5.6/560 = 10 mA. Bacha hua zener mein gaya: Iz = 20−10 = 10 mA. KCL hi poora sawal hai.");
+FQ("Devices","An NMOS in saturation obeys ID = 0.5·(VGS − Vth)² mA (voltages in volts). With VGS = 5 V and Vth = 2 V, ID is:",["1.5 mA","3 mA","4.5 mA","9 mA"],2,"Geetu, overdrive = 5−2 = 3 V. ID = 0.5×3² = 4.5 mA. Formula sawal mein diya hai, isliye 1/2 factor dobara mat lagana.");
+FQ("Devices","For an NMOS with VGS > Vth, the transistor is in the linear (triode) region when:",["VDS ≥ VGS − Vth","VDS < VGS − Vth","VGS < Vth","VDS = 0 only"],1,"Geetu, yaad rakho: VDS chhota (VGS−Vth se kam) = triode, channel poora khula. VDS bada ho jaye to pinch-off aur saturation. Ulta karna sabse common galti hai.");
+FQ("Devices","The Early effect in a BJT refers to:",["Base-width modulation by collector voltage, giving finite output resistance","Emitter injection efficiency falling at high current","Avalanche breakdown of collector junction","Thermal runaway"],0,"Geetu, VCE badhne se collector depletion base mein ghusta hai, effective base width kam hoti hai aur Ic halka badhta hai. Isiliye output characteristics bilkul flat nahi hoti, ro finite hota hai.");
+FQ("Devices","Which statement about an SCR is correct?",["Holding current is greater than latching current","Latching current is greater than holding current","Gate can turn it off like a MOSFET","It conducts in both directions equally"],1,"Geetu, latching current (on hote waqt chahiye) holding current (on rehne ke liye minimum) se bada hota hai. Gate se SCR off nahi hota — anode current holding se neeche le jana padta hai.");
+FQ("Devices","With the usual passive sign convention, a solar cell delivering power to a load operates in which quadrant of its I–V characteristics?",["First","Second","Third","Fourth"],3,"Geetu, solar cell voltage positive deta hai lekin current ki direction passive convention se ulti hoti hai — isliye fourth quadrant. Yahi quadrant power generate karne ko dikhata hai.");
+FQ("Devices","A tunnel diode shows negative resistance because:",["It is lightly doped with a wide depletion region","Both sides are heavily doped, depletion region is very narrow and carriers tunnel through","It works only in reverse breakdown","Its junction capacitance is zero"],1,"Geetu, heavy doping = patli depletion layer = quantum tunnelling. Voltage badhane par ek range mein current ghat ta hai, wahi negative resistance hai.");
+FQ("Devices","For an abrupt-junction varactor diode (built-in potential negligible), reverse bias is increased from 4 V to 16 V. Junction capacitance becomes:",["Double","Half","One-fourth","Unchanged"],1,"Geetu, C ∝ 1/√Vr. Vr chaar guna (4→16) to √4 = 2, capacitance aadhi. Square-root wala sambandh hi trap hai, seedha 1/4 mat karna.");
+FQ("Devices","A silicon p–n junction has NA = ND = 10¹⁶ cm⁻³ and ni = 10¹⁰ cm⁻³ (VT = 26 mV). Built-in potential is approximately:",["0.36 V","0.72 V","1.08 V","0.026 V"],1,"Geetu, Vbi = VT·ln(NA·ND/ni²) = 0.026×ln(10³²/10²⁰) = 0.026×ln(10¹²) = 0.026×27.6 ≈ 0.72 V. Silicon ke 0.7 V wale number se match bhi karta hai.");
+FQ("Devices","A CMOS gate has load capacitance 10 pF, VDD = 5 V, switching activity factor 1 and clock 10 MHz. Dynamic power dissipation is:",["0.25 mW","2.5 mW","25 mW","250 mW"],1,"Geetu, P = α·C·VDD²·f = 10p×25×10M = 2.5 mW. Voltage square mein aata hai, isliye VDD kam karna power bachane ka sabse bada tareeka hai.");
+FQ("Devices","An IGBT combines the best features of:",["Diode and SCR","MOSFET (voltage-controlled gate) and BJT (low conduction loss)","JFET and UJT","TRIAC and DIAC"],1,"Geetu, IGBT ka gate MOSFET jaisa hai (voltage se control, kam drive power) aur conduction BJT jaisa (kam on-state loss). Isiliye high-power drives mein use hota hai.");
+FQ("Devices","In a photodiode operated in reverse bias, increasing light intensity mainly:",["Decreases reverse saturation current","Increases reverse current almost linearly","Forward-biases the junction","Increases breakdown voltage proportionally"],1,"Geetu, zyada photons = zyada electron-hole pairs = zyada reverse photocurrent, lagbhag linear. Photodiode isiliye reverse bias mein chalaya jata hai, LED ke bilkul ulta.");
+/* ---- Control (12) ---- */
+FQ("Control","A second-order system has characteristic equation s² + 4s + 13 = 0. Its poles and damping ratio are:",["Poles −2 ± j3, ζ ≈ 0.55","Poles −4 ± j3, ζ ≈ 0.55","Poles −2 ± j3, ζ = 1.11","Poles 2 ± j3, ζ ≈ 0.55"],0,"Geetu, poles = [−4 ± √(16−52)]/2 = −2 ± j3. ωn = √13 ≈ 3.61, 2ζωn = 4 isliye ζ = 4/(2×3.61) ≈ 0.55. Poles LHP mein hain, system stable aur underdamped hai.");
+FQ("Control","For the characteristic equation s³ + 3s² + 2s + K = 0, the system is stable for:",["K > 6","0 < K < 6","K < 0","All K"],1,"Geetu, Routh array: s¹ row ka pehla element (3×2 − K)/3 = (6−K)/3. Positive rehne ke liye K < 6, aur constant term se K > 0. Isliye 0 < K < 6.");
+FQ("Control","Unity-feedback system with G(s) = 10/[s(s+2)] is given a unit ramp input. Steady-state error is:",["0","0.1","0.2","Infinite"],2,"Geetu, type-1 system hai. Kv = lim s→0 s·G(s) = 10/2 = 5. Ramp error = 1/Kv = 0.2. Step error zero hota, ramp par finite — yahi type ka matlab hai.");
+FQ("Control","Open-loop poles are at 0, −2, −4 and there is one zero at −1. The centroid of root-locus asymptotes is:",["−1.5","−2.5","−5","−0.5"],1,"Geetu, centroid = (sum of poles − sum of zeros)/(n−m) = (−6 − (−1))/(3−1) = −5/2 = −2.5. Minus sign aur (n−m) se divide karna, dono jagah galti hoti hai.");
+FQ("Control","A second-order system has ωn = 10 rad/s and ζ = 0.6. Peak time tp is approximately:",["0.314 s","0.393 s","0.524 s","0.785 s"],1,"Geetu, pehle ωd = ωn√(1−ζ²) = 10×0.8 = 8 rad/s. tp = π/ωd = π/8 ≈ 0.393 s. ωn seedha lagana trap hai, damped frequency lagti hai.");
+FQ("Control","Percentage peak overshoot of a standard second-order system with ζ = 0.5 is approximately:",["4.3%","9.5%","16.3%","25%"],2,"Geetu, Mp = exp(−πζ/√(1−ζ²))×100 = exp(−1.81)×100 ≈ 16.3%. 4.3% wala ζ = 0.707 ka hai — dono ready values alag-alag yaad rakho.");
+FQ("Control","Negative feedback with loop gain GH = 99 reduces sensitivity to forward-path parameter variation by a factor of:",["99","100","10","1"],1,"Geetu, sensitivity factor = 1/(1+GH) = 1/100. Matlab parameter variation ka asar 100 guna kam. 99 nahi, 1+99 = 100 — yahi chhota trap hai.");
+FQ("Control","Which compensator is primarily used to improve steady-state accuracy, at the cost of slower response?",["Lead compensator","Lag compensator","Lag-lead only for speed","PD controller"],1,"Geetu, lag compensator low frequency par gain badhata hai, steady-state error kam hota hai lekin response slow. Lead iska ulta hai — transient/speed sudharta hai.");
+FQ("Control","A system has A = [[−1, 0],[0, −2]] and B = [1, 0]ᵀ. The system is:",["Completely controllable","Not completely controllable","Unstable","Completely observable for any C"],1,"Geetu, input sirf pehle state ko chalata hai, dusra state (pole −2) input se bilkul juda hi nahi hai. Controllability matrix ka rank 1 hai, isliye completely controllable nahi.");
+FQ("Control","Using the convention N = Z − P for Nyquist (N = clockwise encirclements of −1), if open-loop has P = 1 right-half-plane pole and closed-loop must have Z = 0, then required N is:",["+1","−1","0","+2"],1,"Geetu, formula seedha lagao: N = Z − P = 0 − 1 = −1. Negative matlab ek counterclockwise encirclement chahiye. Sign convention sawal mein diya hai, wahi follow karo.");
+FQ("Control","The final value theorem can be applied to find lim t→∞ f(t) only when:",["All poles of sF(s) are in the left-half plane (except possibly a simple pole at origin of F(s))","F(s) has a pole in the right-half plane","The system is type-2","Initial conditions are non-zero"],0,"Geetu, final value tabhi exist karta hai jab signal settle ho. sF(s) ke poles LHP mein hon to hi theorem lagao, warna galat jawab milega — exam ka favourite trap.");
+FQ("Control","Gain margin is measured at the phase-crossover frequency, which is where the open-loop phase is:",["0°","−90°","−180°","−270°"],2,"Geetu, phase −180° wali frequency par gain dekho, wahi gain margin hai. Phase margin gain-crossover (|G|=1) par napte hain — dono ki jagah ulta mat karna.");
+/* ---- Digital (11) ---- */
+FQ("Digital","For F(A,B,C) = Σm(0, 1, 2, 5, 7), a simplified sum-of-products expression is:",["A′C′ + AC + B′C","A′B′ + BC","AB + B′C′","A′C + BC′"],0,"Geetu, K-map groups: (0,2) se A′C′, (5,7) se AC, aur (1,5) se B′C. Teeno groups milkar saare minterms cover karte hain, koi extra 1 nahi aata.");
+FQ("Digital","A decade (mod-10) counter is built with flip-flops and feedback to reset after 1010 is reached. Number of flip-flops required is:",["3","4","5","10"],1,"Geetu, 2³ = 8 states kam padte hain, 2⁴ = 16 mein se 10 use hote hain. Isliye 4 flip-flops. Mod-10 ka matlab 10 flip-flops bilkul nahi hai.");
+FQ("Digital","Two 4-bit signed numbers 0111 and 0001 are added in 2's complement arithmetic. The result 1000 indicates:",["Correct result +8","Signed overflow, because positive + positive gave a negative-looking result","Carry only, no overflow","Result −8 is correct"],1,"Geetu, 7 + 1 = 8 lekin 4-bit signed range −8 se +7 tak hai. Dono positive jodne par sign bit 1 ho gaya — yahi signed overflow ki pehchan hai.");
+FQ("Digital","A flip-flop has clock-to-Q delay 8 ns and setup time 2 ns; clock skew adds 1 ns. Maximum clock frequency for a register-to-register path (no combinational logic) is approximately:",["100 MHz","90.9 MHz","125 MHz","50 MHz"],1,"Geetu, minimum period = tpd + tsetup + skew = 8+2+1 = 11 ns. fmax = 1/11ns ≈ 90.9 MHz. Setup time bhoolna timing sawalon ki sabse common galti hai.");
+FQ("Digital","In CMOS, a 2-input NOR gate is built with:",["PMOS in parallel, NMOS in series","PMOS in series, NMOS in parallel","Both PMOS and NMOS in parallel","Both PMOS and NMOS in series"],1,"Geetu, NOR mein output tabhi high jab dono input low — PMOS series mein chahiye. NAND iska ulta hai: PMOS parallel, NMOS series. Dono jodi saath yaad rakho.");
+FQ("Digital","A 10-bit ADC has reference voltage 5.12 V. Its LSB size (resolution) is:",["5 mV","10 mV","2.5 mV","51.2 mV"],0,"Geetu, LSB = Vref/2ⁿ = 5.12/1024 = 0.005 V = 5 mV. 1024 levels hain, 1000 nahi — 2 ki power hi hisaab saaf karti hai.");
+FQ("Digital","Gray code 1011 converted to binary is:",["1010","1101","1110","1001"],1,"Geetu, MSB same: 1. Phir har binary bit = pichla binary XOR agla Gray bit: 1, 1⊕0=1, 1⊕1=0, 0⊕1=1 → 1101. Seedha copy karna trap hai.");
+FQ("Digital","In a Mealy machine, the output depends on:",["Present state only","Present state and present input","Next state only","Clock frequency only"],1,"Geetu, Mealy = state + input dono par output. Moore machine mein output sirf present state par nirbhar hota hai. Naam ulta karna hi is sawal ka trap hai.");
+FQ("Digital","A 4-bit serial-in parallel-out shift register is clocked 4 times to load data. To then read all 4 bits in parallel, extra clocks needed are:",["4","1","0","8"],2,"Geetu, parallel-out matlab chaaron bits ek saath bahar available hain — padhne ke liye koi extra clock nahi chahiye. Serial-out hota to aur clocks lagte.");
+FQ("Digital","A JK flip-flop starts at Q = 0 with J = K = 1. After 3 clock pulses, Q is:",["0","1","Undefined","Same as clock"],1,"Geetu, har clock par toggle: 0→1→0→1. Teen pulses ke baad Q = 1. Odd pulses = ulta, even pulses = wapas wahi — ye shortcut yaad rakho.");
+FQ("Digital","An 8:1 multiplexer with select lines S2S1S0 = 101 passes which input to output?",["I2","I3","I5","I7"],2,"Geetu, select code 101 binary = 5 decimal, isliye I5 output par jayega. Select lines ko decimal mein badalna hi poora sawal hai.");
+/* ---- Networks (10) ---- */
+FQ("Networks","A 12 V source in series with 4 Ω feeds a node with 4 Ω to ground; load is connected across the 4 Ω resistor. Maximum power that can be delivered to a variable load resistor is:",["9 W","4.5 W","18 W","2.25 W"],1,"Geetu, load hatao: Vth = 12×4/(4+4) = 6 V, Rth = 4∥4 = 2 Ω. Pmax = Vth²/(4Rth) = 36/8 = 4.5 W, jab RL = 2 Ω ho.");
+FQ("Networks","A source has Thevenin impedance Zth = 3 + j4 Ω. If the load can be only a pure variable resistance RL (no reactance), maximum average power occurs at RL =",["3 Ω","4 Ω","5 Ω","7 Ω"],2,"Geetu, ye khaas trap hai: load mein reactance adjust nahi kar sakte, isliye RL = |Zth| = √(9+16) = 5 Ω. RL = 3 Ω tab hota jab load mein −j4 bhi laga sakte (conjugate match).");
+FQ("Networks","Three 30 Ω resistors are connected in delta. The equivalent star has each resistor equal to:",["90 Ω","30 Ω","10 Ω","15 Ω"],2,"Geetu, balanced case mein Rstar = Rdelta/3 = 30/3 = 10 Ω. Ulta yaad rakho: star se delta jaane par 3 guna hota hai.");
+FQ("Networks","Voltage v = 100 sin(ωt) V and current i = 10 sin(ωt − 60°) A. Average power absorbed is:",["1000 W","500 W","250 W","433 W"],2,"Geetu, P = (Vm·Im/2)·cosφ = (100×10/2)×cos60° = 500×0.5 = 250 W. Peak values hain isliye /2 aaya — RMS hote to seedha Vrms·Irms·cosφ lagta.");
+FQ("Networks","A series RLC circuit has R = 10 Ω and L = 10 mH. Its bandwidth (in rad/s) is:",["100 rad/s","1000 rad/s","10 rad/s","10000 rad/s"],1,"Geetu, series RLC bandwidth BW = R/L = 10/0.01 = 1000 rad/s. Hz mein chahiye to 2π se divide karna padega — unit par dhyaan do.");
+FQ("Networks","At parallel resonance (ideal LC tank with small loss), the impedance seen by the source is:",["Minimum and purely resistive","Maximum and approximately resistive","Zero","Purely inductive"],1,"Geetu, parallel resonance series ka ulta hai: impedance maximum, line current minimum. Tank ke andar circulating current bada ho sakta hai, bahar se current chhota dikhta hai.");
+FQ("Networks","Capacitors 2 µF and 4 µF are in series across 12 V. Voltage across the 2 µF capacitor is:",["4 V","6 V","8 V","12 V"],2,"Geetu, series mein charge dono par barabar, voltage capacitance ke ulta bant ta hai. Chhota capacitor zyada voltage lega: V = 12×4/(2+4) = 8 V. Resistor divider se ulta hai, yahi trap hai.");
+FQ("Networks","An RC circuit has time constant τ = 2 s and capacitor voltage starts at 0, charging toward 10 V. After 2 seconds, vc is approximately:",["3.7 V","5 V","6.3 V","8.6 V"],2,"Geetu, ek time constant mein capacitor final value ka 63.2% tak pahunchta hai: 0.632×10 ≈ 6.3 V. 5τ mein lagbhag poora charge ho jata hai.");
+FQ("Networks","For a two-port network to be reciprocal, its Z-parameters must satisfy:",["Z11 = Z22","Z12 = Z21","Z11·Z22 = Z12²","Z12 = −Z21"],1,"Geetu, reciprocity ka matlab transfer impedances barabar: Z12 = Z21. Z11 = Z22 symmetry ki shart hai — dono ko alag rakho, exam yahi ghumata hai.");
+FQ("Networks","Superposition is applied to find current through a resistor from two sources: source-1 alone gives 3 A, source-2 alone gives −1 A (opposite direction). Power dissipated in a 2 Ω resistor is:",["20 W","8 W","10 W","2 W"],1,"Geetu, pehle current jodo: 3 + (−1) = 2 A. Phir power = I²R = 4×2 = 8 W. Power ko seedha superpose karna (18+2) galat hai — power kabhi superpose nahi hoti.");
+/* ---- Communications (15) ---- */
+FQ("Communications","An AM transmitter has carrier power 100 W and modulation index m = 0.8. Total transmitted power is:",["180 W","132 W","164 W","100 W"],1,"Geetu, Pt = Pc(1 + m²/2) = 100(1 + 0.64/2) = 100×1.32 = 132 W. Sidebands mein sirf 32 W hai — AM ki kamzori yahi hai, zyada power carrier mein waste.");
+FQ("Communications","At 100% modulation (m = 1), the maximum efficiency of conventional AM (useful sideband power / total power) is:",["50%","33.3%","66.7%","100%"],1,"Geetu, sideband power = Pc·m²/2 = 0.5Pc, total = 1.5Pc. Efficiency = 0.5/1.5 = 33.3%. Isiliye SSB zyada efficient hai, carrier bhejta hi nahi.");
+FQ("Communications","FM signal has deviation Δf = 75 kHz and message frequency fm = 15 kHz. Modulation index β and Carson bandwidth are:",["β = 0.2, BW = 90 kHz","β = 5, BW = 180 kHz","β = 5, BW = 90 kHz","β = 0.2, BW = 180 kHz"],1,"Geetu, β = Δf/fm = 75/15 = 5 (wideband FM). BW = 2(Δf+fm) = 2×90 = 180 kHz. β ulta (fm/Δf) karna common galti hai.");
+FQ("Communications","A signal with highest frequency 9 kHz is sampled at 8 kHz without an anti-alias filter. The alias frequency appearing in baseband is:",["9 kHz","1 kHz","17 kHz","4 kHz"],1,"Geetu, Nyquist 18 kHz chahiye tha, mila 8 kHz. Alias = |9 − 8| = 1 kHz par jhootha component dikhega. Isiliye sampling se pehle anti-alias filter lagta hai.");
+FQ("Communications","Voice signal sampled at 8 kHz is PCM-coded with 8 bits/sample. Bit rate and minimum transmission bandwidth (Nyquist) are:",["64 kbps, 32 kHz","64 kbps, 64 kHz","8 kbps, 4 kHz","128 kbps, 32 kHz"],0,"Geetu, bit rate = 8000×8 = 64 kbps (telephone channel ka mashhoor number). Minimum bandwidth = bit rate/2 = 32 kHz. Dono number alag hain, confuse mat hona.");
+FQ("Communications","Approximate quantization SNR of a 8-bit PCM system (full-scale sine) is:",["24 dB","38 dB","50 dB","64 dB"],2,"Geetu, SNR ≈ 6.02n + 1.76 = 6.02×8 + 1.76 ≈ 50 dB. Har extra bit lagbhag 6 dB sudhaar deta hai — ye line rat lo.");
+FQ("Communications","A 16-QAM system transmits at 4000 symbols/second. Bit rate is:",["4000 bps","8000 bps","16000 bps","64000 bps"],2,"Geetu, 16-QAM mein har symbol 4 bits le jata hai (2⁴ = 16). Bit rate = 4000×4 = 16000 bps. Symbol rate aur bit rate alag hain, yahi sawal hai.");
+FQ("Communications","A superheterodyne receiver tunes to 1000 kHz with IF = 455 kHz and high-side local oscillator. Image frequency is:",["1455 kHz","1910 kHz","545 kHz","1000 kHz"],1,"Geetu, image = fs + 2·IF = 1000 + 910 = 1910 kHz. LO 1455 kHz hai, wo jawab nahi hai — image usse bhi 455 aage hai.");
+FQ("Communications","Channel bandwidth is 3 kHz and SNR is 30 dB. Shannon capacity is approximately:",["9 kbps","15 kbps","30 kbps","90 kbps"],2,"Geetu, 30 dB matlab SNR = 1000. C = B·log2(1+SNR) = 3000×log2(1001) ≈ 3000×10 = 30 kbps. log2(1000) ≈ 10 yaad rakho, hisaab tez hoga.");
+FQ("Communications","In delta modulation, slope-overload distortion occurs when:",["Step size is too large for a slowly varying signal","Input signal slope exceeds step-size × sampling rate","Sampling rate is above Nyquist","Quantization levels are too many"],1,"Geetu, signal itni tez badle ki ek-ek step se peeche reh jaye — wahi slope overload hai. Ilaaj: step size bada ya sampling rate zyada. Granular noise iska ulta hai.");
+FQ("Communications","A matched filter is optimum in white noise because it:",["Removes all noise","Maximizes output SNR at the sampling instant","Makes bandwidth infinite","Converts FM to AM"],1,"Geetu, matched filter signal ki shape se match karke sampling instant par SNR sabse zyada karta hai. Noise poora khatm nahi hota, bas signal ke muqable sabse kam reh jata hai.");
+FQ("Communications","Which statement correctly compares FM and PM?",["FM deviation depends on message amplitude; PM phase deviation also depends on message amplitude, but their dependence on message frequency differs","FM and PM are identical for all messages","PM bandwidth is always zero","FM needs no carrier"],0,"Geetu, FM mein frequency deviation message amplitude se, PM mein phase deviation message amplitude se banta hai. Message frequency badalne par dono ka vyavhaar alag hota hai — isiliye FM ko PM se integrator lagakar bana sakte hain.");
+FQ("Communications","SSB transmission of a message with bandwidth 4 kHz requires channel bandwidth of approximately:",["8 kHz","4 kHz","2 kHz","12 kHz"],1,"Geetu, SSB sirf ek sideband bhejta hai, bandwidth = fm = 4 kHz. AM/DSB ko 8 kHz chahiye hota. Bandwidth aur power dono ki bachat SSB ki pehchan hai.");
+FQ("Communications","Two amplifier stages: stage-1 noise figure 3 dB (F1 = 2), gain 10 (linear); stage-2 noise figure 7 dB (F2 ≈ 5). Overall noise factor F is approximately:",["7","2.4","12","1.4"],1,"Geetu, Friis formula: F = F1 + (F2−1)/G1 = 2 + (5−1)/10 = 2.4. Pehla stage sabse important hai — uska gain zyada ho to baad wale stages ka noise dab jata hai.");
+FQ("Communications","In FM reception, the limiter stage before the discriminator is used to:",["Increase deviation","Remove amplitude variations (noise) so only frequency information remains","Generate the carrier","Reduce bandwidth to zero"],1,"Geetu, FM mein information frequency mein hai, amplitude mein nahi. Limiter amplitude ke utaar-chadhaav (noise) kaat deta hai — yahi FM ki noise immunity ka raaz hai.");
+/* ---- EM / Transmission Lines / Antennas (10) ---- */
+FQ("EM/Antennas","A plane wave travels in a medium with εr = 4, μr = 1. Intrinsic impedance of the medium is approximately:",["377 Ω","188.5 Ω","754 Ω","94 Ω"],1,"Geetu, η = 377·√(μr/εr) = 377×√(1/4) = 377/2 = 188.5 Ω. εr badhne se impedance ghat ta hai, wave slow bhi hoti hai.");
+FQ("EM/Antennas","Frequency of a signal in a conductor is increased 4 times. Skin depth becomes:",["4 times","2 times","Half","One-fourth"],2,"Geetu, skin depth δ ∝ 1/√f. Frequency 4 guna to δ aadha. Isiliye high frequency par current sirf surface par behta hai aur resistance badh jata hai.");
+FQ("EM/Antennas","A lossless line of Z0 = 50 Ω is terminated in 25 Ω. Input impedance at a distance of λ/4 from the load is:",["25 Ω","50 Ω","100 Ω","12.5 Ω"],2,"Geetu, quarter-wave line impedance ulta kar deti hai: Zin = Z0²/ZL = 2500/25 = 100 Ω. Yahi quarter-wave transformer matching ka principle hai.");
+FQ("EM/Antennas","A 50 Ω line is terminated in a 100 Ω load. VSWR on the line is:",["1","1.5","2","4"],2,"Geetu, Γ = (100−50)/(100+50) = 1/3. VSWR = (1+1/3)/(1−1/3) = 2. Shortcut: resistive load ke liye VSWR = badi value/chhoti value = 100/50 = 2.");
+FQ("EM/Antennas","On a Smith chart, moving from the load toward the generator corresponds to rotation:",["Counterclockwise","Clockwise","No rotation, only radial","Toward the centre always"],1,"Geetu, load se generator ki taraf = clockwise ghoomna. Generator se load ki taraf counterclockwise. Ye direction ulta karna Smith chart ki sabse common galti hai.");
+FQ("EM/Antennas","An antenna has directivity 10 dBi and radiation efficiency 50%. Its gain is approximately:",["10 dBi","7 dBi","5 dBi","13 dBi"],1,"Geetu, gain = efficiency × directivity. 50% matlab −3 dB, isliye gain = 10 − 3 = 7 dBi. Gain hamesha directivity se kam ya barabar hota hai.");
+FQ("EM/Antennas","In free space, if the distance between transmitter and receiver is doubled (all else same), received power:",["Halves (−3 dB)","Becomes one-fourth (−6 dB)","Becomes one-eighth (−9 dB)","Stays same"],1,"Geetu, Friis: Pr ∝ 1/d². Distance double to power 1/4, matlab −6 dB. Path loss ke sawalon mein ye 6 dB wala number baar-baar aata hai.");
+FQ("EM/Antennas","A rectangular waveguide has broad-wall dimension a = 3 cm. Cutoff frequency of the dominant TE10 mode is:",["2.5 GHz","5 GHz","10 GHz","1 GHz"],1,"Geetu, fc = c/(2a) = 3×10⁸/(0.06) = 5 GHz. Isse neeche frequency waveguide mein propagate nahi karegi — cutoff ka matlab yahi hai.");
+FQ("EM/Antennas","An EM wave in free space has RMS electric field 37.7 V/m. Average power density is approximately:",["0.377 W/m²","3.77 W/m²","37.7 W/m²","377 W/m²"],1,"Geetu, S = Erms²/η = (37.7)²/377 = 1421/377 ≈ 3.77 W/m². Poynting vector hi power density hai, unit W/m².");
+FQ("EM/Antennas","Maxwell's displacement current term was introduced to explain:",["Current through a capacitor's dielectric and continuity of current","Resistance of a wire","Magnetic hysteresis","Skin effect"],0,"Geetu, capacitor ke plates ke beech conduction current nahi behta, phir bhi magnetic field banta hai — displacement current (ε·dE/dt) isey samjhata hai aur EM waves ki neev hai.");
+/* ---- Signals / DSP (11) ---- */
+FQ("Signals/DSP","Sequences x[n] of length 5 and h[n] of length 4 are linearly convolved. The output length and the index range (starting at n = 0) are:",["Length 9, n = 0 to 8","Length 8, n = 0 to 7","Length 20, n = 0 to 19","Length 9, n = 1 to 9"],0,"Geetu, convolution length = L+M−1 = 5+4−1 = 9. Dono n=0 se shuru hon to output n=0 se 8 tak. −1 bhoolna yahan ki classic galti hai.");
+FQ("Signals/DSP","If x(t) ↔ X(f), then x(t − t0) has Fourier transform:",["X(f)·e^(−j2πf·t0)","X(f − t0)","X(f)·e^(j2πf·t0)","X(f)/t0"],0,"Geetu, time mein delay = frequency mein phase shift: e^(−j2πf·t0) se multiply. Magnitude nahi badalta, sirf phase ghumta hai. Sign delay ke liye negative hai.");
+FQ("Signals/DSP","A causal LTI system with transfer function H(s) = 1/(s − 1) is:",["Stable, because pole is real","Unstable, because pole is in the right-half plane","Marginally stable","Stable for ROC Re(s) < 1 only if causal"],1,"Geetu, causal system ka ROC pole ke right mein hota hai, jismein jω-axis nahi aata — isliye unstable. Pole RHP mein hai, bas yahi dekhna tha.");
+FQ("Signals/DSP","For a discrete-time signal, the DTFT X(e^(jω)) is always:",["Periodic in ω with period 2π","Non-periodic","Real-valued always","Zero for ω > π only"],0,"Geetu, DTFT ω mein 2π periodic hota hai kyunki e^(jωn) har 2π par wapas wahi ho jata hai. Continuous-time FT periodic nahi hota — yahi farak hai.");
+FQ("Signals/DSP","An FIR filter has coefficients h = [1, 2, 3, 2, 1]. This filter has:",["Non-linear phase","Linear phase, because coefficients are symmetric","Infinite duration","Unstable poles"],1,"Geetu, coefficients symmetric hain (aage-peeche ek jaise), isliye linear phase milta hai. FIR hamesha stable hota hai — ye do baatein FIR ki pehchan hain.");
+FQ("Signals/DSP","Spectral leakage in DFT analysis is reduced by:",["Increasing sampling rate only","Applying a window (e.g. Hamming) before DFT","Using fewer points","Removing the DC component only"],1,"Geetu, signal ko achanak kaatne se energy dusre frequency bins mein leak hoti hai. Window (Hamming/Hann) kinare smooth karke leakage kam karta hai.");
+FQ("Signals/DSP","The step response of an LTI system is s(t). Its impulse response h(t) is:",["Integral of s(t)","Derivative of s(t)","s(t) delayed","Laplace transform of s(t)"],1,"Geetu, impulse step ka derivative hai, isliye h(t) = ds/dt. Ulta: step response impulse response ka integral hota hai. Dono disha yaad rakho.");
+FQ("Signals/DSP","Signal x(t) = cos(ω0t) is classified as:",["Energy signal with finite energy","Power signal with average power 1/2","Neither energy nor power","Energy signal with energy 1/2"],1,"Geetu, sinusoid hamesha chalta rehta hai, total energy infinite — ye power signal hai. Average power = A²/2 = 1/2. Jo signal khatm ho jaye wo energy signal hota hai.");
+FQ("Signals/DSP","The autocorrelation function of a real energy signal is maximum at:",["τ = ∞","τ = 0","τ = period","It is constant"],1,"Geetu, signal khud se sabse zyada tab milta hai jab shift zero ho — R(0) = total energy, sabse badi value. Ye property detection mein kaam aati hai.");
+FQ("Signals/DSP","In bilinear transformation for IIR filter design, frequency warping means:",["Analog and digital frequencies map non-linearly, so pre-warping is needed","Filter becomes FIR","Sampling rate doubles","Poles move outside unit circle always"],0,"Geetu, bilinear transform s-plane ko z-plane mein dabata hai, frequency sambandh non-linear ho jata hai. Critical frequency ko pehle pre-warp karte hain taaki final digital frequency sahi jagah pade.");
+FQ("Signals/DSP","A discrete-time system y[n] = x[n] − x[n−1] is:",["A low-pass filter","A high-pass (differentiator-like) filter, zero at DC","An all-pass filter","Unstable"],1,"Geetu, DC (constant input) par output zero ho jata hai kyunki x[n] = x[n−1]. Tez badlav par output bada — ye high-pass/differentiator jaisa vyavhaar hai.");
+/* ---- Microprocessors (2) ---- */
+FQ("Microprocessors","In 8085, accumulator A = FFH and instruction ADI 01H is executed. After execution, A and flags (Z, CY) are:",["A = 00H, Z = 1, CY = 1","A = 00H, Z = 0, CY = 0","A = FFH, Z = 1, CY = 1","A = 01H, Z = 0, CY = 1"],0,"Geetu, FF + 01 = 100H, 8-bit accumulator mein 00H bacha aur carry bahar gaya. Result zero isliye Z = 1, carry isliye CY = 1. Dono flag ek saath set ho sakte hain.");
+FQ("Microprocessors","In 8085, the vector address of RST 7 instruction is:",["0024H","0038H","003CH","0007H"],1,"Geetu, RST n ka address = n×8. RST 7 → 56 decimal = 38H, isliye 0038H. 0024H TRAP ka address hai — dono ko alag rakho.");
+/* ---- Measurements (2) ---- */
+FQ("Measurements","On a CRO, Lissajous pattern shows 3 horizontal tangencies and 2 vertical tangencies (fy/fx = horizontal tangencies/vertical tangencies). If fx = 100 Hz, fy is:",["67 Hz","150 Hz","200 Hz","300 Hz"],1,"Geetu, fy/fx = 3/2, isliye fy = 100×3/2 = 150 Hz. Ratio ulta lagana Lissajous ki sabse common galti hai — formula sawal mein diya hai, wahi lagao.");
+FQ("Measurements","A voltmeter with sensitivity 20 kΩ/V is used on its 10 V range to measure a source of 10 V with internal resistance 100 kΩ. The reading will be approximately:",["10 V","9.5 V","6.7 V","5 V"],2,"Geetu, meter resistance = 20k×10 = 200 kΩ. Voltage divider: reading = 10×200/(200+100) = 6.7 V. Yahi loading effect hai — meter circuit ko badal deta hai, isliye high sensitivity wala meter chahiye.");
+/* ---- Aptitude (25) ---- */
+FQ("Aptitude","An article priced at ₹1000 gets successive discounts of 20% and then 10%. Final price is:",["₹700","₹720","₹750","₹800"],1,"Geetu, pehle 1000 ka 80% = 800, phir 800 ka 90% = 720. Discount judte nahi (30% nahi hota) kyunki dusra discount ghate hue price par lagta hai.");
+FQ("Aptitude","Price of sugar rises by 20%. By what percentage must consumption be reduced so that expenditure stays the same?",["20%","16.67%","25%","15%"],1,"Geetu, kharcha = price × consumption. Price 6/5 guna hua to consumption 5/6 karna padega, matlab 1/6 = 16.67% kam. 20% kam karna trap hai.");
+FQ("Aptitude","If A : B = 3 : 4 and B : C = 5 : 6, and total A + B + C = ₹1180, then C gets:",["₹300","₹400","₹480","₹540"],2,"Geetu, B ko barabar karo: A:B = 15:20, B:C = 20:24. Kul parts 59, ek part = 1180/59 = 20. C = 24×20 = ₹480.");
+FQ("Aptitude","A invests ₹50,000 for the full year. B joins after 6 months with ₹80,000. Year-end profit is ₹90,000. B's share is:",["₹30,000","₹40,000","₹45,000","₹50,000"],1,"Geetu, paisa × time dekho: A = 50000×12 = 6,00,000; B = 80000×6 = 4,80,000. Ratio 5:4, kul 9 parts. B = 90000×4/9 = ₹40,000.");
+FQ("Aptitude","Pipe A fills a tank in 12 hours, pipe B in 18 hours, and a leak empties it in 36 hours. With all three open, tank fills in:",["8 hours","9 hours","10 hours","12 hours"],1,"Geetu, rate jodo: 1/12 + 1/18 − 1/36 = (3+2−1)/36 = 4/36 = 1/9. Isliye 9 hours. Leak ka rate minus hoga, ye mat bhoolna.");
+FQ("Aptitude","A alone does a work in 20 days, B alone in 30 days. They work together for 5 days, then A leaves. B alone finishes the remaining work in:",["15 days","17.5 days","20 days","12.5 days"],1,"Geetu, saath ka rate = 1/20+1/30 = 1/12. 5 din mein 5/12 kaam, bacha 7/12. B ka rate 1/30, time = (7/12)/(1/30) = 17.5 din.");
+FQ("Aptitude","A train 180 m long crosses a 270 m platform at 54 km/h. Time taken is:",["20 s","25 s","30 s","45 s"],2,"Geetu, speed = 54×5/18 = 15 m/s. Doori = train + platform = 450 m. Time = 450/15 = 30 s. Platform ki lambai jodna hi is sawal ki jaan hai.");
+FQ("Aptitude","Two trains moving in opposite directions at 60 km/h and 90 km/h cross each other in 12 seconds. Sum of their lengths is:",["400 m","500 m","600 m","750 m"],1,"Geetu, opposite direction mein relative speed judti hai: 150 km/h = 150×5/18 ≈ 41.67 m/s. Lambaiyon ka yog = 41.67×12 = 500 m.");
+FQ("Aptitude","A boat goes downstream at 15 km/h and upstream at 9 km/h. Speed of the boat in still water and speed of stream are:",["12 km/h, 3 km/h","11 km/h, 4 km/h","13 km/h, 2 km/h","10 km/h, 5 km/h"],0,"Geetu, boat = (15+9)/2 = 12 km/h, stream = (15−9)/2 = 3 km/h. Downstream mein stream madad karta hai, upstream mein rokta hai.");
+FQ("Aptitude","A person travels equal distances at 40 km/h and 60 km/h. Average speed for the whole journey is:",["50 km/h","48 km/h","52 km/h","45 km/h"],1,"Geetu, barabar doori par average = 2xy/(x+y) = 2×40×60/100 = 48 km/h. Seedha (40+60)/2 = 50 trap hai kyunki slow speed par zyada time lagta hai.");
+FQ("Aptitude","Difference between compound interest and simple interest on ₹20,000 at 10% per year for 2 years is:",["₹100","₹200","₹400","₹1000"],1,"Geetu, 2 saal ka shortcut: CI − SI = P(r/100)² = 20000×0.01 = ₹200. Poori table banane ki zaroorat nahi, bas ye formula yaad rakho.");
+FQ("Aptitude","Cost price of an article is ₹800. It is marked at ₹1250 and sold at 20% discount. Profit percentage is:",["20%","25%","30%","56.25%"],1,"Geetu, SP = 1250 ka 80% = ₹1000. Profit = 200, CP 800 par percentage = 25%. Discount marked price par, profit cost price par — base alag-alag hain.");
+FQ("Aptitude","A 40-litre mixture has milk and water in ratio 3 : 1. How much water must be added to make the ratio 2 : 1?",["4 litres","5 litres","6 litres","10 litres"],1,"Geetu, doodh 30 L, paani 10 L. Doodh nahi badlega: 30/paani = 2/1 se paani 15 L chahiye. Isliye 5 L paani aur milao.");
+FQ("Aptitude","Sugar costing ₹30/kg and ₹45/kg are mixed to get a mixture costing ₹40/kg. Ratio of cheaper to costlier sugar is:",["2 : 1","1 : 2","1 : 1","3 : 2"],1,"Geetu, alligation: sasta : mehenga = (45−40) : (40−30) = 5 : 10 = 1 : 2. Mean price mehenga wale ke paas hai, isliye mehenga zyada milega — ulta ratio trap hai.");
+FQ("Aptitude","Average age of 30 students is 15 years. When the teacher joins, average becomes 16 years. Teacher's age is:",["31 years","40 years","46 years","45 years"],2,"Geetu, students ki kul umar = 450. Teacher ke saath 31 log, kul = 31×16 = 496. Teacher = 496 − 450 = 46 saal. Naye bande ki umar kul ke antar se niklti hai.");
+FQ("Aptitude","A bag has 5 red and 3 black balls. Two balls are drawn one after another without replacement. Probability both are red is:",["25/64","5/14","5/8","3/14"],1,"Geetu, pehli red 5/8, dusri red 4/7 (ek red kam ho gayi). Guna karo: 20/56 = 5/14. Without replacement mein denominator bhi ghat ta hai.");
+FQ("Aptitude","Number of distinct arrangements of the letters of the word LEVEL is:",["120","60","30","20"],2,"Geetu, kul 5 akshar, L do baar aur E do baar aata hai. Arrangements = 5!/(2!·2!) = 120/4 = 30. Repeat wale aksharon se divide karna mat bhoolo.");
+FQ("Aptitude","Remainder when 2¹⁰⁰ is divided by 7 is:",["1","2","4","6"],1,"Geetu, 2 ki powers mod 7 mein cycle chalti hai: 2, 4, 1, phir repeat (period 3). 100 = 99+1, isliye remainder pehle wala = 2.");
+FQ("Aptitude","HCF of two numbers is 12 and LCM is 360. If one number is 180, the other number is:",["24","30","36","60"],0,"Geetu, do numbers ka guna = HCF × LCM = 12×360 = 4320. Dusra number = 4320/180 = 24. Ye sambandh sirf do numbers ke liye hai.");
+FQ("Aptitude","Present ages of A and B are in ratio 4 : 5. After 6 years, ratio becomes 5 : 6. Present age of A is:",["20 years","24 years","30 years","18 years"],1,"Geetu, umar 4x aur 5x rakho: (4x+6)/(5x+6) = 5/6. Hal karo: 24x+36 = 25x+30, x = 6. A ki umar = 4×6 = 24 saal.");
+FQ("Aptitude","Series: 2, 6, 12, 20, 30, ? Next term is:",["36","40","42","44"],2,"Geetu, antar dekho: 4, 6, 8, 10 — har baar 2 badh raha hai. Agla antar 12, isliye 30+12 = 42. Ye n(n+1) wali series bhi hai.");
+FQ("Aptitude","If CAT is coded as 24 and DOG as 26 (sum of letter positions), then BEL is coded as:",["17","19","21","23"],1,"Geetu, A=1 se Z=26: B=2, E=5, L=12. Yog = 2+5+12 = 19. CAT = 3+1+20 = 24 se pattern confirm ho jata hai.");
+FQ("Aptitude","A person walks 10 km north, then 6 km east, then 10 km south. Distance from the starting point is:",["6 km","10 km","16 km","26 km"],0,"Geetu, north 10 aur south 10 ek dusre ko kaat dete hain. Sirf east wala 6 km bacha, isliye starting point se 6 km door hai.");
+FQ("Aptitude","Statements: All engineers are graduates. Some graduates are teachers. Which conclusion definitely follows?",["Some engineers are teachers","All teachers are engineers","Some graduates are engineers","No engineer is a teacher"],2,"Geetu, saare engineers graduates hain, isliye kuch graduates (wahi engineers) pakka engineers hain. Teachers wala sambandh engineers se pakka nahi banta — syllogism mein pakki baat hi chuno.");
+FQ("Aptitude","Choose the correct sentence:",["Neither the manager nor the employees was aware of the change.","Neither the manager nor the employees were aware of the change.","Neither the manager nor the employees is aware of the change.","Neither the manager nor the employees has aware of the change."],1,"Geetu, neither...nor mein verb paas wale subject se milta hai. Employees plural hai, isliye were aayega. Manager dekhkar was lagana trap hai.");
 /* ============ App logic ============ */
 var QUOTAS={"Analog":14,"Devices":11,"Control":11,"Digital":11,"Networks":10,"Communications":15,"EM/Antennas":7,"Radar/Microwave":5,"Signals/DSP":9,"Microprocessors":4,"Measurements":3,"Aptitude":25};
 var DAYS=[
@@ -680,7 +829,7 @@ function saveInProgress(){
     qs:test.qs,answers:test.answers,marked:test.marked,idx:test.idx,
     secondsLeft:test.secondsLeft,totalSeconds:test.totalSeconds,
     violations:test.violations,title:test.title,type:test.type,
-    dayIdx:test.dayIdx,isPractice:test.isPractice,weak:test.weak||null,
+    dayIdx:test.dayIdx,isPractice:test.isPractice,isFinal:!!test.isFinal,weak:test.weak||null,
     savedAt:Date.now()}));}catch(e){}
 }
 window.addEventListener("pagehide",saveInProgress);
@@ -1004,6 +1153,12 @@ function prepareQ(q,rand){
   return {id:q.id,topic:q.topic,q:q.q,opts:idx.map(function(i){return q.opts[i];}),
     ans:idx.indexOf(q.ans),exp:q.exp,concept:q.concept};
 }
+function buildFinalMock(){
+  var rand=rng(Math.floor(Math.random()*1000000000)+220122026);
+  var tech=shuffled(FINAL_BANK.filter(function(q){return q.topic!=="Aptitude";}),rand);
+  var apt=shuffled(FINAL_BANK.filter(function(q){return q.topic==="Aptitude";}),rand);
+  return tech.concat(apt).slice(0,125).map(function(q){return prepareQ(q,rand);});
+}
 function buildMini(weak){
   var topics=(weak&&weak.length)?weak.slice(0,3):["Networks","Analog","Digital"];
   var rand=rng(Math.floor(Math.random()*1000000));
@@ -1028,6 +1183,7 @@ function buildDemo(){
 }
 /* ---- Home ---- */
 function resumeLabel(saved){
+  if(saved.isFinal)return "Resume Final Mock — Most Expected Questions";
   if(saved.type==="mini")return "Resume Weak-Topic Mini-Retest";
   if(saved.type==="full"&&saved.dayIdx>=0)return "Resume Day "+(saved.dayIdx+1)+" Mock"+(saved.isPractice?" (Practice)":"");
   return "Resume your test";
@@ -1061,12 +1217,23 @@ function renderDemoCard(){
 }
 function renderHome(){
   renderResume();renderDemoCard();
-  $("bankCount").textContent=BANK.length;
+  $("bankCount").textContent=BANK.length+FINAL_BANK.length;
   var today=istToday();
   var paper=new Date("2026-12-22T00:00:00+05:30"),now=new Date();
   var daysLeft=Math.max(0,Math.ceil((paper-now)/86400000));
   $("countdown").textContent=daysLeft;
   var hist=loadHistory();
+  var finalAttempts=hist.filter(function(a){return a.label&&a.label.indexOf("Final Mock")===0;});
+  var fs=$("finalStatus");
+  if(fs){
+    if(finalAttempts.length){
+      var lastF=finalAttempts[finalAttempts.length-1];
+      fs.innerHTML="<b>Final Mock attempted "+finalAttempts.length+" time(s).</b> Latest score: <b>"+num(lastF.score)+" / "+num(lastF.total)+"</b>"+(lastF.code?' · Code <span class="codepill">'+esc(lastF.code)+"</span>":"")+" — send the code to Arya, read the teaching, and retake only if time permits before the paper.";
+      $("finalBtn").textContent="▶ Retake Final Mock — 125 questions · 120 minutes";
+    }else{
+      fs.textContent="Not attempted yet — this is the one to take tonight, Geetu.";
+    }
+  }
   var doneDates={};hist.forEach(function(a){if(a.dayDate)doneDates[a.dayDate]=a;});
   $("dayList").innerHTML=DAYS.map(function(d,i){
     var unlocked=today>=d.date;
@@ -1161,10 +1328,13 @@ function show(view){
 
 /* ---- Test engine ---- */
 var pending=null,test=null,timerInt=null,wmInt=null;
-function openInstructions(dayIdx,isPractice,miniWeak,isDemo){
+function openInstructions(dayIdx,isPractice,miniWeak,isDemo,isFinal){
   if(isDemo){
     pending={type:"demo",dayIdx:-1,isPractice:true,isDemo:true,
       title:"Demo Test for Arya (10 questions)",minutes:10,count:10};
+  }else if(isFinal){
+    pending={type:"full",dayIdx:5,isPractice:false,isFinal:true,
+      title:"Final Mock — Most Expected Questions",minutes:120,count:125};
   }else if(miniWeak){
     pending={type:"mini",dayIdx:-1,isPractice:true,weak:miniWeak,
       title:"Weak-Topic Mini-Retest (10 questions)",minutes:10,count:10};
@@ -1176,10 +1346,12 @@ function openInstructions(dayIdx,isPractice,miniWeak,isDemo){
   $("insPattern").textContent=pending.count+" questions, "+pending.minutes+" minutes.";
   $("insNote").innerHTML=pending.isDemo
     ?"<b>Demo mode, Arya:</b> this demo appears only on your demo link. The normal link Geetu receives has no demo. This result will not be saved into Geetu's performance history. No login is needed anywhere on this site."
+    :pending.isFinal?"<b>Final Mock, Geetu:</b> 125 fresh, most-expected questions — 100 Technical + 25 Aptitude, just like tomorrow's paper. No login needed. Your answers auto-save on this device as you go — if the page closes, reopen the link and tap <b>Resume</b> to continue exactly where you left off."
     :"No login needed. Your answers auto-save on this device as you go — if the page closes, reopen the link and tap <b>Resume</b> to continue exactly where you left off.";
   show("instructions");
 }
 $("insBackBtn").addEventListener("click",function(){renderHome();show("home");});
+$("finalBtn").addEventListener("click",function(){openInstructions(5,false,null,false,true);});
 $("practiceBtn").addEventListener("click",function(){
   var today=istToday();var idx=DAYS.findIndex(function(d){return d.date===today;});
   openInstructions(idx>=0?idx:0,true);
@@ -1206,11 +1378,11 @@ function enterCBT(){
   moveWatermark();clearInterval(wmInt);wmInt=setInterval(moveWatermark,3500);
 }
 function startFresh(){
-  var qs=pending.type==="demo"?buildDemo():pending.type==="mini"?buildMini(pending.weak):buildMock(pending.dayIdx,pending.isPractice);
+  var qs=pending.type==="demo"?buildDemo():pending.type==="mini"?buildMini(pending.weak):pending.isFinal?buildFinalMock():buildMock(pending.dayIdx,pending.isPractice);
   test={qs:qs,answers:new Array(qs.length).fill(null),marked:new Array(qs.length).fill(false),
     idx:0,secondsLeft:pending.minutes*60,totalSeconds:pending.minutes*60,
     violations:0,startedAt:Date.now(),active:true,title:pending.title,
-    type:pending.type,dayIdx:pending.dayIdx,isPractice:pending.isPractice,
+    type:pending.type,dayIdx:pending.dayIdx,isPractice:pending.isPractice,isFinal:!!pending.isFinal,
     isDemo:!!pending.isDemo,weak:pending.weak||null,lastViolationAt:0};
   enterCBT();
 }
@@ -1218,7 +1390,7 @@ function resumeTest(saved){
   test={qs:saved.qs,answers:saved.answers,marked:saved.marked,idx:saved.idx||0,
     secondsLeft:saved.secondsLeft,totalSeconds:saved.totalSeconds,
     violations:saved.violations||0,startedAt:Date.now(),active:true,title:saved.title,
-    type:saved.type,dayIdx:saved.dayIdx,isPractice:saved.isPractice,
+    type:saved.type,dayIdx:saved.dayIdx,isPractice:saved.isPractice,isFinal:!!saved.isFinal,
     isDemo:false,weak:saved.weak||null,lastViolationAt:0};
   enterCBT();
 }
@@ -1352,9 +1524,9 @@ function finishTest(autoMsg){
   var attempted=correct+wrong;
   var accuracy=attempted?Math.round(correct/attempted*100):0;
   var timeUsed=test.totalSeconds-Math.max(0,test.secondsLeft);
-  var dayNum=test.isDemo?0:(test.dayIdx>=0?test.dayIdx+1:(function(){var t=istToday();var ix=DAYS.findIndex(function(d){return d.date===t;});return ix>=0?ix+1:(t<DAYS[0].date?1:5);})());
+  var dayNum=test.isDemo?0:(test.isFinal?6:(test.dayIdx>=0?test.dayIdx+1:(function(){var t=istToday();var ix=DAYS.findIndex(function(d){return d.date===t;});return ix>=0?ix+1:(t<DAYS[0].date?1:5);})()));
   var attempt={dateLabel:istToday(),label:test.title,type:test.type,dayNum:dayNum,
-    dayDate:(test.type==="full"&&!test.isPractice&&test.dayIdx>=0)?DAYS[test.dayIdx].date:null,
+    dayDate:(test.type==="full"&&!test.isPractice&&test.dayIdx>=0&&test.dayIdx<DAYS.length)?DAYS[test.dayIdx].date:null,
     score:score,correct:correct,wrong:wrong,unattempted:unatt,total:test.qs.length,
     accuracy:accuracy,timeUsedSec:timeUsed,violations:test.violations,
     topics:topics,qids:test.qs.map(function(q){return q.id;})};
@@ -1431,12 +1603,13 @@ function encodeResultCode(day,score){
 function fmtScore(x){return String(Math.round(num(x)*100)/100);}
 function dayName(day){
   if(day===0)return "Demo test";
+  if(day===6)return "Final Mock — Most Expected Questions";
   var d=DAYS[day-1];
   return d?("Day "+day+" — "+d.title+" ("+d.label.split("—")[1].trim()+")"):("Day "+day);
 }
 function buildShortMessage(attempt,code){
   return "Arya, my BEL mock result code is "+code+". Score: "+fmtScore(attempt.score)+"/"+attempt.total+
-    " ("+(attempt.dayNum?"Day "+attempt.dayNum+" · ":"")+attempt.dateLabel+"). Open 'Arya Performance View' on the website and enter this 4-digit code to see my full performance.";
+    " ("+(attempt.dayNum===6?"Final Mock · ":(attempt.dayNum?"Day "+attempt.dayNum+" · ":""))+attempt.dateLabel+"). Open 'Arya Performance View' on the website and enter this 4-digit code to see my full performance.";
 }
 function buildResultMessage(attempt,weak,code){
   var mins=Math.floor(attempt.timeUsedSec/60),secs=attempt.timeUsedSec%60;
@@ -1444,7 +1617,7 @@ function buildResultMessage(attempt,weak,code){
   var lines=[
     attempt.isDemo?"Arya, my demo test result is ready.":"Arya, my BEL mock result is ready.",
     "Result code: "+code,
-    "Day: "+attempt.dayNum+" · "+attempt.label+" · "+attempt.dateLabel,
+    "Day: "+(attempt.dayNum===6?"Final Mock":attempt.dayNum)+" · "+attempt.label+" · "+attempt.dateLabel,
     "Score: "+fmtScore(attempt.score)+"/"+attempt.total,
     "Correct: "+attempt.correct+" | Wrong: "+attempt.wrong+" | Unattempted: "+attempt.unattempted,
     "Accuracy: "+attempt.accuracy+"%",
